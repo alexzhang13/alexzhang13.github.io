@@ -30,7 +30,18 @@
                 <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
               {% elsif item.redirect contains '://' %}
                 <a class="news-title" href="{{ item.redirect }}" target="_blank">{{ item.title }}</a>
-                <svg width="2rem" height="2rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                {% comment %}
+                  The viewBox is cropped to the icon and the size is in em, so the icon sits
+                  on the title's line without making the row taller than a non-external one.
+                {% endcomment %}
+                <svg
+                  width="0.8em"
+                  height="0.8em"
+                  viewBox="4 3.5 17 17"
+                  xmlns="http://www.w3.org/2000/svg"
+                  style="vertical-align: -0.05em; margin-left: 0.1em"
+                  aria-hidden="true"
+                >
                   <path
                     d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9"
                     class="icon_svg-stroke"

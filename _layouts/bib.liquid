@@ -195,6 +195,9 @@
       {% if entry.arxiv %}
         <a href="https://www.alphaxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">alphaXiv</a>
       {% endif %}
+      {% if entry.openreview %}
+        <a href="{{ entry.openreview }}" class="btn btn-sm z-depth-0" role="button">OpenReview</a>
+      {% endif %}
       {% if entry.bibtex_show %}
         <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
       {% endif %}
