@@ -280,6 +280,63 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// Home page: lists in the bio that stay folded under their labels until asked
+// for. Each label is a plain row between hairlines, with a plus at the right
+// that becomes a minus when the list is open.
+
+.about .bio-more {
+  display: flow-root; // sits beside the floated photo instead of running under it
+  border-top: 1px solid var(--global-divider-color);
+
+  &:last-of-type {
+    margin-bottom: 1.1rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    font-weight: 400;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    // The plus: a horizontal and a vertical stroke, drawn as two backgrounds.
+    &::after {
+      content: "";
+      flex: none;
+      width: 11px;
+      height: 11px;
+      margin-right: 2px;
+      background:
+        linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+      opacity: 0.45;
+      transition: opacity 0.15s ease;
+    }
+
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+
+  // Open: only the horizontal stroke is left.
+  &[open] summary::after {
+    background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0 0 0.8rem 1.4rem;
+  }
+}
+
 .blue-highlight {
   color: $blue-color;
 }
@@ -379,25 +436,27 @@ ul.task-list input[type="checkbox"] {
     padding-top: 0;
     font-size: 1.7rem;
 
+    // Each icon takes its brand's colour: softened towards grey at rest, and
+    // in full when hovered. GitHub and X are black, which is the text colour.
     a {
-      i::before {
-        color: var(--global-text-color);
-        transition-property: all 0.2s ease-in-out;
+      --social-color: var(--global-text-color);
+      color: color-mix(in srgb, var(--social-color) 70%, #{$grey-color});
+      transition: color 0.2s ease-in-out;
+
+      &[title="Google Scholar"] {
+        --social-color: #4285f4;
       }
 
-      &.social-icon-svg {
-        color: var(--global-text-color);
-        transition: color 0.2s ease-in-out;
+      &[title="alphaXiv"] {
+        --social-color: #9a2036;
+      }
+
+      &[title="LinkedIn"] {
+        --social-color: #0a66c2;
       }
 
       &:hover {
-        i::before {
-          color: var(--global-theme-color);
-        }
-
-        &.social-icon-svg {
-          color: var(--global-theme-color);
-        }
+        color: var(--social-color);
       }
     }
   }

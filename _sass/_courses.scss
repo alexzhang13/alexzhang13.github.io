@@ -1,0 +1,40 @@
+/*******************************************************************************
+ * Course lists on the academics page (`<table class="courses">`): one compact
+ * row per course, with its code, its title, and a quieter detail after it.
+ ******************************************************************************/
+
+.courses {
+  $quiet: color-mix(in srgb, var(--global-text-color) 60%, transparent);
+
+  td {
+    padding: 0;
+    line-height: 1.65;
+    vertical-align: baseline; // the code and title are different sizes of type
+  }
+
+  // Course code. The width fits the usual longest one ("cos598d"), so titles
+  // start at the same place from one list to the next.
+  td:first-child {
+    min-width: 5.5rem;
+    padding-right: 1rem;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    color: $quiet;
+
+    // On a phone the width is better spent on the title.
+    @media (max-width: 576px) {
+      min-width: 0;
+      padding-right: 0.75rem;
+    }
+  }
+
+  // Who taught it, or when. It stays in one piece if the row has to wrap.
+  span {
+    margin-left: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    white-space: nowrap;
+    color: $quiet;
+  }
+}

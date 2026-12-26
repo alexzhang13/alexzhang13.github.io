@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<div class="post">
+<div class="post about">
   <header class="post-header">
     <h1 class="post-title">
       {% if site.title == 'blank' %}
@@ -44,7 +44,7 @@ layout: default
     {% if site.latest_posts.enabled %}
     <br>
       <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
+        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest writing</a>
       </h2>
       {% include latest_posts.liquid %}
     {% endif %}

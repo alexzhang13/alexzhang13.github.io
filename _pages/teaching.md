@@ -22,422 +22,50 @@ href="https://ai-house.vercel.app">AI@Princeton</a> + helped organize first <a h
 
 <hr>
 
-<p> <em> * indicates graduate coursework</em> </p>
 <h3>computer science</h3>
-<table>
-<tbody>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:green">cos217&nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Introduction to Programming Systems <span style="font-size: 10pt; font-style: italic;">taught by Szymon Rusinkiewicz</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:green">cos226&nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Algorithms and Data Structures <span style="font-size: 10pt; font-style: italic;">taught by Kevin Wayne</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:blue">cos320 &nbsp;&nbsp; </span> 
-    </td>
-    <td>
-    </td>
-    <td>
-        Compiling Techniques  <span style="font-size: 10pt; font-style: italic;">taught by Zachary Kincaid</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:blue">cos324 &nbsp;&nbsp; </span> 
-    </td>
-    <td>
-    </td>
-    <td>
-        Introduction to Machine Learning  <span style="font-size: 10pt; font-style: italic;">taught by Sanjeev Arora and Danqi Chen</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:blue">cos326&nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Functional Programming <span style="font-size: 10pt; font-style: italic;">taught by Andrew Appel</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:blue">cos333&nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Advanced Programming Techniques <span style="font-size: 10pt; font-style: italic;">taught by Robert Dondero</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:blue">cos340&nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Reasoning about Computation (Discrete Math) <span style="font-size: 10pt; font-style: italic;">taught by Ran Raz</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:blue">cos375&nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Computer Architecture <span style="font-size: 10pt; font-style: italic;">taught by David August</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:orange">cos418&nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Distributed Systems <span style="font-size: 10pt; font-style: italic;">taught by Wyatt Lloyd</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:orange">cos434&nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Theoretical Machine Learning <span style="font-size: 10pt; font-style: italic;">taught by Chi Jin</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:orange">cos445&nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Economics in Computing (CS Theory) <span style="font-size: 10pt; font-style: italic;">taught by Matthew Weinberg</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:orange">cos451 &nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Computational Geometry <span style="font-size: 10pt; font-style: italic;">taught by Bernard Chazelle</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:red">*cos514 &nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Fundamentals of Deep Learning (Theory) <span style="font-size: 10pt; font-style: italic;">taught by Sanjeev Arora</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:red">*cos521 &nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Advanced Algorithm Design <span style="font-size: 10pt; font-style: italic;">taught by Matthew Weinberg</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:red">*cos526&nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Neural Rendering <span style="font-size: 10pt; font-style: italic;">taught by Felix Heide</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:red">*cos598d &nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Systems in Machine Learning <span style="font-size: 10pt; font-style: italic;">taught by Kai Li</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:red">*ece524&nbsp;&nbsp;</span>
-    </td>
-    <td>
-    </td>
-    <td>
-        Foundations of Reinforcement Learning [sat in] <span style="font-size: 10pt; font-style: italic;">taught by Chi Jin</span>
-    </td>
-</tr>
-</tbody>
+<table class="courses">
+  <tr><td>cos217</td><td>Introduction to Programming Systems <span>taught by Szymon Rusinkiewicz</span></td></tr>
+  <tr><td>cos226</td><td>Algorithms and Data Structures <span>taught by Kevin Wayne</span></td></tr>
+  <tr><td>cos320</td><td>Compiling Techniques <span>taught by Zachary Kincaid</span></td></tr>
+  <tr><td>cos324</td><td>Introduction to Machine Learning <span>taught by Sanjeev Arora and Danqi Chen</span></td></tr>
+  <tr><td>cos326</td><td>Functional Programming <span>taught by Andrew Appel</span></td></tr>
+  <tr><td>cos333</td><td>Advanced Programming Techniques <span>taught by Robert Dondero</span></td></tr>
+  <tr><td>cos340</td><td>Reasoning about Computation (Discrete Math) <span>taught by Ran Raz</span></td></tr>
+  <tr><td>cos375</td><td>Computer Architecture <span>taught by David August</span></td></tr>
+  <tr><td>cos418</td><td>Distributed Systems <span>taught by Wyatt Lloyd</span></td></tr>
+  <tr><td>cos434</td><td>Theoretical Machine Learning <span>taught by Chi Jin</span></td></tr>
+  <tr><td>cos445</td><td>Economics in Computing (CS Theory) <span>taught by Matthew Weinberg</span></td></tr>
+  <tr><td>cos451</td><td>Computational Geometry <span>taught by Bernard Chazelle</span></td></tr>
+  <tr><td>cos514</td><td>Fundamentals of Deep Learning (Theory) <span>taught by Sanjeev Arora</span></td></tr>
+  <tr><td>cos521</td><td>Advanced Algorithm Design <span>taught by Matthew Weinberg</span></td></tr>
+  <tr><td>cos526</td><td>Neural Rendering <span>taught by Felix Heide</span></td></tr>
+  <tr><td>cos598d</td><td>Systems in Machine Learning <span>taught by Kai Li</span></td></tr>
+  <tr><td>ece524</td><td>Foundations of Reinforcement Learning [sat in] <span>taught by Chi Jin</span></td></tr>
 </table>
 
 <br>
 <h3> math & fizz</h3>
-<table>
-<tbody>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold;">mat215&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Honors Analysis <span style="font-size: 10pt; font-style: italic;">taught by Sun-yung Chang</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold;">mat217&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Honors Linear Algebra <span style="font-size: 10pt; font-style: italic;">taught by Andrew Yarmola, Kenneth Ascher</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; ">mat300&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Multivariable Analysis <span style="font-size: 10pt; font-style: italic;">taught by Sun-yung Chang</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold;">mat345&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Abstract Algebra <span style="font-size: 10pt; font-style: italic;">taught by Lue Pan</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold;">mat478&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Extremal Combinatorics <span style="font-size: 10pt; font-style: italic;">taught by Alon Noga</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; ">orf309&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Probability and Stochastic Systems <span style="font-size: 10pt; font-style: italic;">taught by Ramon van Handel</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:red">*orf526&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Probability Theory <span style="font-size: 10pt; font-style: italic;">taught by Elizabeth Rebrova</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; color:red">*orf550&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Topics in Probability: Probability in High Dimension <span style="font-size: 10pt; font-style: italic;">taught by Ramon van Handel</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; ">phy205&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Classical Mechanics <span style="font-size: 10pt; font-style: italic;">taught by Bill Jones</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold; ">phy208&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Quantum Mechanics <span style="font-size: 10pt; font-style: italic;">taught by Silviu Pufu</span>
-    </td>
-</tr>
-</tbody>
+<table class="courses">
+  <tr><td>mat215</td><td>Honors Analysis <span>taught by Sun-yung Chang</span></td></tr>
+  <tr><td>mat217</td><td>Honors Linear Algebra <span>taught by Andrew Yarmola, Kenneth Ascher</span></td></tr>
+  <tr><td>mat300</td><td>Multivariable Analysis <span>taught by Sun-yung Chang</span></td></tr>
+  <tr><td>mat345</td><td>Abstract Algebra <span>taught by Lue Pan</span></td></tr>
+  <tr><td>mat478</td><td>Extremal Combinatorics <span>taught by Alon Noga</span></td></tr>
+  <tr><td>orf309</td><td>Probability and Stochastic Systems <span>taught by Ramon van Handel</span></td></tr>
+  <tr><td>orf526</td><td>Probability Theory <span>taught by Elizabeth Rebrova</span></td></tr>
+  <tr><td>orf550</td><td>Topics in Probability: Probability in High Dimension <span>taught by Ramon van Handel</span></td></tr>
+  <tr><td>phy205</td><td>Classical Mechanics <span>taught by Bill Jones</span></td></tr>
+  <tr><td>phy208</td><td>Quantum Mechanics <span>taught by Silviu Pufu</span></td></tr>
 </table>
 
 <br>
 <hr>
 <h3>stuff i ta'd or graded for</h3>
-<table>
-<tbody>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold;">cos226&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Algorithms and Data Structures - Precept Assistant <span style="font-size: 10pt; font-style: italic;">fall 2021, spring 2022</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold;">cos240&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Reasoning About Computation - Grader <span style="font-size: 10pt; font-style: italic;">fall 2022</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold;">cos326&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Functional Programming - Grader & TA <span style="font-size: 10pt; font-style: italic;">fall 2022</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold;">cos445&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Economics in Computing - Grader <span style="font-size: 10pt; font-style: italic;">spring 2023</span>
-    </td>
-</tr>
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold;">ece433/cos435&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Introduction to Reinforcement Learning - Undergraduate Course Assistant <span style="font-size: 10pt; font-style: italic;">spring 2024</span>
-    </td>
-</tr>
-
-<tr>
-    <td>
-        <br>
-    </td>
-    <td>
-        <span style="font-weight: bold;">mat217&nbsp;&nbsp;</span>
-    </td>
-    <td>
-        Honors Linear Algebra (Axler) - Undergraduate Course Assistant <span style="font-size: 10pt; font-style: italic;">spring 2024</span>
-    </td>
-</tr>
-</tbody>
+<table class="courses">
+  <tr><td>cos226</td><td>Algorithms and Data Structures - Precept Assistant <span>fall 2021, spring 2022</span></td></tr>
+  <tr><td>cos240</td><td>Reasoning About Computation - Grader <span>fall 2022</span></td></tr>
+  <tr><td>cos326</td><td>Functional Programming - Grader & TA <span>fall 2022</span></td></tr>
+  <tr><td>cos445</td><td>Economics in Computing - Grader <span>spring 2023</span></td></tr>
+  <tr><td>ece433/cos435</td><td>Introduction to Reinforcement Learning - Undergraduate Course Assistant <span>spring 2024</span></td></tr>
+  <tr><td>mat217</td><td>Honors Linear Algebra (Axler) - Undergraduate Course Assistant <span>spring 2024</span></td></tr>
 </table>
