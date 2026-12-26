@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-  <!-- Head -->
   <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
     <!-- Metadata, OpenGraph and Schema.org -->
 
 
@@ -179,7 +177,7 @@
 
   <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%AB%A1&lt;/text&gt;&lt;/svg&gt;">
 
-<link rel="stylesheet" href="/assets/css/main.css?1260d54b73b18e42d4598b5ffcb2f004">
+<link rel="stylesheet" href="/assets/css/main.css?4fd555e4dfcc96d456946462545b6fba">
 <link rel="canonical" href="https://alexzhang13.github.io/blog/2026/longcot-rlm/">
 
 <!-- Dark Mode -->
@@ -196,10 +194,14 @@
 
 
 
+    <!-- Article typefaces: Inter for headings and labels, Source Serif 4 for the text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;display=swap">
+    
   </head>
 
-  <!-- Body -->
-  <body class="fixed-top-nav sticky-bottom-footer">
+  <body class="article-layout fixed-top-nav sticky-bottom-footer">
     <!-- Header -->
     <header>
   <!-- Nav Bar -->
@@ -329,13 +331,6 @@
             
           
           
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
-              </button>
-            </li>
-          
           
         </ul>
       </div>
@@ -352,53 +347,47 @@
 </header>
 
 
+    
+    
+    
+
+    
+
+    
+
     <!-- Content -->
-    <div class="container mt-5" role="main">
+    
+      <main class="article-page article-page--essay">
+        <header class="article-header">
+          <h1>A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)</h1>
+          <div class="article-byline">
+            
       
-        
-
-
-
-
-
-
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)</h1>
-    
-      <p class="post-meta">
-        Alex Zhang, Omar Khattab
-        · <time datetime="2026-04-26T00:00:00+00:00">April 26, 2026</time>
-      </p>
-    
-    
-    <p class="post-tags">
+        <ul class="article-authors" aria-label="Authors">
+          
+            <li>
+              
+                <a href="/">Alex Zhang</a>
+              
+            </li>
+          
+            <li>
+              
+                <a href="https://omarkhattab.com" rel="external nofollow noopener" target="_blank">Omar Khattab</a>
+              
+            </li>
+          
+        </ul>
       
-        
-          
-            <a href="/blog/tag/rlm"> <i class="fa-solid fa-hashtag fa-sm"></i> rlm</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/mgh"> <i class="fa-solid fa-hashtag fa-sm"></i> mgh</a>
-          
-          
-        
-      
-
-      
-    </p>
     
-  </header>
+            <time datetime="2026-04-26T00:00:00+00:00">Apr 26, 2026</time>
+          </div>
+        </header>
 
-  <article class="post-content">
-    
-    <div id="markdown-content">
-      <p>Alex Zhang, Omar Khattab</p>
-
+        <div class="article-columns">
+          
+      <article class="article-body">
+        
 <p>I believe it’s worth discussing an example of the <a href="https://alexzhang13.github.io/blog/2026/mgh/">Mismanaged Geniuses Hypothesis</a> at play: <strong>we underestimate how good language models actually are, and they are inhibited by how we use them.</strong></p>
 
 <p>These days, I feel it’s pretty common to wake up and see a new benchmark come out which shows that “we’re not there yet”. The sense I get from these releases is that, despite perhaps the authors’ best interests, <em>it often leads to the feeling that “the latest frontier model cannot solve a certain category of task”</em>.</p>
@@ -406,14 +395,9 @@
 <p>I often wonder whether this is really the conclusion we should be drawing nowadays. I want to provide a small case study on <a href="https://arxiv.org/abs/2604.14140" rel="external nofollow noopener" target="_blank"><strong>LongCoT (Motwani et al. 2026)</strong></a>, which is a recent viral benchmark where frontier models fall somewhat short (&lt;10% overall). The thesis is fairly simple: LMs cannot solve complicated compositional reasoning tasks consisting of sub-problems they are able to solve in isolation.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/mgh_longcot/longcot_fig1.png" style="width:100%; margin-bottom: 10px" alt="teaser">
-</center>
-    <figcaption style="width:100%; margin:auto"><em>Taken from <strong>Figure 2</strong> of the LongCoT paper. A LongCoT / LongCoT-mini task consists of a graph (often DAG) where each node is a sub-problem. The sub-problem relies on answers to incoming nodes, and these answers are needed to solve outgoing nodes.</em></figcaption>
+  <img src="/assets/img/mgh_longcot/longcot_fig1.png" alt="teaser">
+  <figcaption><em>Taken from <strong>Figure 2</strong> of the LongCoT paper. A LongCoT / LongCoT-mini task consists of a graph (often DAG) where each node is a sub-problem. The sub-problem relies on answers to incoming nodes, and these answers are needed to solve outgoing nodes.</em></figcaption>
 </figure>
-
-<p><br>
-<!-- Add more spacing if needed: <br> --></p>
 
 <h3 id="prelim-frontier-models-and-rlms-on-longcot-mini">Prelim: Frontier Models and RLMs on LongCoT-mini</h3>
 
@@ -422,10 +406,8 @@
 <p>In the paper, they report GPT-5.2 as the strongest model, solving <strong>38.7%</strong> of LongCoT-mini.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/mgh_longcot/longcot_fig2.png" style="width:85%; margin-bottom: 10px" alt="longcot figure 9 results">
-</center>
-    <figcaption style="width:100%; margin:auto"><em>The LongCoT paper reports scores for frontier models on LongCoT-mini in <strong>Figure 9</strong>. The performance is generally low across the board, with the highest scoring model (GPT-5.2) solving 38.7% of tasks.</em></figcaption>
+  <img src="/assets/img/mgh_longcot/longcot_fig2.png" alt="longcot figure 9 results">
+  <figcaption><em>The LongCoT paper reports scores for frontier models on LongCoT-mini in <strong>Figure 9</strong>. The performance is generally low across the board, with the highest scoring model (GPT-5.2) solving 38.7% of tasks.</em></figcaption>
 </figure>
 
 <p>For a reasoning benchmark this is quite significant, considering it is pretty hard to craft problems that LMs have not loosely seen already. Furthermore, despite my intuition that an RLM would absolutely ace this benchmark through composition, it turned out that in most cases the RLM actually reportedly performed <em>worse</em> than the base model itself. The general conclusion, also by the authors, is that RLMs need to be trained for this style of graph-based compositional reasoning.</p>
@@ -445,7 +427,7 @@
 
 <div class="table-responsive">
 
-  <table class="table table-sm table-striped table-bordered">
+  <table>
     <thead>
       <tr>
         <th><strong>Method</strong></th>
@@ -495,9 +477,7 @@
 <p>So overnight, I asked Claude Code to look at the trajectories, write tips for the RLM to not make mistakes, and restart the run on LongCoT-mini. When I woke up in the morning, the updated results were as follows:</p>
 
 <figure>
-<center>
-    <img src="/assets/img/mgh_longcot/plot.png" style="width:85%; margin-bottom: 10px" alt="updated longcot-mini results plot">
-</center>
+  <img src="/assets/img/mgh_longcot/plot.png" alt="updated longcot-mini results plot">
 </figure>
 
 <p>Not only did it greatly increase performance across the board, the overall performance jumped from <strong>38.7% —&gt; 65.6%</strong>. I also tracked partial rewards (i.e. many tasks ask for multiple answers which all need to be correct, and the model sometimes gets one wrong) which jumped the performance to well above <strong>70%</strong>! I’m pretty confident we could further push these scores, but I think the point I’m trying to make is well illustrated from this jump alone.</p>
@@ -537,7 +517,7 @@
 </li>
 </ul>
 
-<h2 id="citation">Citation</h2>
+<h3 id="citation">Citation</h3>
 <p>You can cite this blog here:</p>
 
 <div class="sptc-py" data-lang="bibtex"><pre>
@@ -550,25 +530,15 @@
 }
 </pre></div>
 
-    </div>
-  </article>
 
-  
-
-  
-
-  
+        
+      </article>
     
-  
-
-  
-  
-
-  
-</div>
-
-      
-    </div>
+          <!-- Empty on purpose: article.js sets footnotes in this margin when it is wide enough -->
+          <div class="article-margin" aria-hidden="true"></div>
+        </div>
+      </main>
+    
 
     <!-- Footer -->
     
@@ -597,57 +567,6 @@
 <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
 
     
-  <!-- Masonry & imagesLoaded -->
-  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
-  <script defer src="/assets/js/masonry.js" type="text/javascript"></script>
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-  <!-- Medium Zoom JS -->
-  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
-  <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
-
-
-
-<!-- Bootstrap Table -->
-
-
-<!-- Load Common JS -->
-<script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script>
-<script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script>
-<script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script>
-
-<!-- Jupyter Open External Links New Tab -->
-<script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script>
-
-
-
-    
-  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
-
-
-  <script async src="https://badge.dimensions.ai/badge.js"></script>
-
-
-    
   
     <!-- MathJax -->
     <script type="text/javascript">
@@ -656,6 +575,9 @@
           tags: 'ams',
           
           
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true,
+          
         },
       };
     </script>
@@ -663,8 +585,6 @@
     <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
   
 
-
-    
 
     
   <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -761,12 +681,6 @@
 
 
     
-
-    
-
-    
-
-    
   <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script>
   <script>
     addBackToTop();
@@ -774,248 +688,16 @@
 
 
     
-  <script type="module" src="/assets/js/search/ninja-keys.min.js?601a2d3465e2a52bec38b600518d5f70"></script>
-  <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
-  <script>
-    let searchTheme = determineComputedTheme();
-    const ninjaKeys = document.querySelector('ninja-keys');
 
-    if (searchTheme === 'dark') {
-      ninjaKeys.classList.add('dark');
-    } else {
-      ninjaKeys.classList.remove('dark');
-    }
-
-    const openSearchModal = () => {
-      // collapse navbarNav if expanded on mobile
-      const $navbarNav = $('#navbarNav');
-      if ($navbarNav.hasClass('show')) {
-        $navbarNav.collapse('hide');
-      }
-      ninjaKeys.open();
-    };
-  </script>
-  <script>
-    // get the ninja-keys element
-    const ninja = document.querySelector('ninja-keys');
-
-    // add the home and posts menu items
-    ninja.data = [{
-        id: "nav-about",
-        title: "about",
-        section: "Navigation",
-        handler: () => {
-          window.location.href = "/";
-        },
-      },{id: "nav-blog",
-              title: "blog",
-              description: "high-quality and concise technical posts",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/blog/";
-              },
-            },{id: "nav-publications-and-pre-prints",
-              title: "publications and pre-prints",
-              description: "publications by categories in reversed chronological order. *,^ denotes equal author contribution.",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/publications/";
-              },
-            },{id: "nav-misc",
-              title: "misc",
-              description: "Some other related projects and things I&#39;ve worked on in the past. Everything here is either a personal project or involvement unrelated to my research.",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/misc/";
-              },
-            },{id: "nav-academics",
-              title: "academics",
-              description: "awards &amp; coursework I&#39;ve taken / TA&#39;d for",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/academics/";
-              },
-            },{id: "post-can-alternate-bets-on-ai-progress-uncover-the-fundamental-structure-of-tasks",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'Can alternate bets on AI progress uncover the fundamental structure of “tasks?” <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "Whether we can describe how human-solvable tasks are structured, and how this informs bets on bridging symbolic algorithms and learned AI.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://csailmit.substack.com/p/can-alternate-bets-on-ai-progress", "_blank");
-            
-          },
-        },{id: "post-sparks-of-weight-space-programming-llms-can-natively-read-amp-write-neural-network-weights",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'Sparks of Weight-Space Programming: LLMs can natively read &amp; write neural network weights <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "Frontier LLMs can natively read and write neural network weights, past what we would expect from humans or conventional optimizers.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://rikiyat.github.io/blog/weight-space-programming/", "_blank");
-            
-          },
-        },{id: "post-language-model-quot-shape-quot",
-          
-            title: "Language Model &quot;Shape&quot;",
-          
-          description: "Some short musings on the shape of language models, e.g. what it means to design a language model around a harness, and not the other way around.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/shape/";
-            
-          },
-        },{id: "post-speculative-programmatic-tool-calling",
-          
-            title: "Speculative Programmatic Tool Calling",
-          
-          description: "Speculative programmatic tool calling is a class of techniques for overlapping tool call computation with the code being generated by a harness.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/spec-ptc/";
-            
-          },
-        },{id: "post-language-model-harnesses-are-compositional-generalizers",
-          
-            title: "Language model harnesses are compositional generalizers",
-          
-          description: "Harnesses can lead to compositional generalization: we observe a property in training RLMs, in which similarly structured tasks are viewed as isomorphic and all individual LM calls in the harness become in-distribution.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/harness/";
-            
-          },
-        },{id: "post-a-mini-exercise-on-the-mismanaged-geniuses-hypothesis-rlms-on-longcot",
-          
-            title: "A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)",
-          
-          description: "We study an example of the Mismanaged Geniuses Hypothesis at play on the LongCoT benchmark",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/longcot-rlm/";
-            
-          },
-        },{id: "post-the-mismanaged-geniuses-hypothesis",
-          
-            title: "The Mismanaged Geniuses Hypothesis",
-          
-          description: "We propose the mismanaged geniuses hypothesis, which posits that existing frontier language models are severely underutilized due to sub-optimal use of individual language model calls.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/mgh/";
-            
-          },
-        },{id: "post-language-models-will-be-scaffolds",
-          
-            title: "Language Models will be Scaffolds",
-          
-          description: "The language models we interact with in the near future will be what we call scaffolds today.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/scaffold/";
-            
-          },
-        },{id: "post-towards-automated-gpu-kernel-generation",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'Towards Automated GPU Kernel Generation <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "A one-year retrospective on KernelBench and progress toward automated GPU kernel generation.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://simonguo.tech/blog/2025-10-automated-gpu-kernels.html", "_blank");
-            
-          },
-        },{id: "post-recursive-language-models",
-          
-            title: "Recursive Language Models",
-          
-          description: "We propose Recursive Language Models (RLMs), an inference strategy where language models can decompose and recursively interact with input context of unbounded length through REPL environments.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2025/rlm/";
-            
-          },
-        },{id: "post-an-introspective-on-gpu-mode-s-trimul-competition",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'An Introspective on GPU MODE’s TriMul Competition <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "A short look at GPU MODE’s Triangle Multiplicative Update competition, why the kernel is hard, and what the winning submissions did.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://www.gpumode.com/news/triangle-multiplication-success", "_blank");
-            
-          },
-        },{id: "post-a-meticulous-guide-to-advances-in-deep-learning-efficiency-over-the-years",
-          
-            title: "A Meticulous Guide to Advances in Deep Learning Efficiency over the Years",
-          
-          description: "A very long and thorough guide how deep learning algorithms, hardware, libraries, compilers, and more have become more efficient.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2024/efficient-dl/";
-            
-          },
-        },{id: "post-the-annotated-kolmogorov-arnold-network-kan",
-          
-            title: "The Annotated Kolmogorov-Arnold Network (KAN)",
-          
-          description: "An annotated guide to the Kolmogorov-Arnold Network",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2024/annotated-kan/";
-            
-          },
-        },{id: "post-highlights-of-neurips-2023-from-reading-all-3584-abstracts",
-          
-            title: "Highlights of NeurIPS 2023 from Reading All 3584 Abstracts",
-          
-          description: "Just me reading through every paper abstract...",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2024/neurips2023/";
-            
-          },
-        },{id: "news-went-on-stage-with-lisa-su-ceo-of-amd-who-recognized-our-amd-gpu-programming-competition-and-announced-the-winners-picture-https-x-com-a1zhang-status-1933558754831999318",
-          title: 'Went on stage with Lisa Su, CEO of AMD, who recognized our AMD GPU programming competition and announced the winners! [[picture]](https://x.com/a1zhang/status/1933558754831999318).',
-          description: "",
-          section: "News",},{id: "news-started-as-a-researcher-at-vantai-https-www-vant-ai-under-the-wonderful-luca-naef-https-x-com-naefluca",
-          title: 'Started as a researcher at [VantAI](https://www.vant.ai/) under the wonderful [Luca Naef](https://x.com/naefluca)!',
-          description: "",
-          section: "News",},{id: "news-starting-a-research-internship-at-snapchat-focused-on-large-scale-recommendation-systems",
-          title: 'Starting a research internship at Snapchat focused on large-scale recommendation systems!',
-          description: "",
-          section: "News",},{id: "news-organized-and-went-on-ai-tigertrek-with-my-close-and-brilliant-friends-evan-dogariu-https-edogariu-github-io-michael-tang-https-michaeltang-xyz-and-jiatong-yu-https-www-cs-princeton-edu-jiatongy-we-visited-and-had-q-amp-a-39-s-at-openai-google-anthropic-redwood-research-stanford-hai-nuro-and-more",
-          title: 'Organized and went on AI TigerTrek with my close (and brilliant!) friends [Evan Dogariu](https://edogariu.github.io/), [Michael Tang](https://michaeltang.xyz/), and [Jiatong Yu](https://www.cs.princeton.edu/~jiatongy/)! We visited and had Q&amp;A&#39;s at OpenAI, Google, Anthropic, Redwood Research, Stanford HAI, Nuro, and more!',
-          description: "",
-          section: "News",},{id: "news-finished-my-internship-in-seattle-at-apple-infi-working-on-lms-in-siri",
-          title: 'Finished my internship in Seattle at Apple INFI working on LMs in Siri!',
-          description: "",
-          section: "News",},];
-  </script>
-
-
+    
     
 
     <script src="/assets/js/sptc-code.js?b3974167040b3bad1d1b798631936045"></script>
 
+    
+      <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+    
+    <script defer src="/assets/js/article.js?786388d86c3fcabe1d4e3a5c81bb1c60"></script>
     <script src="/assets/js/shortcut-key.js"></script>
   </body>
 </html>

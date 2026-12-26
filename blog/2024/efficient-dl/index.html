@@ -173,7 +173,7 @@
 
   <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%AB%A1&lt;/text&gt;&lt;/svg&gt;">
 
-<link rel="stylesheet" href="/assets/css/main.css?1260d54b73b18e42d4598b5ffcb2f004">
+<link rel="stylesheet" href="/assets/css/main.css?4fd555e4dfcc96d456946462545b6fba">
 <link rel="canonical" href="https://alexzhang13.github.io/blog/2024/efficient-dl/">
 
 <!-- Dark Mode -->
@@ -356,13 +356,6 @@
             
           
           
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
-              </button>
-            </li>
-          
           
         </ul>
       </div>
@@ -383,443 +376,451 @@
     
     
 
+    
+
+    
+
     <!-- Content -->
-    <main class="article-page">
-      <header class="article-header">
-        <h1>A Meticulous Guide to Advances in Deep Learning Efficiency over the Years</h1>
-        
-          <p>A very long and thorough guide how deep learning algorithms, hardware, libraries, compilers, and more have become more efficient.</p>
-        
-        
-          <ul class="article-authors" aria-label="Authors">
-            
-              <li>
+    
+      <main class="article-page">
+        <header class="article-header">
+          <h1>A Meticulous Guide to Advances in Deep Learning Efficiency over the Years</h1>
+          
+            <p>A very long and thorough guide how deep learning algorithms, hardware, libraries, compilers, and more have become more efficient.</p>
+          
+          
+      
+        <ul class="article-authors" aria-label="Authors">
+          
+            <li>
+              
+                <a href="/">Alex Zhang</a>
+              
+            </li>
+          
+        </ul>
+      
+    
+        </header>
+
+        <div class="article-columns">
+          <aside class="article-meta" aria-label="About this post">
+            <dl>
+              <div>
+                <dt>Published</dt>
+                <dd>
+                  <time datetime="2024-10-30T00:00:00+00:00">Oct 30, 2024</time>
+                </dd>
+              </div>
+              
+                <div>
+                  <dt>
+                    Author
+                  </dt>
+                  <dd>
+                    <ul>
+                      
+                        <li>
+                          
+                            <a href="/">Alex Zhang</a>
+                          
+                        </li>
+                      
+                    </ul>
+                  </dd>
+                </div>
+              
+              
+                <div>
+                  <dt>
+                    Affiliation
+                  </dt>
+                  <dd>
+                    <ul>
+                      
+                        <li>Princeton University</li>
+                      
+                    </ul>
+                  </dd>
+                </div>
+              
+              
+                <div>
+                  <dt>Links</dt>
+                  <dd>
+                    <ul>
+                      
+                        <li>
+                          <a href="https://x.com/a1zhang/status/1851963904491950132" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                                <span>X</span></a>
+                        </li>
+                      
+                    </ul>
+                  </dd>
+                </div>
+              
+            </dl>
+          </aside>
+
+          
+            <nav class="article-toc" aria-label="Table of contents">
+              <ol>
                 
-                  <a href="/">Alex Zhang</a>
+                  <li>
+                    <a href="#part-i-the-beginning-1980s-2011">
+                      <span class="article-toc-number" aria-hidden="true">01</span>
+                      <span>Part I. The Beginning (1980s-2011)</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#i1-existing-fast-linear-algebra-methods">I.1. Existing Fast Linear Algebra Methods</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#i2-compute-unified-device-architecture-cuda-2006">I.2. Compute Unified Device Architecture (CUDA), 2006</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
                 
-              </li>
-            
-          </ul>
-        
-      </header>
+                  <li>
+                    <a href="#part-ii-oh-s-deep-learning-works-2012-2020">
+                      <span class="article-toc-number" aria-hidden="true">02</span>
+                      <span>Part II: Oh s***— Deep learning works! (2012-2020)</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#part-ii1-the-first-breakthrough-on-images">Part II.1: The first breakthrough on images!</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#part-ii2-deep-learning-frameworks-emerge">Part II.2: Deep learning frameworks emerge</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#part-ii3-new-deep-learning-architectures-emerge">Part II.3: New deep learning architectures emerge</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#part-ii4-efficient-convergence-inductive-biases-and-architectural-choices">Part II.4: Efficient convergence. Inductive biases and architectural choices</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-ii5-efficient-convergence-optimizers">
+                      <span class="article-toc-number" aria-hidden="true">03</span>
+                      <span>Part II.5: Efficient convergence. Optimizers</span>
+                    </a>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-ii6-pause-how-much-of-this-scale-is-really-necessary">
+                      <span class="article-toc-number" aria-hidden="true">04</span>
+                      <span>Part II.6: Pause. How much of this scale is really necessary</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#ii6a-model-pruning">II.6.a: Model Pruning</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#ii6b-embedding-pruning-or-hashing">II.6.b: Embedding Pruning or Hashing</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#ii6c-quantization">II.6.c: Quantization</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#ii6d-the-grandfather-of-efficient-ml-and-tinyml">II.6.d: The Grandfather of Efficient ML and TinyML</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-iix-hardware">
+                      <span class="article-toc-number" aria-hidden="true">05</span>
+                      <span>Part II.x: Hardware</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#iix1-nvidia-gpus-from-tesla-2006-to-ampere-2020">II.x.1: NVIDIA GPUs from Tesla (2006) to Ampere (2020)</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iix2-googles-tensor-processing-units-tpus">II.x.2: Google’s Tensor Processing Units (TPUs)</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-iii-the-era-of-scale-till-we-fail-2020-now">
+                      <span class="article-toc-number" aria-hidden="true">06</span>
+                      <span>Part III: The Era of Scale till we Fail (2020-Now)</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#part-iii0-lets-talk-about-the-h100-gpu">Part III.0: Let’s talk about the H100 GPU</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#part-iii1-the-era-of-scale-on-a-single-gpu">Part III.1: The Era of Scale (on a single GPU)</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii10-early-insights">III.1.0: Early insights</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii1a-shaving-complexity-through-approximate-methods">III.1.a: Shaving complexity through Approximate Methods</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii1b-architecture-design">III.1.b: Architecture Design</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii1c-fine-tuning-large-models-efficiently">III.1.c: Fine-tuning Large Models Efficiently</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii1d-fused-kernels-and-the-gpgpu">III.1.d: Fused kernels and the GPGPU</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii1e-deep-learning-compilers">III.1.e: Deep Learning Compilers</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-iii2-the-era-of-scale-distributed-version">
+                      <span class="article-toc-number" aria-hidden="true">07</span>
+                      <span>Part III.2: The Era of Scale (distributed version)</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#iii2a-data-parallelism">III.2.a: Data parallelism</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii2b-model-parallelism">III.2.b: Model parallelism</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii2c-pipeline-parallelism">III.2.c: Pipeline parallelism</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii2d-architecture-specific-parallelism">III.2.d: Architecture-specific Parallelism</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii2e-multi-node-distributed-training">III.2.e: Multi-node distributed training</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii2f-libraries-for-distributed-deep-learning-workloads">III.2.f: Libraries for distributed deep learning workloads</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-iii3-scaling-laws">
+                      <span class="article-toc-number" aria-hidden="true">08</span>
+                      <span>Part III.3: Scaling Laws</span>
+                    </a>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-iii4-revisiting-downwards-scaling">
+                      <span class="article-toc-number" aria-hidden="true">09</span>
+                      <span>Part III.4: Revisiting downwards scaling</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#iii4a-small-language-models-slms">III.4.a: Small Language Models (SLMs)</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii4b-modern-quantization-techniques">III.4.b: Modern quantization techniques</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii4c-sparse-parameters">III.4.c: Sparse Parameters</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-iii5-what-about-model-inference">
+                      <span class="article-toc-number" aria-hidden="true">10</span>
+                      <span>Part III.5: What about model inference?</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#iii5a-generative-model-serving">III.5.a: Generative model serving</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#iii5b-fast-decoding-strategies">III.5.b: Fast decoding strategies</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-n-modern-day-and-beyond">
+                      <span class="article-toc-number" aria-hidden="true">11</span>
+                      <span>Part N: Modern Day and Beyond</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#n1-whats-up-with-these-superclusters">N.1: What’s up with these superclusters?</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#n2-how-much-bigger-are-industry-resources-than-academia">N.2: How much bigger are industry resources than academia?</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#n3-how-fast-can-we-train-old-models-with-modern-techniques">N.3: How fast can we train old models with modern techniques?</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#n4-recent-efforts-to-scale-hybrid-or-non-transformer">N.4: Recent efforts to scale hybrid or non-Transformer</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#n5-model-efficiency-benchmarks">N.5: Model efficiency Benchmarks</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#n6-startups-in-the-efficient-deep-learning-space">N.6: Startups in the Efficient Deep Learning Space</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#resources">
+                      <span class="article-toc-number" aria-hidden="true">12</span>
+                      <span>Resources</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#a1-where-to-access-free-gpus">A.1: Where to access “free” GPUs?</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#a2-large-training-and-finetuning-frameworks">A.2: Large training and finetuning frameworks</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#a3-model-compression-frameworks">A.3: Model compression frameworks</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#a4-profiling-tools">A.4: Profiling Tools</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#a5-from-scratch-style-tutorials">A.5: “From scratch”-style tutorials</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#a6-designing-deep-learning-clusters-and-network-topology">A.6: Designing deep learning clusters and network topology</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#a7-useful-surveys-on-efficiency">A.7: Useful surveys on efficiency</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#acknowledgements">
+                      <span class="article-toc-number" aria-hidden="true">13</span>
+                      <span>Acknowledgements</span>
+                    </a>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#citation">
+                      <span class="article-toc-number" aria-hidden="true">14</span>
+                      <span>Citation</span>
+                    </a>
+                    
+                  </li>
+                
+              </ol>
+            </nav>
+          
 
-      <div class="article-columns">
-        <aside class="article-meta" aria-label="About this post">
-          <dl>
-            <div>
-              <dt>Published</dt>
-              <dd>
-                <time datetime="2024-10-30T00:00:00+00:00">Oct 30, 2024</time>
-              </dd>
-            </div>
-            
-              <div>
-                <dt>
-                  Author
-                </dt>
-                <dd>
-                  <ul>
-                    
-                      <li>
-                        
-                          <a href="/">Alex Zhang</a>
-                        
-                      </li>
-                    
-                  </ul>
-                </dd>
-              </div>
-            
-            
-              <div>
-                <dt>
-                  Affiliation
-                </dt>
-                <dd>
-                  <ul>
-                    
-                      <li>Princeton University</li>
-                    
-                  </ul>
-                </dd>
-              </div>
-            
-            
-              <div>
-                <dt>Links</dt>
-                <dd>
-                  <ul>
-                    
-                      <li>
-                        <a href="https://x.com/a1zhang/status/1851963904491950132" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-                              <span>X</span></a>
-                      </li>
-                    
-                  </ul>
-                </dd>
-              </div>
-            
-          </dl>
-        </aside>
-
-        
-          <nav class="article-toc" aria-label="Table of contents">
-            <ol>
-              
-                <li>
-                  <a href="#part-i-the-beginning-1980s-2011">
-                    <span class="article-toc-number" aria-hidden="true">01</span>
-                    <span>Part I. The Beginning (1980s-2011)</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#i1-existing-fast-linear-algebra-methods">I.1. Existing Fast Linear Algebra Methods</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#i2-compute-unified-device-architecture-cuda-2006">I.2. Compute Unified Device Architecture (CUDA), 2006</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-ii-oh-s-deep-learning-works-2012-2020">
-                    <span class="article-toc-number" aria-hidden="true">02</span>
-                    <span>Part II: Oh s***— Deep learning works! (2012-2020)</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#part-ii1-the-first-breakthrough-on-images">Part II.1: The first breakthrough on images!</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#part-ii2-deep-learning-frameworks-emerge">Part II.2: Deep learning frameworks emerge</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#part-ii3-new-deep-learning-architectures-emerge">Part II.3: New deep learning architectures emerge</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#part-ii4-efficient-convergence-inductive-biases-and-architectural-choices">Part II.4: Efficient convergence. Inductive biases and architectural choices</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-ii5-efficient-convergence-optimizers">
-                    <span class="article-toc-number" aria-hidden="true">03</span>
-                    <span>Part II.5: Efficient convergence. Optimizers</span>
-                  </a>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-ii6-pause-how-much-of-this-scale-is-really-necessary">
-                    <span class="article-toc-number" aria-hidden="true">04</span>
-                    <span>Part II.6: Pause. How much of this scale is really necessary</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#ii6a-model-pruning">II.6.a: Model Pruning</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#ii6b-embedding-pruning-or-hashing">II.6.b: Embedding Pruning or Hashing</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#ii6c-quantization">II.6.c: Quantization</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#ii6d-the-grandfather-of-efficient-ml-and-tinyml">II.6.d: The Grandfather of Efficient ML and TinyML</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-iix-hardware">
-                    <span class="article-toc-number" aria-hidden="true">05</span>
-                    <span>Part II.x: Hardware</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#iix1-nvidia-gpus-from-tesla-2006-to-ampere-2020">II.x.1: NVIDIA GPUs from Tesla (2006) to Ampere (2020)</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iix2-googles-tensor-processing-units-tpus">II.x.2: Google’s Tensor Processing Units (TPUs)</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-iii-the-era-of-scale-till-we-fail-2020-now">
-                    <span class="article-toc-number" aria-hidden="true">06</span>
-                    <span>Part III: The Era of Scale till we Fail (2020-Now)</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#part-iii0-lets-talk-about-the-h100-gpu">Part III.0: Let’s talk about the H100 GPU</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#part-iii1-the-era-of-scale-on-a-single-gpu">Part III.1: The Era of Scale (on a single GPU)</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii10-early-insights">III.1.0: Early insights</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii1a-shaving-complexity-through-approximate-methods">III.1.a: Shaving complexity through Approximate Methods</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii1b-architecture-design">III.1.b: Architecture Design</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii1c-fine-tuning-large-models-efficiently">III.1.c: Fine-tuning Large Models Efficiently</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii1d-fused-kernels-and-the-gpgpu">III.1.d: Fused kernels and the GPGPU</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii1e-deep-learning-compilers">III.1.e: Deep Learning Compilers</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-iii2-the-era-of-scale-distributed-version">
-                    <span class="article-toc-number" aria-hidden="true">07</span>
-                    <span>Part III.2: The Era of Scale (distributed version)</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#iii2a-data-parallelism">III.2.a: Data parallelism</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii2b-model-parallelism">III.2.b: Model parallelism</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii2c-pipeline-parallelism">III.2.c: Pipeline parallelism</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii2d-architecture-specific-parallelism">III.2.d: Architecture-specific Parallelism</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii2e-multi-node-distributed-training">III.2.e: Multi-node distributed training</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii2f-libraries-for-distributed-deep-learning-workloads">III.2.f: Libraries for distributed deep learning workloads</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-iii3-scaling-laws">
-                    <span class="article-toc-number" aria-hidden="true">08</span>
-                    <span>Part III.3: Scaling Laws</span>
-                  </a>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-iii4-revisiting-downwards-scaling">
-                    <span class="article-toc-number" aria-hidden="true">09</span>
-                    <span>Part III.4: Revisiting downwards scaling</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#iii4a-small-language-models-slms">III.4.a: Small Language Models (SLMs)</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii4b-modern-quantization-techniques">III.4.b: Modern quantization techniques</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii4c-sparse-parameters">III.4.c: Sparse Parameters</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-iii5-what-about-model-inference">
-                    <span class="article-toc-number" aria-hidden="true">10</span>
-                    <span>Part III.5: What about model inference?</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#iii5a-generative-model-serving">III.5.a: Generative model serving</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#iii5b-fast-decoding-strategies">III.5.b: Fast decoding strategies</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-n-modern-day-and-beyond">
-                    <span class="article-toc-number" aria-hidden="true">11</span>
-                    <span>Part N: Modern Day and Beyond</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#n1-whats-up-with-these-superclusters">N.1: What’s up with these superclusters?</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#n2-how-much-bigger-are-industry-resources-than-academia">N.2: How much bigger are industry resources than academia?</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#n3-how-fast-can-we-train-old-models-with-modern-techniques">N.3: How fast can we train old models with modern techniques?</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#n4-recent-efforts-to-scale-hybrid-or-non-transformer">N.4: Recent efforts to scale hybrid or non-Transformer</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#n5-model-efficiency-benchmarks">N.5: Model efficiency Benchmarks</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#n6-startups-in-the-efficient-deep-learning-space">N.6: Startups in the Efficient Deep Learning Space</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#resources">
-                    <span class="article-toc-number" aria-hidden="true">12</span>
-                    <span>Resources</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#a1-where-to-access-free-gpus">A.1: Where to access “free” GPUs?</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#a2-large-training-and-finetuning-frameworks">A.2: Large training and finetuning frameworks</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#a3-model-compression-frameworks">A.3: Model compression frameworks</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#a4-profiling-tools">A.4: Profiling Tools</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#a5-from-scratch-style-tutorials">A.5: “From scratch”-style tutorials</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#a6-designing-deep-learning-clusters-and-network-topology">A.6: Designing deep learning clusters and network topology</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#a7-useful-surveys-on-efficiency">A.7: Useful surveys on efficiency</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#acknowledgements">
-                    <span class="article-toc-number" aria-hidden="true">13</span>
-                    <span>Acknowledgements</span>
-                  </a>
-                  
-                </li>
-              
-                <li>
-                  <a href="#citation">
-                    <span class="article-toc-number" aria-hidden="true">14</span>
-                    <span>Citation</span>
-                  </a>
-                  
-                </li>
-              
-            </ol>
-          </nav>
-        
-
-        <article class="article-body">
-          <p><em>This post offers a comprehensive and chronological guide to advances in deep learning from the perspective of efficiency: things like clusters, individual hardware, deep learning libraries, compilers — even architectural changes. This post is not a survey paper, and is intended to provide the reader with broader intuition about this field —  it would be impossible to include every little detail that has emerged throughout the last 40 years. The posted X thread <a href="https://x.com/a1zhang/status/1851963904491950132" rel="external nofollow noopener" target="_blank">https://x.com/a1zhang/status/1851963904491950132</a> also has a very high-level summary of what to expect!</em></p>
+          
+      <article class="article-body">
+        <p><em>This post offers a comprehensive and chronological guide to advances in deep learning from the perspective of efficiency: things like clusters, individual hardware, deep learning libraries, compilers — even architectural changes. This post is not a survey paper, and is intended to provide the reader with broader intuition about this field —  it would be impossible to include every little detail that has emerged throughout the last 40 years. The posted X thread <a href="https://x.com/a1zhang/status/1851963904491950132" rel="external nofollow noopener" target="_blank">https://x.com/a1zhang/status/1851963904491950132</a> also has a very high-level summary of what to expect!</em></p>
 
 <p><strong>Preface.</strong> The field of deep learning has flourished in the past decade to the point where it is hard as both a researcher and a student to keep track of what is going on. Sometimes, I even find it hard to keep track of the <strong>actual</strong> direction of the field. In a field that often feels hand-wavy and where many methods and results feel lackluster in practice, I wanted to at least get a sense for progress in how we got to where we are now.</p>
 
@@ -2413,10 +2414,10 @@ Andrej Karpathy’s super efficient implementation of GPT-2 (124M parameters) ca
 <li id="fn:58"><p>A lot more details about each generation of these servers can be found here: https://training.continuumlabs.ai/infrastructure/servers-and-chips/nvidia-dgx-2 <a href="#fnref:58" class="reversefootnote" role="doc-backlink">↩</a></p></li>
 </ol></div>
 
-          
-            <section class="article-references">
-              <h2 id="references">References</h2>
-              <ol class="references" id="references-list">
+        
+          <section class="article-references">
+            <h2 id="references">References</h2>
+            <ol class="references" id="references-list">
 <li>
 <span id="6795724">LeCun, Y., Boser, B., Denker, J. S., Henderson, D., Howard, R. E., Hubbard, W., &amp; Jackel, L. D. (1989). Backpropagation Applied to Handwritten Zip Code Recognition. <i>Neural Computation</i>, <i>1</i>(4), 541–551. <a href="https://doi.org/10.1162/neco.1989.1.4.541" rel="external nofollow noopener" target="_blank">https://doi.org/10.1162/neco.1989.1.4.541</a></span>
 </li>
@@ -2619,11 +2620,13 @@ Andrej Karpathy’s super efficient implementation of GPT-2 (124M parameters) ca
 <span id="cai2024medusasimplellminference">Cai, T., Li, Y., Geng, Z., Peng, H., Lee, J. D., Chen, D., &amp; Dao, T. (2024). <i>Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads</i>. <a href="https://arxiv.org/abs/2401.10774" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2401.10774</a></span>
 </li>
 </ol>
-            </section>
-          
-        </article>
-      </div>
-    </main>
+          </section>
+        
+      </article>
+    
+        </div>
+      </main>
+    
 
     <!-- Footer -->
     
@@ -2773,243 +2776,6 @@ Andrej Karpathy’s super efficient implementation of GPT-2 (124M parameters) ca
 
 
     
-  <script type="module" src="/assets/js/search/ninja-keys.min.js?601a2d3465e2a52bec38b600518d5f70"></script>
-  <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
-  <script>
-    let searchTheme = determineComputedTheme();
-    const ninjaKeys = document.querySelector('ninja-keys');
-
-    if (searchTheme === 'dark') {
-      ninjaKeys.classList.add('dark');
-    } else {
-      ninjaKeys.classList.remove('dark');
-    }
-
-    const openSearchModal = () => {
-      // collapse navbarNav if expanded on mobile
-      const $navbarNav = $('#navbarNav');
-      if ($navbarNav.hasClass('show')) {
-        $navbarNav.collapse('hide');
-      }
-      ninjaKeys.open();
-    };
-  </script>
-  <script>
-    // get the ninja-keys element
-    const ninja = document.querySelector('ninja-keys');
-
-    // add the home and posts menu items
-    ninja.data = [{
-        id: "nav-about",
-        title: "about",
-        section: "Navigation",
-        handler: () => {
-          window.location.href = "/";
-        },
-      },{id: "nav-blog",
-              title: "blog",
-              description: "high-quality and concise technical posts",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/blog/";
-              },
-            },{id: "nav-publications-and-pre-prints",
-              title: "publications and pre-prints",
-              description: "publications by categories in reversed chronological order. *,^ denotes equal author contribution.",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/publications/";
-              },
-            },{id: "nav-misc",
-              title: "misc",
-              description: "Some other related projects and things I&#39;ve worked on in the past. Everything here is either a personal project or involvement unrelated to my research.",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/misc/";
-              },
-            },{id: "nav-academics",
-              title: "academics",
-              description: "awards &amp; coursework I&#39;ve taken / TA&#39;d for",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/academics/";
-              },
-            },{id: "post-can-alternate-bets-on-ai-progress-uncover-the-fundamental-structure-of-tasks",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'Can alternate bets on AI progress uncover the fundamental structure of “tasks?” <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "Whether we can describe how human-solvable tasks are structured, and how this informs bets on bridging symbolic algorithms and learned AI.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://csailmit.substack.com/p/can-alternate-bets-on-ai-progress", "_blank");
-            
-          },
-        },{id: "post-sparks-of-weight-space-programming-llms-can-natively-read-amp-write-neural-network-weights",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'Sparks of Weight-Space Programming: LLMs can natively read &amp; write neural network weights <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "Frontier LLMs can natively read and write neural network weights, past what we would expect from humans or conventional optimizers.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://rikiyat.github.io/blog/weight-space-programming/", "_blank");
-            
-          },
-        },{id: "post-language-model-quot-shape-quot",
-          
-            title: "Language Model &quot;Shape&quot;",
-          
-          description: "Some short musings on the shape of language models, e.g. what it means to design a language model around a harness, and not the other way around.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/shape/";
-            
-          },
-        },{id: "post-speculative-programmatic-tool-calling",
-          
-            title: "Speculative Programmatic Tool Calling",
-          
-          description: "Speculative programmatic tool calling is a class of techniques for overlapping tool call computation with the code being generated by a harness.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/spec-ptc/";
-            
-          },
-        },{id: "post-language-model-harnesses-are-compositional-generalizers",
-          
-            title: "Language model harnesses are compositional generalizers",
-          
-          description: "Harnesses can lead to compositional generalization: we observe a property in training RLMs, in which similarly structured tasks are viewed as isomorphic and all individual LM calls in the harness become in-distribution.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/harness/";
-            
-          },
-        },{id: "post-a-mini-exercise-on-the-mismanaged-geniuses-hypothesis-rlms-on-longcot",
-          
-            title: "A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)",
-          
-          description: "We study an example of the Mismanaged Geniuses Hypothesis at play on the LongCoT benchmark",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/longcot-rlm/";
-            
-          },
-        },{id: "post-the-mismanaged-geniuses-hypothesis",
-          
-            title: "The Mismanaged Geniuses Hypothesis",
-          
-          description: "We propose the mismanaged geniuses hypothesis, which posits that existing frontier language models are severely underutilized due to sub-optimal use of individual language model calls.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/mgh/";
-            
-          },
-        },{id: "post-language-models-will-be-scaffolds",
-          
-            title: "Language Models will be Scaffolds",
-          
-          description: "The language models we interact with in the near future will be what we call scaffolds today.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/scaffold/";
-            
-          },
-        },{id: "post-towards-automated-gpu-kernel-generation",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'Towards Automated GPU Kernel Generation <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "A one-year retrospective on KernelBench and progress toward automated GPU kernel generation.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://simonguo.tech/blog/2025-10-automated-gpu-kernels.html", "_blank");
-            
-          },
-        },{id: "post-recursive-language-models",
-          
-            title: "Recursive Language Models",
-          
-          description: "We propose Recursive Language Models (RLMs), an inference strategy where language models can decompose and recursively interact with input context of unbounded length through REPL environments.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2025/rlm/";
-            
-          },
-        },{id: "post-an-introspective-on-gpu-mode-s-trimul-competition",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'An Introspective on GPU MODE’s TriMul Competition <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "A short look at GPU MODE’s Triangle Multiplicative Update competition, why the kernel is hard, and what the winning submissions did.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://www.gpumode.com/news/triangle-multiplication-success", "_blank");
-            
-          },
-        },{id: "post-a-meticulous-guide-to-advances-in-deep-learning-efficiency-over-the-years",
-          
-            title: "A Meticulous Guide to Advances in Deep Learning Efficiency over the Years",
-          
-          description: "A very long and thorough guide how deep learning algorithms, hardware, libraries, compilers, and more have become more efficient.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2024/efficient-dl/";
-            
-          },
-        },{id: "post-the-annotated-kolmogorov-arnold-network-kan",
-          
-            title: "The Annotated Kolmogorov-Arnold Network (KAN)",
-          
-          description: "An annotated guide to the Kolmogorov-Arnold Network",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2024/annotated-kan/";
-            
-          },
-        },{id: "post-highlights-of-neurips-2023-from-reading-all-3584-abstracts",
-          
-            title: "Highlights of NeurIPS 2023 from Reading All 3584 Abstracts",
-          
-          description: "Just me reading through every paper abstract...",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2024/neurips2023/";
-            
-          },
-        },{id: "news-went-on-stage-with-lisa-su-ceo-of-amd-who-recognized-our-amd-gpu-programming-competition-and-announced-the-winners-picture-https-x-com-a1zhang-status-1933558754831999318",
-          title: 'Went on stage with Lisa Su, CEO of AMD, who recognized our AMD GPU programming competition and announced the winners! [[picture]](https://x.com/a1zhang/status/1933558754831999318).',
-          description: "",
-          section: "News",},{id: "news-started-as-a-researcher-at-vantai-https-www-vant-ai-under-the-wonderful-luca-naef-https-x-com-naefluca",
-          title: 'Started as a researcher at [VantAI](https://www.vant.ai/) under the wonderful [Luca Naef](https://x.com/naefluca)!',
-          description: "",
-          section: "News",},{id: "news-starting-a-research-internship-at-snapchat-focused-on-large-scale-recommendation-systems",
-          title: 'Starting a research internship at Snapchat focused on large-scale recommendation systems!',
-          description: "",
-          section: "News",},{id: "news-organized-and-went-on-ai-tigertrek-with-my-close-and-brilliant-friends-evan-dogariu-https-edogariu-github-io-michael-tang-https-michaeltang-xyz-and-jiatong-yu-https-www-cs-princeton-edu-jiatongy-we-visited-and-had-q-amp-a-39-s-at-openai-google-anthropic-redwood-research-stanford-hai-nuro-and-more",
-          title: 'Organized and went on AI TigerTrek with my close (and brilliant!) friends [Evan Dogariu](https://edogariu.github.io/), [Michael Tang](https://michaeltang.xyz/), and [Jiatong Yu](https://www.cs.princeton.edu/~jiatongy/)! We visited and had Q&amp;A&#39;s at OpenAI, Google, Anthropic, Redwood Research, Stanford HAI, Nuro, and more!',
-          description: "",
-          section: "News",},{id: "news-finished-my-internship-in-seattle-at-apple-infi-working-on-lms-in-siri",
-          title: 'Finished my internship in Seattle at Apple INFI working on LMs in Siri!',
-          description: "",
-          section: "News",},];
-  </script>
-
 
     
     
@@ -3019,7 +2785,7 @@ Andrej Karpathy’s super efficient implementation of GPT-2 (124M parameters) ca
     
       <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
     
-    <script defer src="/assets/js/article.js?ab1faf740fcd802eda85a5b25df3690a"></script>
+    <script defer src="/assets/js/article.js?786388d86c3fcabe1d4e3a5c81bb1c60"></script>
     <script src="/assets/js/shortcut-key.js"></script>
   </body>
 </html>

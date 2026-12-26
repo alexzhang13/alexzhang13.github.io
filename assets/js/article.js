@@ -1,4 +1,4 @@
-// Behaviour for posts using `layout: article`. The page is complete without
+// Behaviour for posts using `layout: article` or `essay`. The page is complete without
 // this script; it adds animated jumps, the table of contents' scroll tracking,
 // margin footnotes, citation previews and figure zoom.
 (function () {
@@ -6,7 +6,8 @@
   if (!page) return;
 
   var body = page.querySelector(".article-body");
-  var meta = page.querySelector(".article-meta");
+  // The right-hand column: the post details, or an empty margin in an essay.
+  var meta = page.querySelector(".article-meta, .article-margin");
   var toc = page.querySelector(".article-toc");
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -162,7 +163,9 @@
   function placeNotes() {
     var bodyRect = body.getBoundingClientRect();
     var metaRect = meta.getBoundingClientRect();
-    var inMargin = metaRect.left >= bodyRect.right;
+    // An essay's margin is whatever the text column leaves, which can be too
+    // narrow to read a note in.
+    var inMargin = metaRect.left >= bodyRect.right && metaRect.width >= 180;
     body.classList.toggle("has-margin-notes", inMargin);
 
     var floor = metaRect.bottom - bodyRect.top + 24;

@@ -1,15 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.3.3">Jekyll</generator><link href="https://alexzhang13.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://alexzhang13.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-26T05:18:14+00:00</updated><id>https://alexzhang13.github.io/feed.xml</id><title type="html">blank</title><subtitle>Alex Zhang&apos;s Website.
-</subtitle><entry><title type="html">Can alternate bets on AI progress uncover the fundamental structure of “tasks?”</title><link href="https://alexzhang13.github.io/blog/2026/task-structure/" rel="alternate" type="text/html" title="Can alternate bets on AI progress uncover the fundamental structure of “tasks?”" /><published>2026-11-24T00:00:00+00:00</published><updated>2026-11-24T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/task-structure</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/task-structure/"><![CDATA[<p>This post is published at <a href="https://csailmit.substack.com/p/can-alternate-bets-on-ai-progress">csailmit.substack.com</a>.</p>]]></content><author><name>Alex Zhang</name></author><summary type="html"><![CDATA[Whether we can describe how human-solvable tasks are structured, and how this informs bets on bridging symbolic algorithms and learned AI.]]></summary></entry><entry><title type="html">Sparks of Weight-Space Programming: LLMs can natively read &amp;amp; write neural network weights</title><link href="https://alexzhang13.github.io/blog/2026/weight-space-programming/" rel="alternate" type="text/html" title="Sparks of Weight-Space Programming: LLMs can natively read &amp;amp; write neural network weights" /><published>2026-11-02T00:00:00+00:00</published><updated>2026-11-02T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/weight-space-programming</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/weight-space-programming/"><![CDATA[<p>This post is published at <a href="https://rikiyat.github.io/blog/weight-space-programming/">rikiyat.github.io</a>.</p>]]></content><author><name>Alex Zhang</name></author><summary type="html"><![CDATA[Frontier LLMs can natively read and write neural network weights, past what we would expect from humans or conventional optimizers.]]></summary></entry><entry><title type="html">Language Model “Shape”</title><link href="https://alexzhang13.github.io/blog/2026/shape/" rel="alternate" type="text/html" title="Language Model “Shape”" /><published>2026-09-26T00:00:00+00:00</published><updated>2026-09-26T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/shape</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/shape/"><![CDATA[<p><strong>Alex Zhang, Sep 26, 2026.</strong></p>
-
-<p class="post-lede">Some short musings on the <span class="red-highlight">shape</span> of language models, e.g. what it means to design a language model around a harness, and not the other way around.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.3.3">Jekyll</generator><link href="https://alexzhang13.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://alexzhang13.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-26T06:05:48+00:00</updated><id>https://alexzhang13.github.io/feed.xml</id><title type="html">blank</title><subtitle>Alex Zhang&apos;s Website.
+</subtitle><entry><title type="html">Can alternate bets on AI progress uncover the fundamental structure of “tasks?”</title><link href="https://alexzhang13.github.io/blog/2026/task-structure/" rel="alternate" type="text/html" title="Can alternate bets on AI progress uncover the fundamental structure of “tasks?”" /><published>2026-11-24T00:00:00+00:00</published><updated>2026-11-24T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/task-structure</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/task-structure/"><![CDATA[<p>This post is published at <a href="https://csailmit.substack.com/p/can-alternate-bets-on-ai-progress">csailmit.substack.com</a>.</p>]]></content><author><name>Alex Zhang</name></author><summary type="html"><![CDATA[Whether we can describe how human-solvable tasks are structured, and how this informs bets on bridging symbolic algorithms and learned AI.]]></summary></entry><entry><title type="html">Sparks of Weight-Space Programming: LLMs can natively read &amp;amp; write neural network weights</title><link href="https://alexzhang13.github.io/blog/2026/weight-space-programming/" rel="alternate" type="text/html" title="Sparks of Weight-Space Programming: LLMs can natively read &amp;amp; write neural network weights" /><published>2026-11-02T00:00:00+00:00</published><updated>2026-11-02T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/weight-space-programming</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/weight-space-programming/"><![CDATA[<p>This post is published at <a href="https://rikiyat.github.io/blog/weight-space-programming/">rikiyat.github.io</a>.</p>]]></content><author><name>Alex Zhang</name></author><summary type="html"><![CDATA[Frontier LLMs can natively read and write neural network weights, past what we would expect from humans or conventional optimizers.]]></summary></entry><entry><title type="html">Language Model “Shape”</title><link href="https://alexzhang13.github.io/blog/2026/shape/" rel="alternate" type="text/html" title="Language Model “Shape”" /><published>2026-09-26T00:00:00+00:00</published><updated>2026-09-26T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/shape</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/shape/"><![CDATA[<p class="post-lede">Some short musings on the <span class="red-highlight">shape</span> of language models, e.g. what it means to design a language model around a harness, and not the other way around.</p>
 
 <p>Since the release of ChatGPT, I’ve observed that the input / output <em>shape</em> of language models has roughly remained static. A reasonable guess is that users would always prefer to use the best models available, and frontier model labs would rather not deviate from the model shape that has proven to work, because it is very expensive to bet on alternatives. As a result, all work on designing language <strong><em>agents</em></strong> has been around designing a <em>harness</em><sup id="fnref:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup> to fit the autoregressive shape of the language model. <span class="blue-highlight">This thought may appear silly to most people, but a natural question I’m interested in is whether it’s worth considering changing the shape of the language model to fit the harness.</span></p>
 
 <figure>
-<center>
-    <img src="/assets/img/shape/io_shapes.png" style="width:100%; margin-bottom: 10px" alt="Three sketches of language model input and output shapes: decoder-only, half recurrent and half dense, and a row-constrained output." />
-</center>
-    <figcaption style="width:100%; margin:auto"><em>Language model "shape" is roughly the input / output structure of our model. The most flexible and widely used shape is the autoregressive, decoder-only Transformer, but there's a wide range of tradeoffs (e.g. efficiency, long context, etc.) if we change this contract. We typically change the harness to fit the shape of a task because it's much cheaper to do so, but the amortized cost of fitting the language model shape may end up being lower.</em></figcaption>
+  <img src="/assets/img/shape/io_shapes.png" alt="Three sketches of language model input and output shapes: decoder-only, half recurrent and half dense, and a row-constrained output." />
+  <figcaption><em>Language model "shape" is roughly the input / output structure of our model. The most flexible and widely used shape is the autoregressive, decoder-only Transformer, but there's a wide range of tradeoffs (e.g. efficiency, long context, etc.) if we change this contract. We typically change the harness to fit the shape of a task because it's much cheaper to do so, but the amortized cost of fitting the language model shape may end up being lower.</em></figcaption>
 </figure>
 
 <p>This line of work falls under “model architecture research”, but modern model architecture research has mainly concerned itself with details on the ordering and properties of layers within a larger model, while the overall model still functions as a decoder-only Transformer. It’s pretty clear why this is the case: 1) decoder-only language models are extremely powerful and flexible; 2) smart model architecture choices are worth millions of dollars over the course of scaling; 3) <strong>dense</strong> next-token prediction is a natural objective over arbitrary text. There’s also still quite a bit of research to be done in this area as well, making it reasonable that it’s a center of focus at these frontier labs.<sup id="fnref:2" role="doc-noteref"><a href="#fn:2" class="footnote" rel="footnote">2</a></sup></p>
@@ -29,10 +25,8 @@
 <p>The “decoder-only Transformer” shape of language models gives us the form we are used to in language agents, which is to pass in \(\mathcal{H}_{&lt;t}\) and \(o_t\) directly as a sequence of tokens in context. The two well-known issues with this setup are that 1) the context window of the model is limited, so the agent history \(\mathcal{H}_{&lt;t}\) has to eventually be compacted, and 2) we unequally care about recent observations versus the older history, and we want to condition on the history without necessarily densely attending to each token.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/shape/agent_history.png" style="width:75%; margin-bottom: 10px" alt="A sketch of an agent trajectory where older history is sparse and the current window is attended to densely." />
-</center>
-    <figcaption style="width:75%; margin:auto"><em>Agents generally have to densely look at their recent observations, and sparsely draw from older history. Accurately retrieving from older history is a problem for linear attention or fixed state methods, which is why at least one global dense attention layer has traditionally always existed. A more cost-efficient language model shape for agents might look more like a combination of a recurrent model and a Transformer that act on the history and current observations separately, allowing dense attention locally with an "auto-compacting" history, removing the need to explicitly compact. Not saying this is provably correct, but new systems-level tradeoffs can be derived here with more creativity.</em></figcaption>
+  <img src="/assets/img/shape/agent_history.png" alt="A sketch of an agent trajectory where older history is sparse and the current window is attended to densely." />
+  <figcaption><em>Agents generally have to densely look at their recent observations, and sparsely draw from older history. Accurately retrieving from older history is a problem for linear attention or fixed state methods, which is why at least one global dense attention layer has traditionally always existed. A more cost-efficient language model shape for agents might look more like a combination of a recurrent model and a Transformer that act on the history and current observations separately, allowing dense attention locally with an "auto-compacting" history, removing the need to explicitly compact. Not saying this is provably correct, but new systems-level tradeoffs can be derived here with more creativity.</em></figcaption>
 </figure>
 
 <p>You can argue that sparse attention patterns or linear attention methods (e.g. Gated DeltaNet) partially solve this issue, but these methods are often interleaved with at least one global attention layer over the same residual stream, which represents the entire context. There have been several tricks over the years to approximate this desired behavior of “infinite context” using a base language model like <a href="https://arxiv.org/abs/2309.17453">StreamingLLM</a> (2023), but I think they are too <em>broad</em> in what tasks they try to target to actually be meaningful over just not using them. In the agent problem in particular, we can make stronger assumptions on the structure of the decaying importance of observations, tool calls, and actions with respect to time, and can bake this directly into the shape of our model. We also know that language agents don’t need to perfectly retrieve facts from their history (<em>a common issue with <a href="https://sustcsonglin.github.io/blog/2024/deltanet-1/#no-free-lunch-key-limitations-of-linear-attention">non-dense attention layers</a></em>), as a coarse view of some information is enough for the agent with this new language model shape to retrieve the actual information back into its working context.</p>
@@ -602,23 +596,16 @@ $$
   month   = "July",
   url     = "https://alexzhang13.github.io/blog/2026/harness/"
 }
-</pre></div>]]></content><author><name>Alex Zhang</name></author><category term="harness" /><category term="rlm" /><summary type="html"><![CDATA[Harnesses can lead to compositional generalization: we observe a property in training RLMs, in which similarly structured tasks are viewed as isomorphic and all individual LM calls in the harness become in-distribution.]]></summary></entry><entry><title type="html">A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)</title><link href="https://alexzhang13.github.io/blog/2026/longcot-rlm/" rel="alternate" type="text/html" title="A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)" /><published>2026-04-26T00:00:00+00:00</published><updated>2026-04-26T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/longcot-rlm</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/longcot-rlm/"><![CDATA[<p>Alex Zhang, Omar Khattab</p>
-
-<p>I believe it’s worth discussing an example of the <a href="https://alexzhang13.github.io/blog/2026/mgh/">Mismanaged Geniuses Hypothesis</a> at play: <strong>we underestimate how good language models actually are, and they are inhibited by how we use them.</strong></p>
+</pre></div>]]></content><author><name>Alex Zhang</name></author><category term="harness" /><category term="rlm" /><summary type="html"><![CDATA[Harnesses can lead to compositional generalization: we observe a property in training RLMs, in which similarly structured tasks are viewed as isomorphic and all individual LM calls in the harness become in-distribution.]]></summary></entry><entry><title type="html">A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)</title><link href="https://alexzhang13.github.io/blog/2026/longcot-rlm/" rel="alternate" type="text/html" title="A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)" /><published>2026-04-26T00:00:00+00:00</published><updated>2026-04-26T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/longcot-rlm</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/longcot-rlm/"><![CDATA[<p>I believe it’s worth discussing an example of the <a href="https://alexzhang13.github.io/blog/2026/mgh/">Mismanaged Geniuses Hypothesis</a> at play: <strong>we underestimate how good language models actually are, and they are inhibited by how we use them.</strong></p>
 
 <p>These days, I feel it’s pretty common to wake up and see a new benchmark come out which shows that “we’re not there yet”. The sense I get from these releases is that, despite perhaps the authors’ best interests, <em>it often leads to the feeling that “the latest frontier model cannot solve a certain category of task”</em>.</p>
 
 <p>I often wonder whether this is really the conclusion we should be drawing nowadays. I want to provide a small case study on <a href="https://arxiv.org/abs/2604.14140"><strong>LongCoT (Motwani et al. 2026)</strong></a>, which is a recent viral benchmark where frontier models fall somewhat short (&lt;10% overall). The thesis is fairly simple: LMs cannot solve complicated compositional reasoning tasks consisting of sub-problems they are able to solve in isolation.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/mgh_longcot/longcot_fig1.png" style="width:100%; margin-bottom: 10px" alt="teaser" />
-</center>
-    <figcaption style="width:100%; margin:auto"><em>Taken from <strong>Figure 2</strong> of the LongCoT paper. A LongCoT / LongCoT-mini task consists of a graph (often DAG) where each node is a sub-problem. The sub-problem relies on answers to incoming nodes, and these answers are needed to solve outgoing nodes.</em></figcaption>
+  <img src="/assets/img/mgh_longcot/longcot_fig1.png" alt="teaser" />
+  <figcaption><em>Taken from <strong>Figure 2</strong> of the LongCoT paper. A LongCoT / LongCoT-mini task consists of a graph (often DAG) where each node is a sub-problem. The sub-problem relies on answers to incoming nodes, and these answers are needed to solve outgoing nodes.</em></figcaption>
 </figure>
-
-<p><br />
-<!-- Add more spacing if needed: <br> --></p>
 
 <h3 id="prelim-frontier-models-and-rlms-on-longcot-mini">Prelim: Frontier Models and RLMs on LongCoT-mini</h3>
 
@@ -627,10 +614,8 @@ $$
 <p>In the paper, they report GPT-5.2 as the strongest model, solving <strong>38.7%</strong> of LongCoT-mini.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/mgh_longcot/longcot_fig2.png" style="width:85%; margin-bottom: 10px" alt="longcot figure 9 results" />
-</center>
-    <figcaption style="width:100%; margin:auto"><em>The LongCoT paper reports scores for frontier models on LongCoT-mini in <strong>Figure 9</strong>. The performance is generally low across the board, with the highest scoring model (GPT-5.2) solving 38.7% of tasks.</em></figcaption>
+  <img src="/assets/img/mgh_longcot/longcot_fig2.png" alt="longcot figure 9 results" />
+  <figcaption><em>The LongCoT paper reports scores for frontier models on LongCoT-mini in <strong>Figure 9</strong>. The performance is generally low across the board, with the highest scoring model (GPT-5.2) solving 38.7% of tasks.</em></figcaption>
 </figure>
 
 <p>For a reasoning benchmark this is quite significant, considering it is pretty hard to craft problems that LMs have not loosely seen already. Furthermore, despite my intuition that an RLM would absolutely ace this benchmark through composition, it turned out that in most cases the RLM actually reportedly performed <em>worse</em> than the base model itself. The general conclusion, also by the authors, is that RLMs need to be trained for this style of graph-based compositional reasoning.</p>
@@ -650,7 +635,7 @@ $$
 
 <div class="table-responsive">
 
-  <table class="table table-sm table-striped table-bordered">
+  <table>
     <thead>
       <tr>
         <th><strong>Method</strong></th>
@@ -700,9 +685,7 @@ $$
 <p>So overnight, I asked Claude Code to look at the trajectories, write tips for the RLM to not make mistakes, and restart the run on LongCoT-mini. When I woke up in the morning, the updated results were as follows:</p>
 
 <figure>
-<center>
-    <img src="/assets/img/mgh_longcot/plot.png" style="width:85%; margin-bottom: 10px" alt="updated longcot-mini results plot" />
-</center>
+  <img src="/assets/img/mgh_longcot/plot.png" alt="updated longcot-mini results plot" />
 </figure>
 
 <p>Not only did it greatly increase performance across the board, the overall performance jumped from <strong>38.7% —&gt; 65.6%</strong>. I also tracked partial rewards (i.e. many tasks ask for multiple answers which all need to be correct, and the model sometimes gets one wrong) which jumped the performance to well above <strong>70%</strong>! I’m pretty confident we could further push these scores, but I think the point I’m trying to make is well illustrated from this jump alone.</p>
@@ -734,7 +717,7 @@ $$
   <li>Prime Intellect’s RLM implementation in verifiers: <a href="https://github.com/PrimeIntellect-ai/verifiers/blob/main/verifiers/envs/experimental/rlm_env.py">https://github.com/PrimeIntellect-ai/verifiers/blob/main/verifiers/envs/experimental/rlm_env.py</a></li>
 </ul>
 
-<h2 id="citation">Citation</h2>
+<h3 id="citation">Citation</h3>
 <p>You can cite this blog here:</p>
 
 <div class="sptc-py" data-lang="bibtex"><pre>
@@ -745,9 +728,7 @@ $$
   month   = "April",
   url     = "https://alexzhang13.github.io/blog/2026/longcot-rlm/"
 }
-</pre></div>]]></content><author><name>Alex Zhang</name></author><category term="rlm" /><category term="mgh" /><summary type="html"><![CDATA[We study an example of the Mismanaged Geniuses Hypothesis at play on the LongCoT benchmark]]></summary></entry><entry><title type="html">The Mismanaged Geniuses Hypothesis</title><link href="https://alexzhang13.github.io/blog/2026/mgh/" rel="alternate" type="text/html" title="The Mismanaged Geniuses Hypothesis" /><published>2026-04-09T00:00:00+00:00</published><updated>2026-04-09T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/mgh</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/mgh/"><![CDATA[<p><strong>Alex Zhang, <a href="https://people.csail.mit.edu/zli11010/" style="color: inherit !important; text-decoration: none !important;">Zhening (Zed) Li</a>, and <a href="https://omarkhattab.com" style="color: inherit !important; text-decoration: none !important;">Omar Khattab</a>.</strong></p>
-
-<p><span style="color: #2C81CB;"><strong>tldr;</strong> AI models are already <span style="color: #2C81CB; font-style: italic;">good enough</span> for the next leap in capabilities.</span></p>
+</pre></div>]]></content><author><name>Alex Zhang</name></author><category term="rlm" /><category term="mgh" /><summary type="html"><![CDATA[We study an example of the Mismanaged Geniuses Hypothesis at play on the LongCoT benchmark]]></summary></entry><entry><title type="html">The Mismanaged Geniuses Hypothesis</title><link href="https://alexzhang13.github.io/blog/2026/mgh/" rel="alternate" type="text/html" title="The Mismanaged Geniuses Hypothesis" /><published>2026-04-09T00:00:00+00:00</published><updated>2026-04-09T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/mgh</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/mgh/"><![CDATA[<p><span style="color: #2C81CB;"><strong>tldr;</strong> AI models are already <span style="color: #2C81CB; font-style: italic;">good enough</span> for the next leap in capabilities.</span></p>
 
 <p>For the last decade, scaling the size and data of AI models has led to groundbreaking, super-human achievements in the capabilities of these systems. The recent success of RL and reasoning in particular implies that models can be trained to generalize on tasks we have never even solved ourselves. It is natural to believe that continuing this trend of scaling across a single neural model will be the recipe that gets us to the next jump in AI capabilities.</p>
 
@@ -758,14 +739,9 @@ $$
 <p>The <strong>mismanaged geniuses hypothesis (MGH)</strong> posits that existing frontier language models are severely underutilized due to sub-optimal use of individual language model calls. We believe that the next leap in <a href="https://alexzhang13.github.io/blog/2026/scaffold/">“language model”</a> capabilities will come not from continued scaling of existing LMs, but from enabling language models to “manage” themselves, i.e. natively decompose tasks and act on these decompositions. In particular, we believe that existing systems that let LMs decompose tasks are the limiting bottleneck, and the first step would be to define the <em>space of decompositions</em> the LM has access to. Upon figuring out this space of decompositions, the “bitter-lesson”-pilled allocation of compute would go towards training models to perform the correct decompositions.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/mgh/teaser2.png" style="width:70%; margin-bottom: 10px" alt="teaser" />
-</center>
-    <figcaption style="width:100%; margin:auto"><em><strong>Figure 1.</strong> The "mismanaged geniuses" hypothesis posits that current ways of using LMs ("geniuses") remain far from unlocking their full potential because current systems built to "manage" them (e.g. human-engineered agents) are suboptimal. We propose that instead of continuing to scale frontier LMs using current methods (<span style="color: red">in red</span>), we should focus on the "management" or decomposition aspect itself. We believe that training LMs to learn to decompose is a significantly more efficient path towards expanding LM capabilities (<span style="color: blue">in blue</span>) and could potentially unlock solutions to many tasks we care about (<span style="color: purple">in purple</span>, e.g. open scientific problems, long-horizon autonomous agents, self-improvement, etc.). In particular, a key determining factor of the success of this approach is the space of decompositions that "manager" LMs have access to and the language in which they are expressed.</em></figcaption>
+  <img src="/assets/img/mgh/teaser2.png" alt="teaser" />
+  <figcaption><em><strong>Figure 1.</strong> The "mismanaged geniuses" hypothesis posits that current ways of using LMs ("geniuses") remain far from unlocking their full potential because current systems built to "manage" them (e.g. human-engineered agents) are suboptimal. We propose that instead of continuing to scale frontier LMs using current methods (<span style="color: red">in red</span>), we should focus on the "management" or decomposition aspect itself. We believe that training LMs to learn to decompose is a significantly more efficient path towards expanding LM capabilities (<span style="color: blue">in blue</span>) and could potentially unlock solutions to many tasks we care about (<span style="color: purple">in purple</span>, e.g. open scientific problems, long-horizon autonomous agents, self-improvement, etc.). In particular, a key determining factor of the success of this approach is the space of decompositions that "manager" LMs have access to and the language in which they are expressed.</em></figcaption>
 </figure>
-
-<p><br />
-<!-- Add more spacing if needed: <br> --></p>
 
 <h3 id="you-and-i-are-not-good-managers">You and I are not good managers.</h3>
 
@@ -778,8 +754,6 @@ $$
 <p>The success of these more general scaffolds like Claude Code, OpenClaw, Hermes Agent, etc. suggest that LMs are perfectly capable of managing other LMs to solve longer-horizon tasks. Furthermore, it is natural to ask whether the “orchestrator-subagent” scaffold is sufficient for longer running tasks, with recent works like Recursive Language Models (RLMs) proposing a more expressive mechanism for describing “plans” through code execution with recursive sub-calls / tools as functions, enabling fully recursive task decomposition. In particular, RLMs show how expanding the <em>space of decompositions</em> used to manage LM sub-calls beyond API-based tool calling unlocks length generalization capabilities for LMs.</p>
 
 <p>Whether it be RLMs, coding agents, or undiscovered systems, a key unknown is the right general scaffold to train over that fully enables LMs to properly manage LMs.</p>
-
-<p><br /></p>
 
 <h3 id="using-composition-to-get-around-the-out-of-distribution-ood-problem">Using composition to get around the out-of-distribution (OOD) problem.</h3>
 
@@ -802,9 +776,9 @@ $$
   </li>
 </ol>
 
-<figure style="text-align: center">
-    <img src="/assets/img/mgh/fig.png" style="width:70%; max-width:100%; margin:0 auto 10px; display:block" alt="Figure 2: RLM decomposition evidence on long-context benchmark" />
-    <figcaption style="width:70%; max-width:100%; margin:0.75em auto 0; text-align:left"><em><strong>Figure 2.</strong> We provide evidence for two points: 1) decomposition for a task is not as difficult as directly solving the task; 2) LMs are often capable of writing the correct compositions, but do not always natively do so. To show (1), we show that a 4B parameter RLM is perfectly capable of one-shotting a task commonly reported as a "long-context benchmark" in many frontier model reports. To show (2), we show that the original model struggles to perform the task as an RLM. However, after RL-training only on a smaller, simpler version of the benchmark (i.e. 32k context, 1 needle), the model bootstraps the correct decomposition behavior to solve the bigger task.</em></figcaption>
+<figure>
+  <img src="/assets/img/mgh/fig.png" alt="Figure 2: RLM decomposition evidence on long-context benchmark" />
+  <figcaption><em><strong>Figure 2.</strong> We provide evidence for two points: 1) decomposition for a task is not as difficult as directly solving the task; 2) LMs are often capable of writing the correct compositions, but do not always natively do so. To show (1), we show that a 4B parameter RLM is perfectly capable of one-shotting a task commonly reported as a "long-context benchmark" in many frontier model reports. To show (2), we show that the original model struggles to perform the task as an RLM. However, after RL-training only on a smaller, simpler version of the benchmark (i.e. 32k context, 1 needle), the model bootstraps the correct decomposition behavior to solve the bigger task.</em></figcaption>
 </figure>
 
 <p>An exciting corollary of this hypothesis is that it implies that most of the necessary behavior that the model needs to learn during pre-training and mid-training is likely already there. Given a sufficiently well-designed scaffold that supports composition (e.g. RLMs), training out such a system through bootstrapping may be enough to draw out a general task solving system.</p>
@@ -813,7 +787,7 @@ $$
 
 <p><strong>Acknowledgements.</strong> We thank Armando Solar-Lezama and Matthew Ho for helpful feedback.</p>
 
-<h2 id="citation">Citation</h2>
+<h3 id="citation">Citation</h3>
 <p>You can cite this blog here:</p>
 
 <div class="sptc-py" data-lang="bibtex"><pre>
@@ -824,9 +798,7 @@ $$
   month   = "April",
   url     = "https://alexzhang13.github.io/blog/2026/mgh/"
 }
-</pre></div>]]></content><author><name>Alex Zhang</name></author><category term="mgh" /><category term="harness" /><summary type="html"><![CDATA[We propose the mismanaged geniuses hypothesis, which posits that existing frontier language models are severely underutilized due to sub-optimal use of individual language model calls.]]></summary></entry><entry><title type="html">Language Models will be Scaffolds</title><link href="https://alexzhang13.github.io/blog/2026/scaffold/" rel="alternate" type="text/html" title="Language Models will be Scaffolds" /><published>2026-02-25T00:00:00+00:00</published><updated>2026-02-25T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/scaffold</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/scaffold/"><![CDATA[<p><strong>Alex Zhang, Feb 25, 2026.</strong></p>
-
-<p>I have been somewhat convinced since before I started my PhD that the <em>language models we interact with in the (near) future <strong>will be what we call scaffolds today</strong></em>. For the earlier half of this decade, it was generally believed that any work other than improving the base “neural” language model (i.e. an end-to-end neural network model like Opus 4.6 or Qwen3-8B) was a contrarian take on Sutton’s <em>Bitter Lesson</em> that would ultimately fall victim to scale. And this belief was genuinely a good bet since the invention of the Transformer in 2017: religiously following this bet is how companies like OpenAI and Anthropic have exploded in valuation since. The inability to follow this bet is also what has led to academia’s weakening presence in AI, and the growing pull of industry labs for ambitious, young researchers.</p>
+</pre></div>]]></content><author><name>Alex Zhang</name></author><category term="mgh" /><category term="harness" /><summary type="html"><![CDATA[We propose the mismanaged geniuses hypothesis, which posits that existing frontier language models are severely underutilized due to sub-optimal use of individual language model calls.]]></summary></entry><entry><title type="html">Language Models will be Scaffolds</title><link href="https://alexzhang13.github.io/blog/2026/scaffold/" rel="alternate" type="text/html" title="Language Models will be Scaffolds" /><published>2026-02-25T00:00:00+00:00</published><updated>2026-02-25T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/scaffold</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/scaffold/"><![CDATA[<p>I have been somewhat convinced since before I started my PhD that the <em>language models we interact with in the (near) future <strong>will be what we call scaffolds today</strong></em>. For the earlier half of this decade, it was generally believed that any work other than improving the base “neural” language model (i.e. an end-to-end neural network model like Opus 4.6 or Qwen3-8B) was a contrarian take on Sutton’s <em>Bitter Lesson</em> that would ultimately fall victim to scale. And this belief was genuinely a good bet since the invention of the Transformer in 2017: religiously following this bet is how companies like OpenAI and Anthropic have exploded in valuation since. The inability to follow this bet is also what has led to academia’s weakening presence in AI, and the growing pull of industry labs for ambitious, young researchers.</p>
 
 <p>For the second half of this decade, my intuition tells me to bet <em>differently</em>. I’m not saying that scaling is dead; scaling is quite literally the key to everything in a data-driven strategy like deep learning. It’s more that language models are really good now: so good, that I theorize that existing <strong>neural</strong> language models are actually <strong>severely underutilized</strong>. I am implying that they are much better at general task solving than what we naively use them for. We’ve spent the better half of this decade exhausting every axis of scale we can find (e.g. data, compute, model capacity) in hopes that the neural language models we produce can edge out a few extra points on benchmarks built three years ago, but the obsession over “raw model capability” has ironically led to our evaluation metrics being completely off. How do you begin to evaluate between scaffolds like Claude Code, Codex, Cursor, and Antigravity with anything other than “vibes”? The lack of comparison is not because it doesn’t exist; it’s because we weren’t prepared for it.</p>
 
@@ -834,7 +806,7 @@ $$
 
 <p>As a researcher in AI, this should be <em>very</em> exciting. The field is generally resistant to “out-there” ideas, but the ability to produce novel, state-of-the-art systems without expensive training is at a peak. What’s even more exciting is that there isn’t “low-hanging fruit” per se (I strongly dislike this term because it implies you should pursue lazy incremental ideas), it’s more that we have once again hit a ripe period where innovative, clever ideas can make a huge impact on the direction of the field. Of course, I will continue to bet that training Recursive Language Models (RLMs) are the way to go to achieve near infinite-context LMs and produce a breakthrough in reasoning capabilities for models, but I also firmly believe that there are a plethora of other refinements or alternatives that may prove to be better. Only time will tell if <code class="language-plaintext highlighter-rouge">GPT-9-super-high-genius-think</code> ends up being a scaffold, but for now, I’m hopeful for the ideas to come.</p>
 
-<h2 id="citation">Citation</h2>
+<h3 id="citation">Citation</h3>
 <p>You can cite this blog here:</p>
 
 <div class="sptc-py" data-lang="bibtex"><pre>

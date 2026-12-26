@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-  <!-- Head -->
   <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
     <!-- Metadata, OpenGraph and Schema.org -->
 
 
@@ -183,7 +181,7 @@
 
   <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%AB%A1&lt;/text&gt;&lt;/svg&gt;">
 
-<link rel="stylesheet" href="/assets/css/main.css?1260d54b73b18e42d4598b5ffcb2f004">
+<link rel="stylesheet" href="/assets/css/main.css?4fd555e4dfcc96d456946462545b6fba">
 <link rel="canonical" href="https://alexzhang13.github.io/blog/2026/mgh/">
 
 <!-- Dark Mode -->
@@ -200,10 +198,14 @@
 
 
 
+    <!-- Article typefaces: Inter for headings and labels, Source Serif 4 for the text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;display=swap">
+    
   </head>
 
-  <!-- Body -->
-  <body class="fixed-top-nav sticky-bottom-footer">
+  <body class="article-layout fixed-top-nav sticky-bottom-footer">
     <!-- Header -->
     <header>
   <!-- Nav Bar -->
@@ -333,13 +335,6 @@
             
           
           
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
-              </button>
-            </li>
-          
           
         </ul>
       </div>
@@ -356,53 +351,53 @@
 </header>
 
 
+    
+    
+    
+
+    
+
+    
+
     <!-- Content -->
-    <div class="container mt-5" role="main">
+    
+      <main class="article-page article-page--essay">
+        <header class="article-header">
+          <h1>The Mismanaged Geniuses Hypothesis</h1>
+          <div class="article-byline">
+            
       
-        
-
-
-
-
-
-
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">The Mismanaged Geniuses Hypothesis</h1>
-    
-      <p class="post-meta">
-        Alex Zhang, Zhening Li, Omar Khattab
-        · <time datetime="2026-04-09T00:00:00+00:00">April 09, 2026</time>
-      </p>
-    
-    
-    <p class="post-tags">
+        <ul class="article-authors" aria-label="Authors">
+          
+            <li>
+              
+                <a href="/">Alex Zhang</a>
+              
+            </li>
+          
+            <li>
+              
+                <a href="https://people.csail.mit.edu/zli11010/" rel="external nofollow noopener" target="_blank">Zhening Li</a>
+              
+            </li>
+          
+            <li>
+              
+                <a href="https://omarkhattab.com" rel="external nofollow noopener" target="_blank">Omar Khattab</a>
+              
+            </li>
+          
+        </ul>
       
-        
-          
-            <a href="/blog/tag/mgh"> <i class="fa-solid fa-hashtag fa-sm"></i> mgh</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/harness"> <i class="fa-solid fa-hashtag fa-sm"></i> harness</a>
-          
-          
-        
-      
-
-      
-    </p>
     
-  </header>
+            <time datetime="2026-04-09T00:00:00+00:00">Apr 9, 2026</time>
+          </div>
+        </header>
 
-  <article class="post-content">
-    
-    <div id="markdown-content">
-      <p><strong>Alex Zhang, <a href="https://people.csail.mit.edu/zli11010/" style="color: inherit !important; text-decoration: none !important;" rel="external nofollow noopener" target="_blank">Zhening (Zed) Li</a>, and <a href="https://omarkhattab.com" style="color: inherit !important; text-decoration: none !important;" rel="external nofollow noopener" target="_blank">Omar Khattab</a>.</strong></p>
-
+        <div class="article-columns">
+          
+      <article class="article-body">
+        
 <p><span style="color: #2C81CB;"><strong>tldr;</strong> AI models are already <span style="color: #2C81CB; font-style: italic;">good enough</span> for the next leap in capabilities.</span></p>
 
 <p>For the last decade, scaling the size and data of AI models has led to groundbreaking, super-human achievements in the capabilities of these systems. The recent success of RL and reasoning in particular implies that models can be trained to generalize on tasks we have never even solved ourselves. It is natural to believe that continuing this trend of scaling across a single neural model will be the recipe that gets us to the next jump in AI capabilities.</p>
@@ -414,14 +409,9 @@
 <p>The <strong>mismanaged geniuses hypothesis (MGH)</strong> posits that existing frontier language models are severely underutilized due to sub-optimal use of individual language model calls. We believe that the next leap in <a href="https://alexzhang13.github.io/blog/2026/scaffold/">“language model”</a> capabilities will come not from continued scaling of existing LMs, but from enabling language models to “manage” themselves, i.e. natively decompose tasks and act on these decompositions. In particular, we believe that existing systems that let LMs decompose tasks are the limiting bottleneck, and the first step would be to define the <em>space of decompositions</em> the LM has access to. Upon figuring out this space of decompositions, the “bitter-lesson”-pilled allocation of compute would go towards training models to perform the correct decompositions.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/mgh/teaser2.png" style="width:70%; margin-bottom: 10px" alt="teaser">
-</center>
-    <figcaption style="width:100%; margin:auto"><em><strong>Figure 1.</strong> The "mismanaged geniuses" hypothesis posits that current ways of using LMs ("geniuses") remain far from unlocking their full potential because current systems built to "manage" them (e.g. human-engineered agents) are suboptimal. We propose that instead of continuing to scale frontier LMs using current methods (<span style="color: red">in red</span>), we should focus on the "management" or decomposition aspect itself. We believe that training LMs to learn to decompose is a significantly more efficient path towards expanding LM capabilities (<span style="color: blue">in blue</span>) and could potentially unlock solutions to many tasks we care about (<span style="color: purple">in purple</span>, e.g. open scientific problems, long-horizon autonomous agents, self-improvement, etc.). In particular, a key determining factor of the success of this approach is the space of decompositions that "manager" LMs have access to and the language in which they are expressed.</em></figcaption>
+  <img src="/assets/img/mgh/teaser2.png" alt="teaser">
+  <figcaption><em><strong>Figure 1.</strong> The "mismanaged geniuses" hypothesis posits that current ways of using LMs ("geniuses") remain far from unlocking their full potential because current systems built to "manage" them (e.g. human-engineered agents) are suboptimal. We propose that instead of continuing to scale frontier LMs using current methods (<span style="color: red">in red</span>), we should focus on the "management" or decomposition aspect itself. We believe that training LMs to learn to decompose is a significantly more efficient path towards expanding LM capabilities (<span style="color: blue">in blue</span>) and could potentially unlock solutions to many tasks we care about (<span style="color: purple">in purple</span>, e.g. open scientific problems, long-horizon autonomous agents, self-improvement, etc.). In particular, a key determining factor of the success of this approach is the space of decompositions that "manager" LMs have access to and the language in which they are expressed.</em></figcaption>
 </figure>
-
-<p><br>
-<!-- Add more spacing if needed: <br> --></p>
 
 <h3 id="you-and-i-are-not-good-managers">You and I are not good managers.</h3>
 
@@ -434,8 +424,6 @@
 <p>The success of these more general scaffolds like Claude Code, OpenClaw, Hermes Agent, etc. suggest that LMs are perfectly capable of managing other LMs to solve longer-horizon tasks. Furthermore, it is natural to ask whether the “orchestrator-subagent” scaffold is sufficient for longer running tasks, with recent works like Recursive Language Models (RLMs) proposing a more expressive mechanism for describing “plans” through code execution with recursive sub-calls / tools as functions, enabling fully recursive task decomposition. In particular, RLMs show how expanding the <em>space of decompositions</em> used to manage LM sub-calls beyond API-based tool calling unlocks length generalization capabilities for LMs.</p>
 
 <p>Whether it be RLMs, coding agents, or undiscovered systems, a key unknown is the right general scaffold to train over that fully enables LMs to properly manage LMs.</p>
-
-<p><br></p>
 
 <h3 id="using-composition-to-get-around-the-out-of-distribution-ood-problem">Using composition to get around the out-of-distribution (OOD) problem.</h3>
 
@@ -458,9 +446,9 @@
   </li>
 </ol>
 
-<figure style="text-align: center">
-    <img src="/assets/img/mgh/fig.png" style="width:70%; max-width:100%; margin:0 auto 10px; display:block" alt="Figure 2: RLM decomposition evidence on long-context benchmark">
-    <figcaption style="width:70%; max-width:100%; margin:0.75em auto 0; text-align:left"><em><strong>Figure 2.</strong> We provide evidence for two points: 1) decomposition for a task is not as difficult as directly solving the task; 2) LMs are often capable of writing the correct compositions, but do not always natively do so. To show (1), we show that a 4B parameter RLM is perfectly capable of one-shotting a task commonly reported as a "long-context benchmark" in many frontier model reports. To show (2), we show that the original model struggles to perform the task as an RLM. However, after RL-training only on a smaller, simpler version of the benchmark (i.e. 32k context, 1 needle), the model bootstraps the correct decomposition behavior to solve the bigger task.</em></figcaption>
+<figure>
+  <img src="/assets/img/mgh/fig.png" alt="Figure 2: RLM decomposition evidence on long-context benchmark">
+  <figcaption><em><strong>Figure 2.</strong> We provide evidence for two points: 1) decomposition for a task is not as difficult as directly solving the task; 2) LMs are often capable of writing the correct compositions, but do not always natively do so. To show (1), we show that a 4B parameter RLM is perfectly capable of one-shotting a task commonly reported as a "long-context benchmark" in many frontier model reports. To show (2), we show that the original model struggles to perform the task as an RLM. However, after RL-training only on a smaller, simpler version of the benchmark (i.e. 32k context, 1 needle), the model bootstraps the correct decomposition behavior to solve the bigger task.</em></figcaption>
 </figure>
 
 <p>An exciting corollary of this hypothesis is that it implies that most of the necessary behavior that the model needs to learn during pre-training and mid-training is likely already there. Given a sufficiently well-designed scaffold that supports composition (e.g. RLMs), training out such a system through bootstrapping may be enough to draw out a general task solving system.</p>
@@ -469,7 +457,7 @@
 
 <p><strong>Acknowledgements.</strong> We thank Armando Solar-Lezama and Matthew Ho for helpful feedback.</p>
 
-<h2 id="citation">Citation</h2>
+<h3 id="citation">Citation</h3>
 <p>You can cite this blog here:</p>
 
 <div class="sptc-py" data-lang="bibtex"><pre>
@@ -482,25 +470,15 @@
 }
 </pre></div>
 
-    </div>
-  </article>
 
-  
-
-  
-
-  
+        
+      </article>
     
-  
-
-  
-  
-
-  
-</div>
-
-      
-    </div>
+          <!-- Empty on purpose: article.js sets footnotes in this margin when it is wide enough -->
+          <div class="article-margin" aria-hidden="true"></div>
+        </div>
+      </main>
+    
 
     <!-- Footer -->
     
@@ -529,57 +507,6 @@
 <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
 
     
-  <!-- Masonry & imagesLoaded -->
-  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
-  <script defer src="/assets/js/masonry.js" type="text/javascript"></script>
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-  <!-- Medium Zoom JS -->
-  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
-  <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
-
-
-
-<!-- Bootstrap Table -->
-
-
-<!-- Load Common JS -->
-<script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script>
-<script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script>
-<script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script>
-
-<!-- Jupyter Open External Links New Tab -->
-<script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script>
-
-
-
-    
-  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
-
-
-  <script async src="https://badge.dimensions.ai/badge.js"></script>
-
-
-    
   
     <!-- MathJax -->
     <script type="text/javascript">
@@ -588,6 +515,9 @@
           tags: 'ams',
           
           
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true,
+          
         },
       };
     </script>
@@ -595,8 +525,6 @@
     <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
   
 
-
-    
 
     
   <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -693,12 +621,6 @@
 
 
     
-
-    
-
-    
-
-    
   <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script>
   <script>
     addBackToTop();
@@ -706,248 +628,16 @@
 
 
     
-  <script type="module" src="/assets/js/search/ninja-keys.min.js?601a2d3465e2a52bec38b600518d5f70"></script>
-  <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
-  <script>
-    let searchTheme = determineComputedTheme();
-    const ninjaKeys = document.querySelector('ninja-keys');
 
-    if (searchTheme === 'dark') {
-      ninjaKeys.classList.add('dark');
-    } else {
-      ninjaKeys.classList.remove('dark');
-    }
-
-    const openSearchModal = () => {
-      // collapse navbarNav if expanded on mobile
-      const $navbarNav = $('#navbarNav');
-      if ($navbarNav.hasClass('show')) {
-        $navbarNav.collapse('hide');
-      }
-      ninjaKeys.open();
-    };
-  </script>
-  <script>
-    // get the ninja-keys element
-    const ninja = document.querySelector('ninja-keys');
-
-    // add the home and posts menu items
-    ninja.data = [{
-        id: "nav-about",
-        title: "about",
-        section: "Navigation",
-        handler: () => {
-          window.location.href = "/";
-        },
-      },{id: "nav-blog",
-              title: "blog",
-              description: "high-quality and concise technical posts",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/blog/";
-              },
-            },{id: "nav-publications-and-pre-prints",
-              title: "publications and pre-prints",
-              description: "publications by categories in reversed chronological order. *,^ denotes equal author contribution.",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/publications/";
-              },
-            },{id: "nav-misc",
-              title: "misc",
-              description: "Some other related projects and things I&#39;ve worked on in the past. Everything here is either a personal project or involvement unrelated to my research.",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/misc/";
-              },
-            },{id: "nav-academics",
-              title: "academics",
-              description: "awards &amp; coursework I&#39;ve taken / TA&#39;d for",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/academics/";
-              },
-            },{id: "post-can-alternate-bets-on-ai-progress-uncover-the-fundamental-structure-of-tasks",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'Can alternate bets on AI progress uncover the fundamental structure of “tasks?” <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "Whether we can describe how human-solvable tasks are structured, and how this informs bets on bridging symbolic algorithms and learned AI.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://csailmit.substack.com/p/can-alternate-bets-on-ai-progress", "_blank");
-            
-          },
-        },{id: "post-sparks-of-weight-space-programming-llms-can-natively-read-amp-write-neural-network-weights",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'Sparks of Weight-Space Programming: LLMs can natively read &amp; write neural network weights <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "Frontier LLMs can natively read and write neural network weights, past what we would expect from humans or conventional optimizers.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://rikiyat.github.io/blog/weight-space-programming/", "_blank");
-            
-          },
-        },{id: "post-language-model-quot-shape-quot",
-          
-            title: "Language Model &quot;Shape&quot;",
-          
-          description: "Some short musings on the shape of language models, e.g. what it means to design a language model around a harness, and not the other way around.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/shape/";
-            
-          },
-        },{id: "post-speculative-programmatic-tool-calling",
-          
-            title: "Speculative Programmatic Tool Calling",
-          
-          description: "Speculative programmatic tool calling is a class of techniques for overlapping tool call computation with the code being generated by a harness.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/spec-ptc/";
-            
-          },
-        },{id: "post-language-model-harnesses-are-compositional-generalizers",
-          
-            title: "Language model harnesses are compositional generalizers",
-          
-          description: "Harnesses can lead to compositional generalization: we observe a property in training RLMs, in which similarly structured tasks are viewed as isomorphic and all individual LM calls in the harness become in-distribution.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/harness/";
-            
-          },
-        },{id: "post-a-mini-exercise-on-the-mismanaged-geniuses-hypothesis-rlms-on-longcot",
-          
-            title: "A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)",
-          
-          description: "We study an example of the Mismanaged Geniuses Hypothesis at play on the LongCoT benchmark",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/longcot-rlm/";
-            
-          },
-        },{id: "post-the-mismanaged-geniuses-hypothesis",
-          
-            title: "The Mismanaged Geniuses Hypothesis",
-          
-          description: "We propose the mismanaged geniuses hypothesis, which posits that existing frontier language models are severely underutilized due to sub-optimal use of individual language model calls.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/mgh/";
-            
-          },
-        },{id: "post-language-models-will-be-scaffolds",
-          
-            title: "Language Models will be Scaffolds",
-          
-          description: "The language models we interact with in the near future will be what we call scaffolds today.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/scaffold/";
-            
-          },
-        },{id: "post-towards-automated-gpu-kernel-generation",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'Towards Automated GPU Kernel Generation <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "A one-year retrospective on KernelBench and progress toward automated GPU kernel generation.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://simonguo.tech/blog/2025-10-automated-gpu-kernels.html", "_blank");
-            
-          },
-        },{id: "post-recursive-language-models",
-          
-            title: "Recursive Language Models",
-          
-          description: "We propose Recursive Language Models (RLMs), an inference strategy where language models can decompose and recursively interact with input context of unbounded length through REPL environments.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2025/rlm/";
-            
-          },
-        },{id: "post-an-introspective-on-gpu-mode-s-trimul-competition",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'An Introspective on GPU MODE’s TriMul Competition <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "A short look at GPU MODE’s Triangle Multiplicative Update competition, why the kernel is hard, and what the winning submissions did.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://www.gpumode.com/news/triangle-multiplication-success", "_blank");
-            
-          },
-        },{id: "post-a-meticulous-guide-to-advances-in-deep-learning-efficiency-over-the-years",
-          
-            title: "A Meticulous Guide to Advances in Deep Learning Efficiency over the Years",
-          
-          description: "A very long and thorough guide how deep learning algorithms, hardware, libraries, compilers, and more have become more efficient.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2024/efficient-dl/";
-            
-          },
-        },{id: "post-the-annotated-kolmogorov-arnold-network-kan",
-          
-            title: "The Annotated Kolmogorov-Arnold Network (KAN)",
-          
-          description: "An annotated guide to the Kolmogorov-Arnold Network",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2024/annotated-kan/";
-            
-          },
-        },{id: "post-highlights-of-neurips-2023-from-reading-all-3584-abstracts",
-          
-            title: "Highlights of NeurIPS 2023 from Reading All 3584 Abstracts",
-          
-          description: "Just me reading through every paper abstract...",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2024/neurips2023/";
-            
-          },
-        },{id: "news-went-on-stage-with-lisa-su-ceo-of-amd-who-recognized-our-amd-gpu-programming-competition-and-announced-the-winners-picture-https-x-com-a1zhang-status-1933558754831999318",
-          title: 'Went on stage with Lisa Su, CEO of AMD, who recognized our AMD GPU programming competition and announced the winners! [[picture]](https://x.com/a1zhang/status/1933558754831999318).',
-          description: "",
-          section: "News",},{id: "news-started-as-a-researcher-at-vantai-https-www-vant-ai-under-the-wonderful-luca-naef-https-x-com-naefluca",
-          title: 'Started as a researcher at [VantAI](https://www.vant.ai/) under the wonderful [Luca Naef](https://x.com/naefluca)!',
-          description: "",
-          section: "News",},{id: "news-starting-a-research-internship-at-snapchat-focused-on-large-scale-recommendation-systems",
-          title: 'Starting a research internship at Snapchat focused on large-scale recommendation systems!',
-          description: "",
-          section: "News",},{id: "news-organized-and-went-on-ai-tigertrek-with-my-close-and-brilliant-friends-evan-dogariu-https-edogariu-github-io-michael-tang-https-michaeltang-xyz-and-jiatong-yu-https-www-cs-princeton-edu-jiatongy-we-visited-and-had-q-amp-a-39-s-at-openai-google-anthropic-redwood-research-stanford-hai-nuro-and-more",
-          title: 'Organized and went on AI TigerTrek with my close (and brilliant!) friends [Evan Dogariu](https://edogariu.github.io/), [Michael Tang](https://michaeltang.xyz/), and [Jiatong Yu](https://www.cs.princeton.edu/~jiatongy/)! We visited and had Q&amp;A&#39;s at OpenAI, Google, Anthropic, Redwood Research, Stanford HAI, Nuro, and more!',
-          description: "",
-          section: "News",},{id: "news-finished-my-internship-in-seattle-at-apple-infi-working-on-lms-in-siri",
-          title: 'Finished my internship in Seattle at Apple INFI working on LMs in Siri!',
-          description: "",
-          section: "News",},];
-  </script>
-
-
+    
     
 
     <script src="/assets/js/sptc-code.js?b3974167040b3bad1d1b798631936045"></script>
 
+    
+      <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+    
+    <script defer src="/assets/js/article.js?786388d86c3fcabe1d4e3a5c81bb1c60"></script>
     <script src="/assets/js/shortcut-key.js"></script>
   </body>
 </html>

@@ -173,7 +173,7 @@
 
   <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%AB%A1&lt;/text&gt;&lt;/svg&gt;">
 
-<link rel="stylesheet" href="/assets/css/main.css?1260d54b73b18e42d4598b5ffcb2f004">
+<link rel="stylesheet" href="/assets/css/main.css?4fd555e4dfcc96d456946462545b6fba">
 <link rel="canonical" href="https://alexzhang13.github.io/blog/2024/annotated-kan/">
 
 <!-- Dark Mode -->
@@ -345,13 +345,6 @@
             
           
           
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
-              </button>
-            </li>
-          
           
         </ul>
       </div>
@@ -372,278 +365,286 @@
     
     
 
+    
+
+    
+
     <!-- Content -->
-    <main class="article-page">
-      <header class="article-header">
-        <h1>The Annotated Kolmogorov-Arnold Network (KAN)</h1>
-        
-          <p>An annotated guide to the Kolmogorov-Arnold Network</p>
-        
-        
-          <ul class="article-authors" aria-label="Authors">
-            
-              <li>
+    
+      <main class="article-page">
+        <header class="article-header">
+          <h1>The Annotated Kolmogorov-Arnold Network (KAN)</h1>
+          
+            <p>An annotated guide to the Kolmogorov-Arnold Network</p>
+          
+          
+      
+        <ul class="article-authors" aria-label="Authors">
+          
+            <li>
+              
+                <a href="/">Alex Zhang</a>
+              
+            </li>
+          
+        </ul>
+      
+    
+        </header>
+
+        <div class="article-columns">
+          <aside class="article-meta" aria-label="About this post">
+            <dl>
+              <div>
+                <dt>Published</dt>
+                <dd>
+                  <time datetime="2024-07-01T00:00:00+00:00">Jul 1, 2024</time>
+                </dd>
+              </div>
+              
+                <div>
+                  <dt>
+                    Author
+                  </dt>
+                  <dd>
+                    <ul>
+                      
+                        <li>
+                          
+                            <a href="/">Alex Zhang</a>
+                          
+                        </li>
+                      
+                    </ul>
+                  </dd>
+                </div>
+              
+              
+                <div>
+                  <dt>
+                    Affiliation
+                  </dt>
+                  <dd>
+                    <ul>
+                      
+                        <li>(Very) Recent Graduate of Princeton University</li>
+                      
+                    </ul>
+                  </dd>
+                </div>
+              
+              
+                <div>
+                  <dt>Links</dt>
+                  <dd>
+                    <ul>
+                      
+                        <li>
+                          <a href="https://github.com/alexzhang13/Annotated-KAN" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>
+                                <span>GitHub</span></a>
+                        </li>
+                      
+                        <li>
+                          <a href="https://x.com/a1zhang/status/1808053285053780431" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                                <span>X</span></a>
+                        </li>
+                      
+                    </ul>
+                  </dd>
+                </div>
+              
+            </dl>
+          </aside>
+
+          
+            <nav class="article-toc" aria-label="Table of contents">
+              <ol>
                 
-                  <a href="/">Alex Zhang</a>
+                  <li>
+                    <a href="#introduction">
+                      <span class="article-toc-number" aria-hidden="true">01</span>
+                      <span>Introduction</span>
+                    </a>
+                    
+                  </li>
                 
-              </li>
-            
-          </ul>
-        
-      </header>
+                  <li>
+                    <a href="#background-and-motivation">
+                      <span class="article-toc-number" aria-hidden="true">02</span>
+                      <span>Background and Motivation</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#what-is-a-kan">What is a KAN?</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#are-stacked-kan-layers-a-universal-approximator">Are Stacked KAN Layers a Universal Approximator?</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#polynomials-splines-and-b-splines">Polynomials, Splines, and B-Splines</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-i-the-minimal-kan-model-architecture">
+                      <span class="article-toc-number" aria-hidden="true">03</span>
+                      <span>Part I: The Minimal KAN Model Architecture</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#preliminaries">Preliminaries</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#the-kan-architecture-skeleton">The KAN Architecture Skeleton</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#the-kan-representation-layer">The KAN Representation Layer</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#kan-learnable-activations-b-splines">KAN Learnable Activations: B-Splines</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#computing-the-b-spline-basis-functions">Computing the B-Spline Basis Functions</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#computing-the-b-spline-activations">Computing the B-Spline Activations</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#sparsity-through-regularization">Sparsity through Regularization</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-ii-model-training">
+                      <span class="article-toc-number" aria-hidden="true">04</span>
+                      <span>Part II: Model Training</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#training-loop">Training Loop</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#network-visualization">Network Visualization</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#synthetic-example">Synthetic Example</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-iii-kan-specific-optimizations">
+                      <span class="article-toc-number" aria-hidden="true">05</span>
+                      <span>Part III: KAN-specific Optimizations</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#b-spline-optimizations-grid-extension">B-Spline Optimizations: Grid Extension</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#activation-pruning">Activation Pruning</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#fixing-symbolic-activations">Fixing Symbolic Activations</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#part-iv-applied-example">
+                      <span class="article-toc-number" aria-hidden="true">06</span>
+                      <span>Part IV: Applied Example</span>
+                    </a>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#conclusion">
+                      <span class="article-toc-number" aria-hidden="true">07</span>
+                      <span>Conclusion</span>
+                    </a>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#appendix">
+                      <span class="article-toc-number" aria-hidden="true">08</span>
+                      <span>Appendix</span>
+                    </a>
+                    
+                      <div class="article-toc-children">
+                        <ol>
+                          
+                            <li>
+                              <a href="#plotting-symbolic-and-pruned-kans">Plotting Symbolic and Pruned KANs</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#open-research-making-kans-efficient">Open Research: Making KANs Efficient</a>
+                            </li>
+                          
+                            <li>
+                              <a href="#b-spline-optimizations-changing-knot-points">B-Spline Optimizations: Changing Knot Points</a>
+                            </li>
+                          
+                        </ol>
+                      </div>
+                    
+                  </li>
+                
+                  <li>
+                    <a href="#citation">
+                      <span class="article-toc-number" aria-hidden="true">09</span>
+                      <span>Citation</span>
+                    </a>
+                    
+                  </li>
+                
+              </ol>
+            </nav>
+          
 
-      <div class="article-columns">
-        <aside class="article-meta" aria-label="About this post">
-          <dl>
-            <div>
-              <dt>Published</dt>
-              <dd>
-                <time datetime="2024-07-01T00:00:00+00:00">Jul 1, 2024</time>
-              </dd>
-            </div>
-            
-              <div>
-                <dt>
-                  Author
-                </dt>
-                <dd>
-                  <ul>
-                    
-                      <li>
-                        
-                          <a href="/">Alex Zhang</a>
-                        
-                      </li>
-                    
-                  </ul>
-                </dd>
-              </div>
-            
-            
-              <div>
-                <dt>
-                  Affiliation
-                </dt>
-                <dd>
-                  <ul>
-                    
-                      <li>(Very) Recent Graduate of Princeton University</li>
-                    
-                  </ul>
-                </dd>
-              </div>
-            
-            
-              <div>
-                <dt>Links</dt>
-                <dd>
-                  <ul>
-                    
-                      <li>
-                        <a href="https://github.com/alexzhang13/Annotated-KAN" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>
-                              <span>GitHub</span></a>
-                      </li>
-                    
-                      <li>
-                        <a href="https://x.com/a1zhang/status/1808053285053780431" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-                              <span>X</span></a>
-                      </li>
-                    
-                  </ul>
-                </dd>
-              </div>
-            
-          </dl>
-        </aside>
-
-        
-          <nav class="article-toc" aria-label="Table of contents">
-            <ol>
-              
-                <li>
-                  <a href="#introduction">
-                    <span class="article-toc-number" aria-hidden="true">01</span>
-                    <span>Introduction</span>
-                  </a>
-                  
-                </li>
-              
-                <li>
-                  <a href="#background-and-motivation">
-                    <span class="article-toc-number" aria-hidden="true">02</span>
-                    <span>Background and Motivation</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#what-is-a-kan">What is a KAN?</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#are-stacked-kan-layers-a-universal-approximator">Are Stacked KAN Layers a Universal Approximator?</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#polynomials-splines-and-b-splines">Polynomials, Splines, and B-Splines</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-i-the-minimal-kan-model-architecture">
-                    <span class="article-toc-number" aria-hidden="true">03</span>
-                    <span>Part I: The Minimal KAN Model Architecture</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#preliminaries">Preliminaries</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#the-kan-architecture-skeleton">The KAN Architecture Skeleton</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#the-kan-representation-layer">The KAN Representation Layer</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#kan-learnable-activations-b-splines">KAN Learnable Activations: B-Splines</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#computing-the-b-spline-basis-functions">Computing the B-Spline Basis Functions</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#computing-the-b-spline-activations">Computing the B-Spline Activations</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#sparsity-through-regularization">Sparsity through Regularization</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-ii-model-training">
-                    <span class="article-toc-number" aria-hidden="true">04</span>
-                    <span>Part II: Model Training</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#training-loop">Training Loop</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#network-visualization">Network Visualization</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#synthetic-example">Synthetic Example</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-iii-kan-specific-optimizations">
-                    <span class="article-toc-number" aria-hidden="true">05</span>
-                    <span>Part III: KAN-specific Optimizations</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#b-spline-optimizations-grid-extension">B-Spline Optimizations: Grid Extension</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#activation-pruning">Activation Pruning</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#fixing-symbolic-activations">Fixing Symbolic Activations</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#part-iv-applied-example">
-                    <span class="article-toc-number" aria-hidden="true">06</span>
-                    <span>Part IV: Applied Example</span>
-                  </a>
-                  
-                </li>
-              
-                <li>
-                  <a href="#conclusion">
-                    <span class="article-toc-number" aria-hidden="true">07</span>
-                    <span>Conclusion</span>
-                  </a>
-                  
-                </li>
-              
-                <li>
-                  <a href="#appendix">
-                    <span class="article-toc-number" aria-hidden="true">08</span>
-                    <span>Appendix</span>
-                  </a>
-                  
-                    <div class="article-toc-children">
-                      <ol>
-                        
-                          <li>
-                            <a href="#plotting-symbolic-and-pruned-kans">Plotting Symbolic and Pruned KANs</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#open-research-making-kans-efficient">Open Research: Making KANs Efficient</a>
-                          </li>
-                        
-                          <li>
-                            <a href="#b-spline-optimizations-changing-knot-points">B-Spline Optimizations: Changing Knot Points</a>
-                          </li>
-                        
-                      </ol>
-                    </div>
-                  
-                </li>
-              
-                <li>
-                  <a href="#citation">
-                    <span class="article-toc-number" aria-hidden="true">09</span>
-                    <span>Citation</span>
-                  </a>
-                  
-                </li>
-              
-            </ol>
-          </nav>
-        
-
-        <article class="article-body">
-          <p><strong><em>if the LaTeX is not loading, refresh the page.</em></strong></p>
+          
+      <article class="article-body">
+        <p><strong><em>if the LaTeX is not loading, refresh the page.</em></strong></p>
 
 <p>This post is analogous to and heavily inspired by the <a href="https://nlp.seas.harvard.edu/annotated-transformer/" rel="external nofollow noopener" target="_blank">Annotated Transformer</a> but for KANs. It is fully functional as a standalone notebook, and provides intuition along with the code. Most of the code was written to be easy to follow and to mimic the structure of a standard deep learning model in PyTorch, but some parts like training loops and visualization code were adapted from the <a href="https://github.com/KindXiaoming/pykan" rel="external nofollow noopener" target="_blank">original codebase</a>. We decided to remove some sections from the original paper that were deemed unimportant, and also includes some extra works to motivate future research on these models.</p>
 
@@ -2108,10 +2109,10 @@ $$
 <li id="fn:23"><p>Remember that this solution has the same inefficiencies as the pruning solution. We end up computing activations for both the B-splines and the symbolic activations. For readability, we've chosen to implement it this way, but in practice you will probably want to change this. <a href="#fnref:23" class="reversefootnote" role="doc-backlink">↩</a></p></li>
 </ol></div>
 
-          
-            <section class="article-references">
-              <h2 id="references">References</h2>
-              <ol class="references" id="references-list">
+        
+          <section class="article-references">
+            <h2 id="references">References</h2>
+            <ol class="references" id="references-list">
 <li>
 <span id="liu2024kankolmogorovarnoldnetworks">Liu, Z., Wang, Y., Vaidya, S., Ruehle, F., Halverson, J., Soljačić, M., Hou, T. Y., &amp; Tegmark, M. (2024). <i>KAN: Kolmogorov-Arnold Networks</i>. <a href="https://arxiv.org/abs/2404.19756" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2404.19756</a></span>
 </li>
@@ -2146,11 +2147,13 @@ $$
 <span id="torchkan">Bhattacharjee, S. S. (2024). TorchKAN: Simplified KAN Model with Variations. In <i>GitHub repository</i>. GitHub. <a href="https://github.com/1ssb/torchkan/" rel="external nofollow noopener" target="_blank">https://github.com/1ssb/torchkan/</a></span>
 </li>
 </ol>
-            </section>
-          
-        </article>
-      </div>
-    </main>
+          </section>
+        
+      </article>
+    
+        </div>
+      </main>
+    
 
     <!-- Footer -->
     
@@ -2300,243 +2303,6 @@ $$
 
 
     
-  <script type="module" src="/assets/js/search/ninja-keys.min.js?601a2d3465e2a52bec38b600518d5f70"></script>
-  <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
-  <script>
-    let searchTheme = determineComputedTheme();
-    const ninjaKeys = document.querySelector('ninja-keys');
-
-    if (searchTheme === 'dark') {
-      ninjaKeys.classList.add('dark');
-    } else {
-      ninjaKeys.classList.remove('dark');
-    }
-
-    const openSearchModal = () => {
-      // collapse navbarNav if expanded on mobile
-      const $navbarNav = $('#navbarNav');
-      if ($navbarNav.hasClass('show')) {
-        $navbarNav.collapse('hide');
-      }
-      ninjaKeys.open();
-    };
-  </script>
-  <script>
-    // get the ninja-keys element
-    const ninja = document.querySelector('ninja-keys');
-
-    // add the home and posts menu items
-    ninja.data = [{
-        id: "nav-about",
-        title: "about",
-        section: "Navigation",
-        handler: () => {
-          window.location.href = "/";
-        },
-      },{id: "nav-blog",
-              title: "blog",
-              description: "high-quality and concise technical posts",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/blog/";
-              },
-            },{id: "nav-publications-and-pre-prints",
-              title: "publications and pre-prints",
-              description: "publications by categories in reversed chronological order. *,^ denotes equal author contribution.",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/publications/";
-              },
-            },{id: "nav-misc",
-              title: "misc",
-              description: "Some other related projects and things I&#39;ve worked on in the past. Everything here is either a personal project or involvement unrelated to my research.",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/misc/";
-              },
-            },{id: "nav-academics",
-              title: "academics",
-              description: "awards &amp; coursework I&#39;ve taken / TA&#39;d for",
-              section: "Navigation",
-              handler: () => {
-                window.location.href = "/academics/";
-              },
-            },{id: "post-can-alternate-bets-on-ai-progress-uncover-the-fundamental-structure-of-tasks",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'Can alternate bets on AI progress uncover the fundamental structure of “tasks?” <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "Whether we can describe how human-solvable tasks are structured, and how this informs bets on bridging symbolic algorithms and learned AI.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://csailmit.substack.com/p/can-alternate-bets-on-ai-progress", "_blank");
-            
-          },
-        },{id: "post-sparks-of-weight-space-programming-llms-can-natively-read-amp-write-neural-network-weights",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'Sparks of Weight-Space Programming: LLMs can natively read &amp; write neural network weights <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "Frontier LLMs can natively read and write neural network weights, past what we would expect from humans or conventional optimizers.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://rikiyat.github.io/blog/weight-space-programming/", "_blank");
-            
-          },
-        },{id: "post-language-model-quot-shape-quot",
-          
-            title: "Language Model &quot;Shape&quot;",
-          
-          description: "Some short musings on the shape of language models, e.g. what it means to design a language model around a harness, and not the other way around.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/shape/";
-            
-          },
-        },{id: "post-speculative-programmatic-tool-calling",
-          
-            title: "Speculative Programmatic Tool Calling",
-          
-          description: "Speculative programmatic tool calling is a class of techniques for overlapping tool call computation with the code being generated by a harness.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/spec-ptc/";
-            
-          },
-        },{id: "post-language-model-harnesses-are-compositional-generalizers",
-          
-            title: "Language model harnesses are compositional generalizers",
-          
-          description: "Harnesses can lead to compositional generalization: we observe a property in training RLMs, in which similarly structured tasks are viewed as isomorphic and all individual LM calls in the harness become in-distribution.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/harness/";
-            
-          },
-        },{id: "post-a-mini-exercise-on-the-mismanaged-geniuses-hypothesis-rlms-on-longcot",
-          
-            title: "A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)",
-          
-          description: "We study an example of the Mismanaged Geniuses Hypothesis at play on the LongCoT benchmark",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/longcot-rlm/";
-            
-          },
-        },{id: "post-the-mismanaged-geniuses-hypothesis",
-          
-            title: "The Mismanaged Geniuses Hypothesis",
-          
-          description: "We propose the mismanaged geniuses hypothesis, which posits that existing frontier language models are severely underutilized due to sub-optimal use of individual language model calls.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/mgh/";
-            
-          },
-        },{id: "post-language-models-will-be-scaffolds",
-          
-            title: "Language Models will be Scaffolds",
-          
-          description: "The language models we interact with in the near future will be what we call scaffolds today.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2026/scaffold/";
-            
-          },
-        },{id: "post-towards-automated-gpu-kernel-generation",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'Towards Automated GPU Kernel Generation <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "A one-year retrospective on KernelBench and progress toward automated GPU kernel generation.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://simonguo.tech/blog/2025-10-automated-gpu-kernels.html", "_blank");
-            
-          },
-        },{id: "post-recursive-language-models",
-          
-            title: "Recursive Language Models",
-          
-          description: "We propose Recursive Language Models (RLMs), an inference strategy where language models can decompose and recursively interact with input context of unbounded length through REPL environments.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2025/rlm/";
-            
-          },
-        },{id: "post-an-introspective-on-gpu-mode-s-trimul-competition",
-          
-            // TODO: fix the svg icon position for external posts
-            title: 'An Introspective on GPU MODE’s TriMul Competition <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-          
-          description: "A short look at GPU MODE’s Triangle Multiplicative Update competition, why the kernel is hard, and what the winning submissions did.",
-          section: "Posts",
-          handler: () => {
-            
-              window.open("https://www.gpumode.com/news/triangle-multiplication-success", "_blank");
-            
-          },
-        },{id: "post-a-meticulous-guide-to-advances-in-deep-learning-efficiency-over-the-years",
-          
-            title: "A Meticulous Guide to Advances in Deep Learning Efficiency over the Years",
-          
-          description: "A very long and thorough guide how deep learning algorithms, hardware, libraries, compilers, and more have become more efficient.",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2024/efficient-dl/";
-            
-          },
-        },{id: "post-the-annotated-kolmogorov-arnold-network-kan",
-          
-            title: "The Annotated Kolmogorov-Arnold Network (KAN)",
-          
-          description: "An annotated guide to the Kolmogorov-Arnold Network",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2024/annotated-kan/";
-            
-          },
-        },{id: "post-highlights-of-neurips-2023-from-reading-all-3584-abstracts",
-          
-            title: "Highlights of NeurIPS 2023 from Reading All 3584 Abstracts",
-          
-          description: "Just me reading through every paper abstract...",
-          section: "Posts",
-          handler: () => {
-            
-              window.location.href = "/blog/2024/neurips2023/";
-            
-          },
-        },{id: "news-went-on-stage-with-lisa-su-ceo-of-amd-who-recognized-our-amd-gpu-programming-competition-and-announced-the-winners-picture-https-x-com-a1zhang-status-1933558754831999318",
-          title: 'Went on stage with Lisa Su, CEO of AMD, who recognized our AMD GPU programming competition and announced the winners! [[picture]](https://x.com/a1zhang/status/1933558754831999318).',
-          description: "",
-          section: "News",},{id: "news-started-as-a-researcher-at-vantai-https-www-vant-ai-under-the-wonderful-luca-naef-https-x-com-naefluca",
-          title: 'Started as a researcher at [VantAI](https://www.vant.ai/) under the wonderful [Luca Naef](https://x.com/naefluca)!',
-          description: "",
-          section: "News",},{id: "news-starting-a-research-internship-at-snapchat-focused-on-large-scale-recommendation-systems",
-          title: 'Starting a research internship at Snapchat focused on large-scale recommendation systems!',
-          description: "",
-          section: "News",},{id: "news-organized-and-went-on-ai-tigertrek-with-my-close-and-brilliant-friends-evan-dogariu-https-edogariu-github-io-michael-tang-https-michaeltang-xyz-and-jiatong-yu-https-www-cs-princeton-edu-jiatongy-we-visited-and-had-q-amp-a-39-s-at-openai-google-anthropic-redwood-research-stanford-hai-nuro-and-more",
-          title: 'Organized and went on AI TigerTrek with my close (and brilliant!) friends [Evan Dogariu](https://edogariu.github.io/), [Michael Tang](https://michaeltang.xyz/), and [Jiatong Yu](https://www.cs.princeton.edu/~jiatongy/)! We visited and had Q&amp;A&#39;s at OpenAI, Google, Anthropic, Redwood Research, Stanford HAI, Nuro, and more!',
-          description: "",
-          section: "News",},{id: "news-finished-my-internship-in-seattle-at-apple-infi-working-on-lms-in-siri",
-          title: 'Finished my internship in Seattle at Apple INFI working on LMs in Siri!',
-          description: "",
-          section: "News",},];
-  </script>
-
 
     
     
@@ -2546,7 +2312,7 @@ $$
     
       <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
     
-    <script defer src="/assets/js/article.js?ab1faf740fcd802eda85a5b25df3690a"></script>
+    <script defer src="/assets/js/article.js?786388d86c3fcabe1d4e3a5c81bb1c60"></script>
     <script src="/assets/js/shortcut-key.js"></script>
   </body>
 </html>
