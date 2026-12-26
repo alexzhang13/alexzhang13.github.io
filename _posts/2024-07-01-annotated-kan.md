@@ -1,5 +1,5 @@
 ---
-layout: distill
+layout: article
 title: The Annotated Kolmogorov-Arnold Network (KAN)
 date: 2024-07-01
 nav: true
@@ -22,29 +22,12 @@ engagement:
   shares: 1
 authors:
   - name: Alex Zhang
+    url: /
     affiliations:
       name: (Very) Recent Graduate of Princeton University
 featured: false
 
 bibliography: annontatedkan2024.bib
-
-# Optionally, you can add a table of contents to your post.
-# NOTES:
-#   - make sure that TOC names match the actual section names
-#     for hyperlinks within the post to work correctly.
-#   - we may want to automate TOC generation in the future using
-#     jekyll-toc plugin (https://github.com/toshimaru/jekyll-toc).
-toc:
-  - name: Introduction
-  - name: Background and Motivation
-  - name: Part I - The Minimal KAN Model Architecture
-  - name: Part II - Model Training
-  - name: Part III - KAN-specific Optimizations
-  - name: Part IV - Applied Example
-  - name: Appendix
-  - name: Citation
-  - name: Footnotes
-  - name: References
 
 # Below is an example of injecting additional post-specific styles.
 # If you use this post as a template, delete this _styles block.
@@ -77,11 +60,9 @@ The original paper is titled ["KAN: Kolmogorov-Arnold Networks"](https://arxiv.o
 Deep neural networks have been the driving force of developments in AI in the last decade. However, they currently suffer from several known issues such as a lack of interpretability, scaling issues, and data inefficiency -- in other words, while they are powerful, they are not a perfect solution.
 
 <figure>
-<center>
-    <img src="/assets/img/kan2024.jpg" width="800" alt="KAN Teaser Figure">
-    <figcaption>Teaser figure taken from the original <a
-    href="">KAN paper.</a> <d-cite key="liu2024kankolmogorovarnoldnetworks"></d-cite> </figcaption>
-</center>
+  <img src="/assets/img/kan2024.jpg" alt="KAN Teaser Figure">
+  <figcaption>Teaser figure taken from the original <a
+  href="">KAN paper.</a> <d-cite key="liu2024kankolmogorovarnoldnetworks"></d-cite></figcaption>
 </figure>
 
 Kolmogorov-Arnold Networks (KANs) are an alternative representation to standard multi-layer perceptrons (MLPs). In short, they parameterize activation functions by re-wiring the "multiplication" in an MLP's weight matrix-vector multiplication into function application. While KANs are not nearly as provably accomplished as MLPs, they are an exciting prospect for the field of AI and deserve some time for exploration.
@@ -162,8 +143,8 @@ $$
 We can plot an example for the basis functions of a B-spline with $G=5$ grid points of order $k=3$. In other words, the augmented grid size is $G+2k=11$:
 
 <figure>
-    <img src="/assets/img/B-spline.png" width="500" alt="B-spline Basis Functions">
-    <figcaption> <center>Matplotlib plot of B-spline basis functions. Notably, the basis functions, like spline polynomials, are $0$ on most of the domain. But they overlap, unlike for splines. I generated this graph by adapting code from <a href="https://github.com/johntfoster/bspline/">https://github.com/johntfoster/bspline/</a>.</center> </figcaption>
+  <img src="/assets/img/B-spline.png" alt="B-spline Basis Functions">
+  <figcaption>Matplotlib plot of B-spline basis functions. Notably, the basis functions, like spline polynomials, are $0$ on most of the domain. But they overlap, unlike for splines. I generated this graph by adapting code from <a href="https://github.com/johntfoster/bspline/">https://github.com/johntfoster/bspline/</a>.</figcaption>
 </figure>
 
 When implementing B-splines for our KAN, we are not interested in the function $$f(\cdot)$$ itself, rather we care about efficiently computing the function evaluated at a point $$f(x)$$. We will later see a nice iterative bottom-up dynamic programming formulation of the Cox-de Boor recursion.
@@ -175,20 +156,20 @@ In this section, we describe a barebones, minimal KAN model. The goal is to show
 If you're using Colab, you can run the following as if they were code blocks. This implementation is also quite GPU-unfriendly, so a CPU will suffice.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 # Code was written in Python 3.11.9, but most usable versions of Python and torch suffice.
 !pip install torch==2.3.1
 !pip install numpy==1.26.4
 !pip install matplotlib==3.9.0
 !pip install tqdm==4.66.4
 !pip install torchvision==0.18.1
-</d-code>
+```
 
 
 In an attempt to make this code barebones, I've tried to use as little dependencies as possible. I've also included type annotations for the code.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 # Python libraries
 import os
 from typing import List, Dict, Optional, Self
@@ -203,13 +184,13 @@ from torchvision import datasets, transforms
 import numpy as np
 import matplotlib.pyplot as plt
 from tqdm import tqdm
-</d-code>
+```
 
 
 The following config file holds some preset hyperparameters described in the paper. Most of these can be changed and may not even apply to a more generic KAN architecture.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 class KANConfig:
     """
     Configuration struct to define a standard KAN.
@@ -220,14 +201,14 @@ class KANConfig:
     spline_order = 3
     grid_range = [-1.0, 1.0]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-</d-code>
+```
 
 
 ### The KAN Architecture Skeleton
 If you understand how MLPs work, then the following architecture should look familiar. As always, given some set of input features $$(x_1,...,x_n)$$ and a desired output $$(y_1,...,y_m)$$, we can think of our KAN as a function $$f : \mathbb{R}^{n} \rightarrow \mathbb{R}^{m} $$ parameterized by weights $$\theta$$. Like any other deep learning model, we can decompose KANs in a layer-wise fashion and offload the computational details to the layer class. We will fully describe our model in terms of a list of integers `layer_widths`, where the first number denotes the input dimension $$n$$, and the last number denotes the output dimension $$m$$.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 class KAN(nn.Module):
     """
     Standard architecture for Kolmogorov-Arnold Networks described in the original paper.
@@ -272,7 +253,7 @@ class KAN(nn.Module):
             x = layer(x)
 
         return x
-</d-code>
+```
 
 
 ### The KAN Representation Layer
@@ -361,7 +342,7 @@ $$
 
 We can modularize the operation above into a "weighted residual layer" that acts over a matrix of $$(\text{out_dim}, \text{in_dim})$$ values. This layer is parameterized by each $$w^{(b)}_{i,j}$$ and $$w^{(s)}_{i,j}$$, so we can store $$\boldsymbol{w}^{(b)}$$ and $$\boldsymbol{w}^{(s)}$$ as parameterized weight matrices. The paper also specifies the initialization scheme of $$w^{(b)}_{i,j} \sim \mathcal{N}(0, 0.1)$$ and $$w^{(s)}_{i,j} = 1$$.<d-footnote>For all the code comments below, I notate `bsz` as the batch size. Generally, this is just an extra dimension that can be ignored during the analysis.</d-footnote>
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 class WeightedResidualLayer(nn.Module):
     """
     Defines the activation function used in the paper,
@@ -408,7 +389,7 @@ class WeightedResidualLayer(nn.Module):
         res = self.residual_weight * self.residual_fn(x[:, None, :])
         act = self.univariate_weight * post_acts
         return res + act
-</d-code>
+```
 
 
 
@@ -430,7 +411,7 @@ $$
 following by the weighted residual across each entry, then we will finally sum along the rows to get our layer output. We also define a `cache()` function to store the input vector $$\boldsymbol{x}$$ and the $$\Phi \boldsymbol{x}$$ matrix to compute regularization terms defined later.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 class KANLayer(nn.Module):
     "Defines a KAN layer from in_dim variables to out_dim variables."
 
@@ -491,14 +472,14 @@ class KANLayer(nn.Module):
         out = torch.sum(phi, dim=-1)
 
         return out
-</d-code>
+```
 
 
 ### KAN Learnable Activations: B-Splines
 Recall from the [section on B-splines](#polynomials-splines-and-b-splines) that each activation $s_{i,j}(\cdot)$ is a sum of products<d-footnote>We can equivalently think of this as a dot product between two vectors $\langle c_{i,j}, B_{i,j} (x_j) \rangle$.</d-footnote> of $G + k$ learnable coefficients and basis functions $$\sum_{h=1}^{G} c^{h}_{i,j}, B^h_{i,j} (x_j)$$ where $G$ is the grid size. The recursive definition of the B-spline basis functions requires us to define the grid points $(t_1,t_2,...,t_G)$, as well as the augmented grid points $$(t_{-k},t_{-k+1},...,t_{-1},t_{G+1},....,t_{G+k})$$<d-footnote>In the original paper, you may have noticed a G + k - 1 term. I don't define $t_0$ here, and opt to not include it for indexing sake, but you can basically just shift everything by $1$ to achieve the same effect.</d-footnote>. For now, we will define them to be the endpoints of $G+1$ equally-sized intervals on the bounded interval `[low_bound, up_bound]`<d-footnote>I mentioned this earlier, but you may notice that the augmented grid points go out of the bounded domain. This is just for convenience, but as long as they are at the bounds or outside them in the right direction, it doesn't matter what they are. You can also just set them to be the boundary points.</d-footnote> but you can also choose / learn the grid point positions. Finally, we note that we need to use the grid points in the calculation of each activation $s_{i,j}(x)$, so we broadcast into a 3D tensor.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 def generate_control_points(
     low_bound: float,
     up_bound: float,
@@ -523,7 +504,7 @@ def generate_control_points(
     # [out_dim, in_dim, G + 2k + 1]
     grid = grid[None, None, ...].expand(out_dim, in_dim, -1).contiguous()
     return grid
-</d-code>
+```
 
 
 
@@ -550,7 +531,7 @@ The following explanation is a bit verbose, so bear with me. Our grid initializa
 *tldr; we need to compute something for each element in a batch, for each activation, for each B-spline basis. we can use broadcasting to do this concisely, from the code below*
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 # Helper functions for computing B splines over a grid
 def compute_bspline(x: torch.Tensor, grid: torch.Tensor, k: int, device: torch.device):
     """
@@ -579,7 +560,7 @@ def compute_bspline(x: torch.Tensor, grid: torch.Tensor, k: int, device: torch.d
         bases = b1 + b2
 
     return bases
-</d-code>
+```
 
 
 
@@ -597,7 +578,7 @@ $$
 </center>
 </span></p>
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 class KANActivation(nn.Module):
     """
     Defines a KAN Activation layer that computes the spline(x) logic
@@ -663,7 +644,7 @@ class KANActivation(nn.Module):
         spline = torch.sum(postacts, dim=-1)
 
         return spline
-</d-code>
+```
 
 
 If you've gotten to this point, congratulations! You've read through the hardest and most important part of this article. The rest of this post talks about a generic model training loop, visualization functions, and optimizations that can be made to B-spline specific KANs. If you're interested in future directions for these models, I'd recommend reading into [Awesome-KAN](https://github.com/mintisan/awesome-kan) and getting started! Otherwise, if you'd like to have a deeper understanding of the original KAN paper, keep reading!
@@ -692,7 +673,7 @@ $$
 </span></p>
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 def l1_regularization(model: KAN):
     """
     Compute L1 regularization of activations by using
@@ -707,7 +688,7 @@ def l1_regularization(model: KAN):
         reg += l1_activations
 
     return reg
-</d-code>
+```
 
 
 In addition to wanting sparse activations for better interpretability and performance<d-footnote>In our implementation, sparsification does not yield performance benefits because we do not take advantage of any kind of efficient sparse kernels, at least not explicitly. While this post is mainly designed to be readable, an efficient implementation of KANs is very important for attempts to scale these models.</d-footnote>, we generally want to ensure we do not have duplicate activation functions. Another form of regularization is naturally entropy, which is defined as
@@ -721,7 +702,7 @@ $$
 </span></p>
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 def entropy_regularization(model: KAN):
     """
     Compute entropy regularization of activations by using
@@ -742,12 +723,12 @@ def entropy_regularization(model: KAN):
         reg += entropy
 
     return reg
-</d-code>
+```
 
 
 The regularization term is just a weighted sum of the two terms above. These regularization expressions are not specific to the B-splines representation chosen by the authors, but their effect on other choices of learnable activation functions is underexplored at the moment.
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 def regularization(
     model: KAN,
     l1_factor: float = 1,
@@ -759,7 +740,7 @@ def regularization(
     """
     return l1_factor * l1_regularization(model) + \
     entropy_factor * entropy_regularization(model)
-</d-code>
+```
 
 
 ## Part II: Model Training
@@ -769,7 +750,7 @@ In this section, we will discuss the basic training loop for a KAN, including a 
 Despite the extra machinery necessary to apply our model parameters to our input, it is easy to see that the operations themselves are differentiable. In other words, barring some extra optimization tricks that we will discuss in [Part III](#Part III - KAN-specific Optimizations), the training loop for KANs is basically just a generic deep learning train loop that takes advantage of autodifferentiation and backpropagation. We first define a function for generating training data for a function $$f(x_1,...,x_n)$$ over a bounded domain $$\mathcal{D} \in \mathbb{R}^{d}$$.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 # Helper function derived from https://github.com/KindXiaoming/pykan/blob/master/kan/utils.py
 def create_dataset(
     f,
@@ -833,13 +814,13 @@ def create_dataset(
     dataset["test_label"] = test_label.to(device)
 
     return dataset
-</d-code>
+```
 
 
 As the reader will see below, the KAN training loop is extremely simple, and uses the familiar `zero_grad()`, `backward`, `step()` PyTorch loop. We do not even use the L-BFGS<d-cite key="liu1989limited"></d-cite> optimizer specified in the original KAN paper to highlight the similarities, and opt to use the widely used Adam<d-cite key="kingma2017adammethodstochasticoptimization"></d-cite> optimizer instead. In our code, we also store and load the best validation checkpoint after training.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 # Adapted from https://github.com/KindXiaoming/pykan
 def train(
     model: KAN,
@@ -925,12 +906,12 @@ def train(
 
     return results
 
-</d-code>
+```
 
 We can also define a simple plotting function that takes the `results` dictionary from above.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 def plot_results(results: Dict[str, List[float]]):
     """
     Function for plotting the interior of a KAN, similar to the original paper.
@@ -939,14 +920,14 @@ def plot_results(results: Dict[str, List[float]]):
         plt.plot(value)
         plt.title(key)
         plt.show()
-</d-code>
+```
 
 
 ### Network Visualization
 We mostly adapt the network visualization code from the original repository. While the code is quite dense, all we need to do is plot our stored activations per layer, save the plots, then draw out the grid of network connections. You can mostly skim this code unless you're interested in prettifying the visualizations.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 def plot(model: KAN, folder="./figures", scale=0.5, title=None):
     """
     Function for plotting KANs and visualizing their activations adapted from
@@ -1054,12 +1035,12 @@ def plot(model: KAN, folder="./figures", scale=0.5, title=None):
         plt.title(title)
 
     plt.show()
-</d-code>
+```
 
 
 For example, we can visualize the base network activations with the script below.
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 f = lambda x: (torch.sin(x[:, [0]]) + x[:, [1]] ** 2)
 dataset = create_dataset(f, n_var=2, train_num=1000, test_num=100)
 
@@ -1069,12 +1050,12 @@ layer_widths = [2, 1, 1]
 model = KAN(layer_widths, config)
 model(dataset["train_input"])
 plot(model)
-</d-code>
+```
 
 
 <figure>
-    <img src="/assets/img/example_viz.png" width="400" alt="KAN Visualization">
-    <figcaption><center>Visualizing the activations of a randomly initialized KAN network.</center> </figcaption>
+  <img src="/assets/img/example_viz.png" alt="KAN Visualization">
+  <figcaption>Visualizing the activations of a randomly initialized KAN network.</figcaption>
 </figure>
 
 
@@ -1082,7 +1063,7 @@ plot(model)
 We can put this all together with a simple example. I would recommend scaling this further to a more interesting task, but for now you can verify that the model training is correct. Consider a function of the form $$f(x_1,x_2) = \exp \left( \sin(\pi x_1) + x_2^3 \right)$$. We are going to learn this function using a KAN of the form $$f(x) = \mathcal{K}_{1,1} \left( \mathcal{K}_{1,2} \left( x_1, x_2 \right) \right)$$. 
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 seed = 7
 torch.manual_seed(seed)
 np.random.seed(seed)
@@ -1110,12 +1091,12 @@ plot_results(results)
 # Plot network activations
 model(dataset["train_input"])
 plot_model(model)
-</d-code>
+```
 
 
 <figure>
-    <img src="/assets/img/simple_eval.png" width="400" alt="KAN Visualization">
-    <figcaption><center>Visualizing the activations of a trained KAN network. As expected, the activations learn (affine transformation of) the correct symbolic functions compose to form the original desired function. </center> </figcaption>
+  <img src="/assets/img/simple_eval.png" alt="KAN Visualization">
+  <figcaption>Visualizing the activations of a trained KAN network. As expected, the activations learn (affine transformation of) the correct symbolic functions compose to form the original desired function.</figcaption>
 </figure>
 
 ## Part III: KAN-specific Optimizations
@@ -1167,7 +1148,7 @@ $$
 which is of the form $AX = B$. We can thus use least-square to solve for $X$, giving us our new coefficients on our finer set of knot points.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
     def grid_extension(self, x: torch.Tensor, new_grid_size: int):
         """
         Increase granularity of B-spline activation by increasing the
@@ -1209,7 +1190,7 @@ which is of the form $AX = B$. We can thus use least-square to solve for $X$, gi
         self.grid_size = new_grid_size
         self.grid = new_grid
         self.coef = torch.nn.Parameter(new_coefs, requires_grad=True)
-</d-code>
+```
 
 
 I wanted to mention that for the `driver` parameter in `torch.linalg.lstsq`, there are certain solvers like QR decomposition that require full-rank columns on the basis functions. I've chosen to avoid these solvers, but there are several ways to go about solving the least-squares problem efficiently. 
@@ -1217,7 +1198,7 @@ I wanted to mention that for the `driver` parameter in `torch.linalg.lstsq`, the
 We can visually evaluate the accuracy of our grid extension algorithm by simply looking at the activations before and after a grid extension.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
     seed = 7
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -1245,20 +1226,18 @@ We can visually evaluate the accuracy of our grid extension algorithm by simply 
     model(dataset["train_input"])
     plot(model)
 
-</d-code>
+```
 
 <figure>
-<center>
-    <img src="/assets/img/grid_extension_2.png" width="400" alt="KAN Grid Extension from 5 to 50">
-    <figcaption>You will notice in the generated plot above that the KAN learns the correct function $$f(x_1,x_2) = (x_1^3 + x_2^2)$$. Grid extending from a grid size of 5 (left) to 50 (right) using least-squares. You can see some poor fitting behavior on the right activation, possibly due to an insufficient spread of data sampled for grid extension. </figcaption>
-</center> 
+  <img src="/assets/img/grid_extension_2.png" alt="KAN Grid Extension from 5 to 50">
+  <figcaption>You will notice in the generated plot above that the KAN learns the correct function $f(x_1,x_2) = (x_1^3 + x_2^2)$. Grid extending from a grid size of 5 (left) to 50 (right) using least-squares. You can see some poor fitting behavior on the right activation, possibly due to an insufficient spread of data sampled for grid extension.</figcaption>
 </figure>
 
 ### Activation Pruning 
 Pruning network weights is not unique to KANs, but they help the models become more readable and interpretable. Our implementation of pruning is going to be *extremely inefficient*, as we will mask out activations **after they are calculated**. There is already a large body of works for neural networks dedicated to bringing about performance benefits through pruning<d-footnote>There are both memory footprint and computation benefits to pruning. On the memory side, reducing the number of parameters is a clear benefit. On the compute side, specific pruning patterns like 2:4 pruning can be made into efficient kernels. Our implementation yields none of these benefits, and is only useful for interpreting the model.</d-footnote> so we choose to make the code simple. To begin, we can first define a mask over the activations $$\mathcal{M}_{i,j} \in \{0,1\}^{m \times n}$$ that zeros out activations belonging to pruned edges. In practice, we would want to prune *before* the computation, but tensorizing this process efficiently is not clean.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 class KANLayer(nn.Module):
     "Defines a KAN layer from in_dim variables to out_dim variables."
     "Updated to include pruning mechanism."
@@ -1278,7 +1257,7 @@ class KANLayer(nn.Module):
         # Mask out pruned edges
         phi = phi * self.activation_mask[None, ...] # <-- added mask logic
         ...
-</d-code>
+```
 
 
 We also need to define a metric for pruning. We can define this function at the high-level KAN module. For every layer, each node is assigned two scores: the input score is the absolute value of the maximum activation averaged over the training batch input<d-footnote>Ideally we want to pass in the entire training dataset when computing this, but it seems costly. For now, we just assume a large batch of data can sufficiently approximate the whole dataset.</d-footnote>, while the output score is computed the same, but for its output activations. More formally,
@@ -1297,7 +1276,7 @@ $$
 If $$\text{score}^{(\ell, \text{in})}_{i} < \theta \lor \text{score}^{(\ell, \text{out})}_{i} < \theta$$ for some threshold $\theta = 0.01$, then we can prune the node by masking its incoming and outgoing activations. We tensorize this operation as a product of two indicators below.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 class KAN(nn.Module):
   ...
   @torch.no_grad
@@ -1331,7 +1310,7 @@ class KAN(nn.Module):
           self.layers[l_idx + 1].activation_mask[:, inactive_neurons_indices] = 0
           self.layers[l_idx].activation_mask[inactive_neurons_indices, :] = 0
 
-</d-code>
+```
 
 In practice, you will call the `prune(...)` function after a certain number of training steps or post-training. Our current plotting function does not support these pruned activations, but we add this feature in the [Appendix](#appendix).
 
@@ -1339,7 +1318,7 @@ In practice, you will call the `prune(...)` function after a certain number of t
 A large selling point of the original paper is that KANs can be thought of as a sort of "pseudo-symbolic regression". In some sense, if you know the original activations before-hand or realize that the activations are converging to a known non-linear function (e.g. $b \sin(x)$), we can choose to fix these activations. There are many ways to implement this feature, but similar to [the pruning section](#activation-pruning), I've chosen to favor readability over efficiency. The original paper mentions two features that **are not implemented below**. Namely, storing coefficients affine transformations of known functions (e.g. $a f(b x + c) + d$) and fitting the current B-spline approximation to a known function. The code below allows the programmer to directly fix symbolic functions in the form of univariate Python `lambda` functions. First, we provide a function for a KAN model to fix (or unfix to the B-spline) a specific layer's activation to a specified function.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 class KAN(nn.Module):
     ...
     @torch.no_grad
@@ -1356,13 +1335,13 @@ class KAN(nn.Module):
         the output to the function {fn}. This is grossly inefficient, but works.
         """
         self.layers[layer].set_symbolic(in_index, out_index, fix, fn)
-</d-code>
+```
 
 
 We first define a `KANSymbolic` module that is analogous to the `KANActivation` module used to compute B-spline activations. Here, we store an array of functions $$\{f_{i,j}(\cdot)\}_{i \in [m], j \in [n]}$$ that are applied in the forward pass to form a matrix $$\{f_{i,j}(x_j)\}_{i \in [m], j \in [n]}$$. Each function is initialized to be an identity function. Unfortunately, there is not (to my knowledge) an efficient way to perform this operation in the general case where all the symbolic functions are unique. 
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 class KANSymbolic(nn.Module):
     "Defines and stores the Symbolic functions fixed / set for a KAN."
 
@@ -1402,13 +1381,13 @@ class KANSymbolic(nn.Module):
         Set symbolic function at specified edge to new function.
         """
         self.fns[out_index][in_index] = fn 
-</d-code>
+```
 
 
 We now have to define the symbolic activation logic inside the KAN layer. When computing the output activations, we use a similar trick to the pruning implementation by introducing a mask that is $1$ when the activation should be symbolic<d-footnote>Remember that this solution has the same inefficiencies as the pruning solution. We end up computing activations for both the B-splines and the symbolic activations. For readability, we've chosen to implement it this way, but in practice you will probably want to change this.</d-footnote> and $0$ when it should be the B-spline activation. We also add the function for setting an activation to be a symbolic function and modify the forward pass to support this operation.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 class KANLayer(nn.Module):
     def __init__(self, ...):
         ...
@@ -1441,13 +1420,13 @@ class KANLayer(nn.Module):
         # Mask out pruned edges
         phi = phi * self.activation_mask[None, ...]
         ...
-</d-code>
+```
 
 
 We can test our implementation by learning the function $$f(x_1,x_2) = \sin(x_1) + x_2^2$$ and plotting the result.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
     config = KANConfig()
     layer_widths = [2, 1, 1]
     model = KAN(layer_widths, config)
@@ -1466,29 +1445,29 @@ We can test our implementation by learning the function $$f(x_1,x_2) = \sin(x_1)
     plot_results(results)
     model(dataset["train_input"])
     plot(model)
-</d-code>
+```
 
 
 <figure>
-    <img src="/assets/img/fix_activation.jpg" width="400" alt="Fixing the activation function.">
-    <figcaption><center>We learn a [2,1,1] KAN for the function $$f(x_1,x_2) = \sin(x_1) + x_2^2$$, but we fix the first layer to have symbolic activations using a lambda function. </center> </figcaption>
+  <img src="/assets/img/fix_activation.jpg" alt="Fixing the activation function.">
+  <figcaption>We learn a [2,1,1] KAN for the function $f(x_1,x_2) = \sin(x_1) + x_2^2$, but we fix the first layer to have symbolic activations using a lambda function.</figcaption>
 </figure>
 
 ## Part IV: Applied Example
 This section will be focused on applying KANs to a standard machine learning problem. The original paper details a series of examples where KANs learn to fit a highly non-linear or compositional function. Of course, while these functions are difficult to learn, the use of learnable univariate functions makes KANs suitable for these specific tasks. I emphasized the similarities between KANs and standard deep learning models throughout this post, so I also wanted to present a deep learning example (even though it doesn't work very well). We will run through a simple example of training a KAN on the canonical MNIST handwritten digits dataset<d-cite key="lecun1998gradient"></d-cite> to show how easy it is to adapt these models for standard deep learning settings. We first download the relevant data.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 # Run these without ! in terminal, or run this cell if using colab.
 !wget www.di.ens.fr/~lelarge/MNIST.tar.gz
 !tar -zxvf MNIST.tar.gz -C data/
-</d-code>
+```
 
 
 In the interest of reusing the existing train logic we created [earlier](#training-loop), we write a function to turn a `torch.Dataset` with MNIST into the dictionary format. *For general applications, I recommend sticking with the torch Dataloader framework*.
 
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 def split_torch_dataset(train_data, test_data):
     """
     Quick function for splitting dataset into format used
@@ -1522,12 +1501,12 @@ def split_torch_dataset(train_data, test_data):
     print('test label size', dataset['test_label'].shape)
 
     return dataset
-</d-code>
+```
 
 
 Finally, like all previous examples, we can run a training loop over the MNIST dataset. We compute the training loss using the standard binary cross-entropy loss and define the KAN to produce logits from 0-9. Due to restrictions in our `train()` function, we define our test loss as the total number of incorrectly marked samples out of $100$ validation samples.
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 config = KANConfig()
 config.grid_size = 10
 layer_widths = [28 * 28, 64, 10]
@@ -1555,7 +1534,7 @@ results = train(
     loss_fn_eval=lambda x, y: (torch.argmax(x, dim=-1) != torch.argmax(y, dim=-1)).sum()
 )
 plot_results(results)
-</d-code>
+```
 
 You may notice that the training is significantly slower even for such a small model. Furthermore, the results here are not good as expected. I'm confident that with sufficient tuning of the model you can get MNIST to work (there are examples of more [sophisticated KAN implementations](https://github.com/1ssb/torchkan) <d-cite key="torchkan"></d-cite> that perform extremely well), but the above example raises questions about the efficiency of the original implementation. Before we are able to properly scale these models, we need to first study the choice of parameterization and whether we should even treat KANs the way we treat MLPs.
 
@@ -1572,7 +1551,7 @@ The plotting function defined in [Network Visualization](#network-visualization)
 ### Open Research: Making KANs Efficient
 It is known that these models currently do not scale well due to both memory and compute inefficiencies. Of course, it is unknown whether scaling these models will be useful, but the authors posit that they are more parameter efficient than standard deep learning models because of the flexibility of their learned univariate functions. As you saw in the [MNIST example](#part-iv-applied-example), it is not easy to scale the model even for MNIST training. I sort of avoided this question before, but I want to highlight a few reasons for these slowdowns.
 1. We fully materialize a lot of intermediate activations for the sake of demonstration, but even in an optimized implementation, some of these intermediate activations are unavoidable. Generally, materializing intermediate activations means lots of movement between DRAM and the processors, which can cause significant slowdown. There is a repository called [KAN-benchmarking](#https://github.com/Jerry-Master/KAN-benchmarking) dedicated to evaluating different KAN implementations. *I may include an extra section on profiling in the future.*
-2. Each activation $$\Phi_{i,j}$$ or edge in the network is potentially different. At an machine instruction level, this means that we cannot take advantage of SIMD or SIMT that standard GEMM or GEMV operations have on the GPU. There are alternative implementations of KANs that were mentioned earlier that attempt to get around these issues <d-cite key="ta2024bsrbfkancombinationbsplinesradial,bozorgasl2024wavkanwaveletkolmogorovarnoldnetworks,ss2024chebyshevpolynomialbasedkolmogorovarnoldnetworks">, but even then they do not scale well compared to MLPs. I suspect the choice of the family of parameterized activations will be extremely important moving forward.
+2. Each activation $$\Phi_{i,j}$$ or edge in the network is potentially different. At an machine instruction level, this means that we cannot take advantage of SIMD or SIMT that standard GEMM or GEMV operations have on the GPU. There are alternative implementations of KANs that were mentioned earlier that attempt to get around these issues <d-cite key="ta2024bsrbfkancombinationbsplinesradial,bozorgasl2024wavkanwaveletkolmogorovarnoldnetworks,ss2024chebyshevpolynomialbasedkolmogorovarnoldnetworks"></d-cite>, but even then they do not scale well compared to MLPs. I suspect the choice of the family of parameterized activations will be extremely important moving forward.
 
 
 ### B-Spline Optimizations: Changing Knot Points

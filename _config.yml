@@ -584,6 +584,16 @@ third_party_libraries:
     url:
       js: "https://cdnjs.cloudflare.com/polyfill/v{{version}}/polyfill.min.js?features=es6"
     version: "3"
+  prism:
+    integrity:
+      js:
+        core: "sha256-bKrTFt2ZHyT4AE4LnBnAVctYKf9l6XP77kBvltgbjn4="
+        python: "sha256-7UOFaFvPLUk1yNu6tL3hZgPaEyngktK/NsPa3WfpqFw="
+    url:
+      js:
+        core: "https://cdn.jsdelivr.net/npm/prismjs@{{version}}/components/prism-core.min.js"
+        python: "https://cdn.jsdelivr.net/npm/prismjs@{{version}}/components/prism-python.min.js"
+    version: "1.30.0"
   pseudocode:
     integrity:
       css: "sha256-VwMV//xgBPDyRFVSOshhRhzJRDyBmIACniLPpeXNUdc="

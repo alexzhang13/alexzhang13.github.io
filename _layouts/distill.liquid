@@ -13,7 +13,13 @@
       <script defer src="{{ '/assets/js/zoom.js' | relative_url | bust_file_cache }}"></script>
     {% endif %}
     {% include scripts/jquery.liquid %}
-    {% include scripts/mathjax.liquid %}
+    {% comment %}
+      MathJax is the only math renderer on this page, so it also takes the $...$ inline math Distill posts use.
+      Do not add a "katex" entry to d-front-matter below: it makes the Distill template fetch KaTeX and rewrite
+      every text node holding a "$" while MathJax is still typesetting those same nodes, and whenever KaTeX gets
+      there first, MathJax aborts and leaves the page's \(...\) math as raw TeX.
+    {% endcomment %}
+    {% include scripts/mathjax.liquid inline_dollars=true %}
     <!-- Distill js -->
     <script src="{{ '/assets/js/distillpub/template.v2.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/distillpub/transforms.v2.js' | relative_url }}"></script>
@@ -50,21 +56,7 @@
                   ]
                 }{% if forloop.last == false %},{% endif %}
                 {% endfor %}
-              ],
-              "katex": {
-                "delimiters": [
-                  {
-                    "left": "$",
-                    "right": "$",
-                    "display": false
-                  },
-                  {
-                    "left": "$$",
-                    "right": "$$",
-                    "display": true
-                  }
-                ]
-              }
+              ]
             }
       </script>
     </d-front-matter>

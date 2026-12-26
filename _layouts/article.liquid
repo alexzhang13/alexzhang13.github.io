@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include head.liquid %}
+    <!-- Article typefaces: Inter for headings and labels, Source Serif 4 for the text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;display=swap"
+    >
+    {% if page._styles %}
+      <!-- Page/Post style -->
+      <style type="text/css">
+        {{ page._styles }}
+      </style>
+    {% endif %}
+  </head>
+
+  <body class="article-layout {% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+    <!-- Header -->
+    {% include header.liquid %}
+
+    {% capture article_references %}{% if page.bibliography %}{% distill_bibliography %}{% endif %}{% endcapture %}
+    {% assign article = content | article_prepare: article_references %}
+    {% assign affiliations = page.authors | map: 'affiliations' | compact | map: 'name' | compact | uniq %}
+
+    <!-- Content -->
+    <main class="article-page">
+      <header class="article-header">
+        <h1>{{ page.title }}</h1>
+        {% if page.description %}
+          <p>{{ page.description }}</p>
+        {% endif %}
+        {% if page.authors %}
+          <ul class="article-authors" aria-label="Authors">
+            {% for author in page.authors %}
+              <li>
+                {% if author.url %}
+                  <a href="{{ author.url }}">{{ author.name | escape }}</a>
+                {% else %}
+                  {{ author.name | escape }}
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </header>
+
+      <div class="article-columns">
+        <aside class="article-meta" aria-label="About this post">
+          <dl>
+            <div>
+              <dt>Published</dt>
+              <dd>
+                <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %-d, %Y' }}</time>
+              </dd>
+            </div>
+            {% if page.authors %}
+              <div>
+                <dt>
+                  {% if page.authors.size > 1 %}Authors{% else %}Author{% endif %}
+                </dt>
+                <dd>
+                  <ul>
+                    {% for author in page.authors %}
+                      <li>
+                        {% if author.url %}
+                          <a href="{{ author.url }}">{{ author.name | escape }}</a>
+                        {% else %}
+                          {{ author.name | escape }}
+                        {% endif %}
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </dd>
+              </div>
+            {% endif %}
+            {% if affiliations.size > 0 %}
+              <div>
+                <dt>
+                  {% if affiliations.size > 1 %}Affiliations{% else %}Affiliation{% endif %}
+                </dt>
+                <dd>
+                  <ul>
+                    {% for affiliation in affiliations %}
+                      <li>{{ affiliation | escape }}</li>
+                    {% endfor %}
+                  </ul>
+                </dd>
+              </div>
+            {% endif %}
+            {% if page.card_links.size > 0 %}
+              <div>
+                <dt>Links</dt>
+                <dd>
+                  <ul>
+                    {% for link in page.card_links %}
+                      <li>
+                        <a href="{{ link.url }}" target="_blank" rel="noopener">
+                          {%- case link.kind -%}
+                            {%- when 'arxiv' -%}
+                              <i class="ai ai-arxiv" aria-hidden="true"></i>
+                              <span>arXiv</span>
+                            {%- when 'github' -%}
+                              <i class="fa-brands fa-github" aria-hidden="true"></i>
+                              <span>GitHub</span>
+                            {%- when 'x' -%}
+                              <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                              <span>X</span>
+                            {%- when 'neurips' -%}
+                              <i class="fa-solid fa-chalkboard" aria-hidden="true"></i>
+                              <span>{{ link.label | escape }}</span>
+                            {%- else -%}
+                              <i class="fa-solid fa-link" aria-hidden="true"></i>
+                              <span>{{ link.label | escape }}</span>
+                          {%- endcase -%}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </dd>
+              </div>
+            {% endif %}
+          </dl>
+        </aside>
+
+        {% if article.toc.size > 0 %}
+          <nav class="article-toc" aria-label="Table of contents">
+            <ol>
+              {% for section in article.toc %}
+                <li>
+                  <a href="#{{ section.id }}">
+                    <span class="article-toc-number" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                    <span>{{ section.title | escape }}</span>
+                  </a>
+                  {% if section.children.size > 0 %}
+                    <div class="article-toc-children">
+                      <ol>
+                        {% for child in section.children %}
+                          <li>
+                            <a href="#{{ child.id }}">{{ child.title | escape }}</a>
+                          </li>
+                        {% endfor %}
+                      </ol>
+                    </div>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ol>
+          </nav>
+        {% endif %}
+
+        <article class="article-body">
+          {{ article.html }}
+          {% if article.references %}
+            <section class="article-references">
+              <h2 id="references">References</h2>
+              {{ article.references }}
+            </section>
+          {% endif %}
+        </article>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    {% include footer.liquid %}
+
+    <!-- JavaScripts -->
+    {% include scripts/jquery.liquid %}
+    {% include scripts/bootstrap.liquid %}
+    {% include scripts/mathjax.liquid inline_dollars=true %}
+    {% include scripts/analytics.liquid %}
+    {% include scripts/progressBar.liquid %}
+    {% include scripts/back_to_top.liquid %}
+    {% include scripts/search.liquid %}
+    {% if page.code_comparison %}
+      <!-- Prism highlights the Python in the trajectory viewer; data-manual keeps it away from other code blocks -->
+      <script
+        defer
+        data-manual
+        src="{{ site.third_party_libraries.prism.url.js.core }}"
+        integrity="{{ site.third_party_libraries.prism.integrity.js.core }}"
+        crossorigin="anonymous"
+      ></script>
+      <script
+        defer
+        src="{{ site.third_party_libraries.prism.url.js.python }}"
+        integrity="{{ site.third_party_libraries.prism.integrity.js.python }}"
+        crossorigin="anonymous"
+      ></script>
+    {% endif %}
+    {% include scripts/code_comparison.liquid %}
+    {% include scripts/sptc_code.liquid %}
+    {% if site.enable_medium_zoom %}
+      <script
+        defer
+        src="{{ site.third_party_libraries.medium_zoom.url.js }}"
+        integrity="{{ site.third_party_libraries.medium_zoom.integrity.js }}"
+        crossorigin="anonymous"
+      ></script>
+    {% endif %}
+    <script defer src="{{ '/assets/js/article.js' | relative_url | bust_file_cache }}"></script>
+    <script src="{{ '/assets/js/shortcut-key.js' | relative_url }}"></script>
+  </body>
+</html>

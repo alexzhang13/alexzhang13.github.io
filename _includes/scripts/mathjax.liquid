@@ -5,6 +5,11 @@
       window.MathJax = {
         tex: {
           tags: 'ams',
+          {% comment %} Posts written for Distill mark inline math as $...$, which MathJax ignores by default. {% endcomment %}
+          {% if include.inline_dollars %}
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true,
+          {% endif %}
         },
       };
     </script>

@@ -156,6 +156,29 @@
     }
   }
 
+  /* The side-by-side layout is drawn for a column DESIGN_WIDTH wide. In a
+     narrower column it is still laid out at that width and then scaled down
+     as a whole, the way an image would be, so the text wraps the same way and
+     the timeline keeps its proportions. Once the panels stack (the 720px
+     breakpoint in the post's styles) nothing is scaled. */
+  var DESIGN_WIDTH = 888;
+  var stacked = window.matchMedia('(max-width: 720px)');
+  var teaser = root.querySelector('.teaser');
+  teaser.style.transformOrigin = '0 0';
+  root.style.display = 'flow-root'; /* so the margin set below shortens the figure */
+
+  function fit() {
+    teaser.style.width = teaser.style.transform = teaser.style.marginBottom = '';
+    var scale = stacked.matches ? 1 : Math.min(1, root.clientWidth / DESIGN_WIDTH);
+    if (scale < 1) teaser.style.width = DESIGN_WIDTH + 'px';
+    syncPanelHeights();
+    if (scale < 1) {
+      teaser.style.transform = 'scale(' + scale + ')';
+      /* A transform leaves the layout box at full size; take the slack back. */
+      teaser.style.marginBottom = -teaser.offsetHeight * (1 - scale) + 'px';
+    }
+  }
+
   function render(t) {
     grows.forEach(function (g) {
       var w = (Math.min(Math.max(t, g.t0), g.t1) - g.t0) * K;
@@ -223,7 +246,9 @@
 
   render(0);
   slider.value = 0;
-  syncPanelHeights();
+  fit();
+  /* Line breaks, and so the panel heights, depend on the web font. */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   playing = true;
   btn.textContent = '⏸ pause';
   last = performance.now();
@@ -232,6 +257,6 @@
   var resizeTimer = null;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(syncPanelHeights, 100);
+    resizeTimer = setTimeout(fit, 100);
   });
 })();

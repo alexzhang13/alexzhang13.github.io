@@ -1,5 +1,5 @@
 ---
-layout: distill
+layout: article
 title: A Meticulous Guide to Advances in Deep Learning Efficiency over the Years
 date: 2024-10-30
 nav: true
@@ -18,89 +18,12 @@ engagement:
   shares: 19
 authors:
   - name: Alex Zhang
+    url: /
     affiliations:
       name: Princeton University
 featured: false
 
 bibliography: efficientdl2024.bib
-
-# Optionally, you can add a table of contents to your post.
-# NOTES:
-#   - make sure that TOC names match the actual section names
-#     for hyperlinks within the post to work correctly.
-#   - we may want to automate TOC generation in the future using
-#     jekyll-toc plugin (https://github.com/toshimaru/jekyll-toc).
-toc:
-  - name: Part I. The Beginning (1980s - 2011)
-  - subsections:
-    - name: I1. Existing Fast Linear Algebra Methods
-    - name: I2. Compute Unified Device Architecture (CUDA), 2006
-  - name: Part II. Oh s*** — Deep learning works! (2012 - 2020)
-  - name: Part II1. The first breakthrough on images!
-  - name: Part II2. Deep learning frameworks emerge
-  - name: Part II3. New deep learning architectures emerge
-  - name: Part II4. Efficient convergence. Inductive biases and architectural choices
-  - subsections:
-    - name: II4a. Inductive biases that lead to better convergence behavior
-    - name: II4b. Searching the space of solutions (meta-optimization)
-  - name: Part II5. Efficient convergence. Optimizers
-  - name: Part II6. Pause. How much of this scale is really necessary
-  - subsections:
-    - name: II6a. Model Pruning
-    - name: II6b. Embedding Pruning or Hashing
-    - name: II6c. Quantization
-    - name: II6d. The Grandfather of Efficient ML and TinyML
-  - name: IIx. Hardware
-  - subsections:
-    - name: IIx1. NVIDIA GPUs from Tesla (2006) to Ampere (2020)
-    - name: IIx2. Googles Tensor Processing Units (TPUs)
-    - name: IIx3. Potpourri of other interesting hardware
-  - name: Part III. The Era of Scale till we Fail (2020 - Now)
-  - name: Part III0. Lets talk about the H100 GPU
-  - name: Part III1. The Era of Scale (on a single GPU)
-  - subsections:
-    - name: III10. Early insights
-    - name: III1a. Shaving complexity through Approximate Methods
-    - name: III1b. Architecture Design
-    - name: III1c. Fine-tuning Large Models Efficiently
-    - name: III1d. Fused kernels and the GPGPU
-    - name: III1e. Deep Learning Compilers
-  - name: Part III2. The Era of Scale (distributed version)
-  - subsections:
-    - name: III2a. Data parallelism 
-    - name: III2b. Model parallelism
-    - name: III2c. Pipeline parallelism
-    - name: III2d. Architecture-specific Parallelism
-    - name: III2e. Multi-node distributed training
-    - name: III2f. Libraries for distributed deep learning workloads
-  - name: Part III3. Scaling Laws
-  - name: Part III4. Revisiting downwards scaling
-  - subsections:
-    - name: III4a. Small Language Models (SLMs)
-    - name: III4b. Modern quantization techniques
-    - name: III4c. Sparse Parameters
-  - name: Part III5. What about model inference?
-  - subsections:
-    - name: III5a. Generative model serving
-    - name: III5b. Fast decoding strategies
-  - name: Part N. Modern Day and Beyond
-  - subsections:
-    - name: N1. What’s up with these superclusters?
-    - name: N2. How much bigger are industry resources than academia?
-    - name: N3. How fast can we train old models with modern techniques?
-    - name: N4. Recent efforts to scale hybrid or non-Transformer.
-    - name: N5. Model efficiency Benchmarks
-    - name: N6. Startups in the Efficient Deep Learning Space
-  - name: Resources
-  - subsections:
-    - name: A1. Where to access “free” GPUs? 
-    - name: A2. Large training and finetuning frameworks.
-    - name: A3. Model compression frameworks.
-    - name: A4. Profiling Tools.
-    - name: A5. “From scratch”-style tutorials.
-    - name: A6. Designing deep learning clusters and network topology.
-    - name: A7. Useful surveys on efficiency.
-  - name: Acknowledgements
 
 # Below is an example of injecting additional post-specific styles.
 # If you use this post as a template, delete this _styles block.
@@ -153,10 +76,8 @@ I wanted to write this post in a narrative form — to 1) be digestible to the r
 The true beginning of deep learning is [hotly contested](https://people.idsia.ch/~juergen/deep-learning-history.html), but I, somewhat arbitrarily, thought it was best to begin with the first usage of backpropagation for deep learning: Yann Lecun’s CNN on a handwritten digits dataset in 1989<d-cite key="6795724"></d-cite>.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/1.png" style="width:50%" alt="Lecun's CNN">
-    <figcaption><b>Figure 1.</b> Lecun’s original network (1989) for learning to classify digits. It is a simple convolutional network written in Lisp running on a backpropagation simulator.</figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/1.png" alt="Lecun's CNN">
+  <figcaption><b>Figure 1.</b> Lecun’s original network (1989) for learning to classify digits. It is a simple convolutional network written in Lisp running on a backpropagation simulator.</figcaption>
 </figure>
 
 **[Backpropagation Applied to Handwritten Zip Code Recognition](http://yann.lecun.com/exdb/publis/pdf/lecun-89e.pdf) (Lecun, 1989<d-cite key="6795724"></d-cite>)**. 
@@ -175,10 +96,8 @@ The introduction of the graphics processors in the late 20th century did not imm
 **Programming a GPU in the 2000s.** By this point the CUDA ecosystem had not matured, so the [common method for hacking GPUs](https://www.nextplatform.com/2015/10/28/inside-the-programming-evolution-of-gpu-computing/) for general purpose applications was to configure **DirectX** or **OpenGL**, the popular graphics APIs at the time, to perform some rendering operation that involved say a matrix multiplication.<d-footnote>To corroborate the anecdote above, I had heard that this was true in a talk at Princeton given by Turing award winner Patrick Hanrahan.</d-footnote>
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/2.png" style="width:75%" alt="BLAS Primitives.">
-    <figcaption><b>Figure 2.</b> A list of the different BLAS primitives. <a href="https://www.researchgate.net/figure/Some-operations-of-each-level-of-BLAS_tbl1_232641623">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/2.png" alt="BLAS Primitives.">
+  <figcaption><b>Figure 2.</b> A list of the different BLAS primitives. <a href="https://www.researchgate.net/figure/Some-operations-of-each-level-of-BLAS_tbl1_232641623">[Image Source]</a></figcaption>
 </figure>
 
 **Linear Algebra on a CPU.** During this time, a suite of libraries had emerged in parallel for computing and solving common linear algebra paradigms like matrix multiplication, vector addition, dot products, etc. Many of these libraries used or were built off of the **BLAS (Basic Linear Algebra Subprograms)** specification with bindings for C and Fortran. BLAS divides its routines into three levels, mainly based on their runtime complexity (e.g. level 2 contains matrix-vector operations, which are quadratic with respect to the dimension). On CPUs, these libraries take advantage of **SIMD / vectorization**<d-footnote>Modern CPUs allow for processing multiple elements with a single instruction, enabling a form of parallelization. Hardware components like vector registers (see https://cvw.cac.cornell.edu/vector/hardware/registers) also enable this behavior.</d-footnote>, **smart caching**, and **multi-threading** to maximize throughput. It is also pretty well known that MATLAB, NumPy, and SciPy were popular language / libraries used for these tasks, which essentially used BLAS primitives under the hood. Below were some commonly used libraries:
@@ -188,7 +107,8 @@ The introduction of the graphics processors in the late 20th century did not imm
 4. **OpenCL (2009):** An alternative to hacking in OpenGL, OpenCL was a device-agnostic library for performing computations in multiple processors. It was far more flexible for implementing primitives like matrix multiplication.
 
 Just for some reference numbers, I just ran a simple matrix multiplication experiment on my Macbook M2 Pro (12-core CPU, 3.5 GHz) with NumPy 1.26.4, which currently uses OpenBLAS under the hood. I found this [blogpost by Aman Salykov](https://salykova.github.io/matmul-cpu) which does more extensive experimenting as well.
-<d-code block language="python" style="font-size:0.7em">
+
+```python
 import numpy as np
 import time
 
@@ -203,7 +123,8 @@ end_time = time.time()
 
 time_taken = end_time - start_time
 print(f"Average of {(OPS / time_taken * (1e-9)):.4f} GLOPS")
-</d-code>
+```
+
 ```
 > Average of 361.4851 GFLOPS
 ```
@@ -212,10 +133,8 @@ print(f"Average of {(OPS / time_taken * (1e-9)):.4f} GLOPS")
 *I really like this [post by Fabien Sanglard](https://fabiensanglard.net/cuda/), which explains the history and motivating design patterns of CUDA and NVIDIA GPUs starting from the Tesla architecture over the years.*
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/3.png" style="width:90%" alt="BLAS Primitives.">
-    <figcaption><b>Figure 3.</b> The CUDA ecosystem from device drivers to specific frameworks has been one of the major reasons behind NVIDIA's success in deep learning. <a href="https://blogs.nvidia.com/blog/what-is-cuda-2/">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/3.png" alt="BLAS Primitives.">
+  <figcaption><b>Figure 3.</b> The CUDA ecosystem from device drivers to specific frameworks has been one of the major reasons behind NVIDIA's success in deep learning. <a href="https://blogs.nvidia.com/blog/what-is-cuda-2/">[Image Source]</a></figcaption>
 </figure>
 
 CUDA was originally designed to enable parallel programmers to work with GPUs without having to deal with graphics APIs. The release of CUDA also came with the release of the NVIDIA Tesla microarchitecture, featuring **streaming multiprocessors (SMs)**, which is the standard abstraction for “GPU cores” used today (this is super important for later!). I’m not an expert in GPU hardware design (actually I’m not an expert in anything for that matter), but the basic idea is that **instead of having a lot of complicated hardware units performing specific vectorized tasks, we can divide up computation into general purpose cores (the SMs) that are instead SIMT (single-instruction multiple threads)**. While this design change was meant for graphics programmers, it eventually made NVIDIA GPUs more flexible for generic scientific workloads.
@@ -236,10 +155,8 @@ While classical techniques in machine learning and statistics (e.g. [SVM](https:
 ### Part II.1: The first breakthrough on images!
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/4.png" style="width:90%" alt="ImageNet.">
-    <figcaption><b>Figure 4.</b>  Examples of images and annotations from ImageNet. <a href="https://www.image-net.org/static_files/papers/imagenet_cvpr09.pdf?ref=blog.roboflow.com">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/4.png" alt="ImageNet.">
+  <figcaption><b>Figure 4.</b>  Examples of images and annotations from ImageNet. <a href="https://www.image-net.org/static_files/papers/imagenet_cvpr09.pdf?ref=blog.roboflow.com">[Image Source]</a></figcaption>
 </figure>
 
 **[ImageNet, 2009](https://ieeexplore.ieee.org/document/5206848).** In 2009, the ImageNet dataset (shout-out to **Prof. Kai Li, the co-PI, who is now my advisor at Princeton**) was released as “the” canonical visual object recognition benchmark. The dataset itself included over **14 million annotated images** with **>20k unique classes**, and represented the largest annotated image dataset to date. The following is a snippet of 2012 leaderboard for top-5 image classification, where the model is allowed 5 guesses for each image.
@@ -262,10 +179,8 @@ While classical techniques in machine learning and statistics (e.g. [SVM](https:
 </table>
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/5.png" style="width:90%" alt="AlexNet.">
-    <figcaption><b>Figure 5.</b> AlexNet was split in half in a model parallelism strategy to be able to fit the model in GPU memory (~3GB). <a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/5.png" alt="AlexNet.">
+  <figcaption><b>Figure 5.</b> AlexNet was split in half in a model parallelism strategy to be able to fit the model in GPU memory (~3GB). <a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">[Image Source]</a></figcaption>
 </figure>
 
 **[AlexNet](https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) (Krizhevsky et al., 2012<d-cite key="10.5555/2999134.2999257"></d-cite>)**. AlexNet was one of the first deep convolution networks to be successfully trained on a GPU. The model itself is tiny by today’s standards, but at the time it was far larger than anything that could be trained on a CPU. AlexNet was an **8-layer, 60M parameter** model trained on 2 **[GTX580 GPUs](https://www.techpowerup.com/gpu-specs/geforce-gtx-580.c270) with 3GB of RAM** for ~5-6 days. It also featured some important design choices like [ReLU](https://machinelearningmastery.com/rectified-linear-activation-function-for-deep-learning-neural-networks/) activations and [dropout](https://arxiv.org/abs/1207.0580) that are still common in modern neural networks.
@@ -283,10 +198,8 @@ While classical techniques in machine learning and statistics (e.g. [SVM](https:
 So it’s 2012, and Alex Krizhevsky, a GPU wizard, has proven that we can successfully use deep learning to blow out the competition on a serious task. As a community, the obvious next step is to build out the infrastructure for deep learning applications so *you don’t need to be a GPU wizard to use these tools*.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/6.png" style="width:70%" alt="DL Frameworks.">
-    <figcaption><b>Figure 6.</b> The most popular deep learning frameworks as of 2024. <a href="https://www.askpython.com/python-modules/tensorflow-vs-pytorch-vs-jax">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/6.png" alt="DL Frameworks.">
+  <figcaption><b>Figure 6.</b> The most popular deep learning frameworks as of 2024. <a href="https://www.askpython.com/python-modules/tensorflow-vs-pytorch-vs-jax">[Image Source]</a></figcaption>
 </figure>
 
 **[Theano](https://arxiv.org/pdf/1211.5590) (2012)**<d-footnote>From what I’m aware of, this library came out earlier, but a lot of the core deep learning features did not come out until 2012.</d-footnote>. Theano was an open-source linear algebra compiler developed by the MILA group at Université de Montréal for Python, and it mainly handled optimizing symbolic tensor expressions under the hood. It also handled multi-GPU setups (e.g. data parallelism) without much effort, making it particularly useful for the new wave of deep learning. Personally, I found it quite unintuitive to use by itself, and nowadays it is used as a backend for Keras.
@@ -406,10 +319,8 @@ From a memory perspective, storing these extra statistics per parameter implies 
 If you recall how `std::vector<T>` in the [C++ standard library](https://en.cppreference.com/w/cpp/standard_library) is implemented under the hood, you’ll remember that we have a capacity that marks allocated memory, and a true array size that is the memory that is actually being “used”. This terrible analogy was thought of at 4am just to say that as we continue to scale, a natural question is whether each parameter in the model is really that important.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/7.png" style="width:90%" alt="LTH and Pruning.">
-    <figcaption><b>Figure 7.</b> Iterative pruning cycle for deep learning models. Generally, we train, prune, then re-train while ensuring the model does not collapse <a href="https://towardsdatascience.com/saga-of-the-lottery-ticket-hypothesis-af30091f5cb">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/7.png" alt="LTH and Pruning.">
+  <figcaption><b>Figure 7.</b> Iterative pruning cycle for deep learning models. Generally, we train, prune, then re-train while ensuring the model does not collapse <a href="https://towardsdatascience.com/saga-of-the-lottery-ticket-hypothesis-af30091f5cb">[Image Source]</a></figcaption>
 </figure>
 
 ### II.6.a: Model Pruning
@@ -455,10 +366,8 @@ SynFlow was one of the first works to consider pruning from the perspective of �
 Intuitively, under a [vector space](https://princeton-introml.github.io/files/ch20.pdf) and with some assumptions about [constraining the norm](https://mbernste.github.io/posts/normed_vector_space/) of each embedding, it is easy to see that we can probably [cluster these embeddings](https://towardsdatascience.com/introduction-to-embedding-clustering-and-similarity-11dd80b00061) in some meaningful way, and map multiple IDs to the same embedding without incurring much error. Many ideas in RecSys are not shared publicly, but common techniques like [double hashing](https://arxiv.org/pdf/2007.14523) and [locality-sensitive hashing](https://dl.acm.org/doi/10.5555/645925.671516) are used in practice.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/8.png" style="width:60%" alt="DHE.">
-    <figcaption><b>Figure 8.</b> Using an explicit or implicit hash function (DHE shown here) is often used in practice to reduce the memory requirements of huge embedding tables. <a href="https://arxiv.org/pdf/2010.10784">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/8.png" alt="DHE.">
+  <figcaption><b>Figure 8.</b> Using an explicit or implicit hash function (DHE shown here) is often used in practice to reduce the memory requirements of huge embedding tables. <a href="https://arxiv.org/pdf/2010.10784">[Image Source]</a></figcaption>
 </figure>
 
 **Learning to Embed Categorical Features without Embedding Tables for Recommendation (Kang et al. 2020<d-cite key="kang2021learningembedcategoricalfeatures"></d-cite>)**. Deep Hash Embedding (DHE) is a technique to replace an embedding table with a smaller, learnable transformation (e.g. a neural network). In other words, the hashing function is also implicitly learned alongside the embeddings themselves. Surprisingly, computing embeddings on the fly is pretty effective, but the unclear part for me is whether the values of the IDs have some implicit biasing effect on the embeddings produced. 
@@ -467,10 +376,8 @@ Intuitively, under a [vector space](https://princeton-introml.github.io/files/ch
 
 ### II.6.c: Quantization
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/9.png" style="width:90%" alt="Quantization.">
-    <figcaption><b>Figure 9.</b> Quantization schemes involving working at a lower precision (e.g. 16-bit floating point, 8-bit integer) than the standard 32-bit floating point (FP32). <a href="https://medium.com/@lmpo/understanding-model-quantization-for-llms-1573490d44ad">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/9.png" alt="Quantization.">
+  <figcaption><b>Figure 9.</b> Quantization schemes involving working at a lower precision (e.g. 16-bit floating point, 8-bit integer) than the standard 32-bit floating point (FP32). <a href="https://medium.com/@lmpo/understanding-model-quantization-for-llms-1573490d44ad">[Image Source]</a></figcaption>
 </figure>
 
 Quantization basically means instead of storing and using [32-bit floating point values (full-precision)](https://en.wikipedia.org/wiki/Single-precision_floating-point_format), we can use maybe 16-bit (half-precision), or 8-bit, etc. Doing so reduces the memory footprint of the model, but at the cost of precision. But there are actually many considerations, like whether you want to quantize during training or after training, whether you want to maintain model computations in a lower precision, and how to handle gradients in [mixed-precision](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) models.
@@ -521,10 +428,8 @@ I’ve used the superscript to denote the number of bits used to represent that 
 
 ### II.6.d: The Grandfather of Efficient ML and TinyML
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/10.png" style="width:90%" alt="Deep compression.">
-    <figcaption><b>Figure 10.</b> Deep Compression multi-stage memory reduction scheme, combining most well known methods of model compression at the time (pruning, quantization, compressing codes) to produce an extremely efficient network. <a href="https://arxiv.org/pdf/1510.00149">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/10.png" alt="Deep compression.">
+  <figcaption><b>Figure 10.</b> Deep Compression multi-stage memory reduction scheme, combining most well known methods of model compression at the time (pruning, quantization, compressing codes) to produce an extremely efficient network. <a href="https://arxiv.org/pdf/1510.00149">[Image Source]</a></figcaption>
 </figure>
 
 **[Deep Compression](https://arxiv.org/abs/1510.00149): Compressing Deep Neural Networks with Pruning, Trained Quantization, and Huffman Coding (Han et al. 2015<d-cite key="han2016deepcompressioncompressingdeep"></d-cite>)**. Arguably the most influential work in efficient deep learning for its time, this paper showed that **combining simple magnitude-based weight pruning and codebook quantization was sufficient** for cutting down existing images models like VGG-16 by **~50x** while barely affecting model performance, enabling them to **fit into on-chip SRAM**. I wish there was some more analysis on the properties of these extremely compressed models and how this relates to the data distribution the model was trained on, because we do not see these levels of compression in modern LLMs.
@@ -538,10 +443,8 @@ You’ve probably noticed that up until this point, a lot of the aforementioned 
 
 ### II.x.1: NVIDIA GPUs from Tesla (2006) to Ampere (2020)
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/11.png" style="width:80%" alt="CUDA.">
-    <figcaption><b>Figure 11.</b> A comparison of GPU throughput on INT8 tasks over the past 10 years. <a href="https://www.linkedin.com/posts/haiyongw_the-1000-times-increase-in-nvidia-gpu-performance-activity-7110666027297869826-LIMv">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/11.png" alt="CUDA.">
+  <figcaption><b>Figure 11.</b> A comparison of GPU throughput on INT8 tasks over the past 10 years. <a href="https://www.linkedin.com/posts/haiyongw_the-1000-times-increase-in-nvidia-gpu-performance-activity-7110666027297869826-LIMv">[Image Source]</a></figcaption>
 </figure>
 
 Let’s continue where we [left off](#i2-compute-unified-device-architecture-cuda-2006). A lot of this section will appear kind of hand-wavy, but don’t worry — it makes a lot of sense to just assume things are a certain way before digging into why. If you ever become interested in the why, you’ll have to start reading denser sources of information. I recommend the [PPMP textbook](https://www.amazon.com/Programming-Massively-Parallel-Processors-Hands/dp/0124159923) and the [GPU MODE Discord](https://discord.com/invite/Wu4pdW8QqM)!  
@@ -551,10 +454,8 @@ Let’s continue where we [left off](#i2-compute-unified-device-architecture-cud
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/12.png" style="width:70%" alt="CUDA Memory.">
-    <figcaption><b>Figure 12.</b> Simplified structure of NVIDIA GPU memory hierarchy. <a href="https://developer.nvidia.com/blog/cuda-refresher-cuda-programming-model/">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/12.png" alt="CUDA Memory.">
+  <figcaption><b>Figure 12.</b> Simplified structure of NVIDIA GPU memory hierarchy. <a href="https://developer.nvidia.com/blog/cuda-refresher-cuda-programming-model/">[Image Source]</a></figcaption>
 </figure>
 
 **Hierarchical Memory Structure.** The above is an extremely simplified view of how compute and memory are divided in a GPU starting from the Tesla architecture. Let’s **assume** that performing some kind of memory access from global memory (DRAM) is slow. This design emphasizes data reuse to minimize access to global memory. From **Figure 12**, we can also observe that different hierarchies of memory are shared across different abstractions (e.g. L2 cache is shared among SMs, but L1 cache is per SM), which is extremely important for optimization.
@@ -567,10 +468,8 @@ Let’s continue where we [left off](#i2-compute-unified-device-architecture-cud
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/13.png" style="width:70%" alt="CUDA compute hierarchy.">
-    <figcaption><b>Figure 13.</b> Parallel compute hierarchy for modern CUDA devices. <a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/13.png" alt="CUDA compute hierarchy.">
+  <figcaption><b>Figure 13.</b> Parallel compute hierarchy for modern CUDA devices. <a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html">[Image Source]</a></figcaption>
 </figure>
 
 **Streaming Multiprocessors (SMs), Thread Blocks, Warps.** The CUDA programming model is a bit convoluted at first glance, and it’s hard to motivate the design choices without understanding the hardware. Generally, the most important thing to understand is that:
@@ -582,7 +481,7 @@ Let’s continue where we [left off](#i2-compute-unified-device-architecture-cud
 
 An example template of launching a CUDA kernel from the host is below.
 
-<d-code block language="python" style="font-size:0.7em">
+```cpp
 __global__ void func(float *a, float *b) {
   // Thread ID
   int x = blockIdx.x * blockDim.x + threadIdx.x;
@@ -594,17 +493,15 @@ int main(int argc, char* argv[]) {
 	// Example of launching a GPU kernel from the CPU.
 	func<<<blk_in_grid, thr_per_blk>>>(a, b);
 }
-</d-code>
+```
 
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 **Compute-bound vs. Memory-bound workloads.** In parallel GPU workloads, we are concerned with bottlenecks that limit the throughput of the entire workload. At a high-level, this can either be due to our cores being fed lots of operations, or due to blocking operations from data movement in memory. In most language-based deep learning applications, the latter occurs, and we call these programs “[memory-bound](https://nanxiao.gitbooks.io/cuda-little-book/content/posts/compute-bound-and-memory-bound-kernels.html)”. Note that being compute-bound on an A100 does not imply that you will reach the **~300 TFLOPS advertised by the A100** — certain compute operations like [activation functions are slower](https://dublog.net/blog/all-the-activations/), as we will soon see. We often estimate these bottlenecks by computing the [arithmetic intensity](https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/index.html), which is the number of compute operations divided by the bytes accessed in memory. Finally, the CUDA ecosystem features a variety of profilers for developers to use to understand their programs, which we list in the [Resources section](#PROFILE).
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/14.png" style="width:70%" alt="CUDA compute hierarchy.">
-    <figcaption><b>Figure 14.</b> Comparison of tensor core operations vs. non-tensor operations on A100 and H100 GPUs. <a href="https://www.cudocompute.com/blog/comparative-analysis-of-nvidia-a100-vs-h100-gpus">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/14.png" alt="CUDA compute hierarchy.">
+  <figcaption><b>Figure 14.</b> Comparison of tensor core operations vs. non-tensor operations on A100 and H100 GPUs. <a href="https://www.cudocompute.com/blog/comparative-analysis-of-nvidia-a100-vs-h100-gpus">[Image Source]</a></figcaption>
 </figure>
 
 > **GPUs on Steroids: Tensor Cores (2017).** If there was any concern about whether [vectorized CPU operations](https://www.intel.com/content/dam/develop/external/us/en/documents/31848-compilerautovectorizationguide.pdf) could compete with GPUs, you can throw that all out the window due to the introduction of **Tensor Cores** with the release of the Volta microarchitecture in 2017. Tensor cores are **specialized hardware units for performing 4x4 floating point matrix multiplications** extremely fast<d-footnote>Certain smaller precision data types like FP16 and FP8 are faster on later editions of Tensor Cores.</d-footnote>. Because matrix multiplication can be re-written as block matrix multiplication and deep learning consists of a small set of operations, Tensor Cores are extremely useful, and optimizing throughput often comes down to **sufficiently feeding the Tensor Cores**. See **Figure 14** for a comparison of Tensor Core speed on A100/H100 GPUs.
@@ -701,10 +598,8 @@ A comparison of notable GPU specs over the years. We’ll be using PCIe and not 
 
 ### II.x.2: Google’s Tensor Processing Units (TPUs)
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/15.png" style="width:70%" alt="TPU">
-    <figcaption><b>Figure 15.</b> The architecture for a TPUv1 is actually pretty simple, with a strong emphasis on maximizing matrix multiplication throughput. <a href="https://arxiv.org/pdf/1704.04760">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/15.png" alt="TPU">
+  <figcaption><b>Figure 15.</b> The architecture for a TPUv1 is actually pretty simple, with a strong emphasis on maximizing matrix multiplication throughput. <a href="https://arxiv.org/pdf/1704.04760">[Image Source]</a></figcaption>
 </figure>
 
 The CUDA ecosystem is not the only choice for parallel processing. Google’s in-house [Tensor Processing Units (TPUs)](https://en.wikipedia.org/wiki/Tensor_Processing_Unit), first introduced publicly in 2016, are a custom application-specific integrated circuit ([ASIC](https://en.wikipedia.org/wiki/Application-specific_integrated_circuit)) designed for deep learning workloads at Google. TensorFlow and Jax have dedicated compilers for TPUs, making them the standard choice for programming these devices (PyTorch support has been added, but it’s not great). 
@@ -734,10 +629,8 @@ The popularity of NVIDIA GPUs is in part due to the success of the Transformer a
 **[GPT-3](https://arxiv.org/abs/2005.14165) (OpenAI, 2020<d-cite key="brown2020languagemodelsfewshotlearners"></d-cite>)**. The introduction of GPT-3 was eye-opening for a lot of researchers in the field — **simply scaling a Transformer to 175B parameters** while maintaining the same tricks used in prior works in the field was sufficient to build a syntactically sound and somewhat semantically reasonable model. Furthermore, while most prior works had been task-specific, GPT-3 was flexible enough to perform reasonably on a wide variety of language tasks.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/16.png" style="width:70%" alt="gpt3">
-    <figcaption><b>Figure 16.</b> GPT-3, by design, was nothing complex. At its core, it was simply 96 stacked Transformer layers, an embedding layer for the tokens, and small output heads. <a href="https://arxiv.org/pdf/1704.04760">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/16.png" alt="gpt3">
+  <figcaption><b>Figure 16.</b> GPT-3, by design, was nothing complex. At its core, it was simply 96 stacked Transformer layers, an embedding layer for the tokens, and small output heads. <a href="https://arxiv.org/pdf/1704.04760">[Image Source]</a></figcaption>
 </figure>
 
 Its successor, [GPT-3.5 / ChatGPT](https://openai.com/index/chatgpt/) would later blow up the field of AI to the public, but these methods would introduce a combination of new post-training tricks ([instruction-tuning](https://arxiv.org/pdf/2109.01652) & [RLHF](https://arxiv.org/abs/2203.02155)) and [better data](https://arxiv.org/abs/2306.11644) that are not rigorously understood. Scaling these models became a whole new game than all previous works, with the goal of building general-purpose “[foundation models](https://en.wikipedia.org/wiki/Foundation_model)” that could be applied to any task. For this reason, the rest of this post will primarily focus on transformer-based architectures or recent alternatives (e.g. state-space models, [Kolmogorov-Arnold Networks](https://arxiv.org/abs/2404.19756)). Many of the following ideas certainly apply to existing deep learning methods, and molding these approaches to older algorithms is definitely a useful research direction that may yield meaningful results. 
@@ -747,9 +640,7 @@ Its successor, [GPT-3.5 / ChatGPT](https://openai.com/index/chatgpt/) would late
 ### Part III.0: Let’s talk about the H100 GPU
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/h100.png" style="width:90%" alt="h100">
-</center>
+  <img src="/assets/img/efficient_dl/h100.png" alt="h100">
 </figure>
 
 NVIDIA’s [Hopwell microarchitecture](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/) (2022), along with the H100/H200 GPUs, introduced a few notable new features to accelerate deep learning workloads.  In addition to having effectively more/faster memory, higher memory bandwidth, and more CUDA & Tensor Cores than the A100, the H100 also features:
@@ -786,10 +677,8 @@ By this point, there were clear signs that **scaling up the number of parameters
 ### III.1.a: Shaving complexity through Approximate Methods
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/17.png" style="width:100%" alt="approximate attention">
-    <figcaption><b>Figure 17.</b> Approximate attention through masking patterns introduced in LongFormer. <a href="https://arxiv.org/pdf/2004.05150">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/17.png" alt="approximate attention">
+  <figcaption><b>Figure 17.</b> Approximate attention through masking patterns introduced in LongFormer. <a href="https://arxiv.org/pdf/2004.05150">[Image Source]</a></figcaption>
 </figure>
 
 A long series of works have proposed approximations to the general attention mechanism in hopes of scaling these methods to sub-quadratic memory and runtime. We list some notable examples in chronological order<d-footnote>Not all of the code examples are the official code repos. I referenced lucidrains a lot because his (PyTorch usually) repos are just a lot easier to digest and are stripped down to the important code.</d-footnote>:
@@ -806,10 +695,8 @@ A long series of works have proposed approximations to the general attention mec
 While many tricks like sparsity, [low-rankness](https://www.ethanepperly.com/index.php/2021/10/26/big-ideas-in-applied-math-low-rank-matrices/), and kernel decomposition were tried, in the end, most of these methods are unused in modern LLMs. Some of the more practical approximations for the attention mechanism are a lot simpler in practice and provide clear memory or runtime improvements over the original.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/18.png" style="width:100%" alt="gqa">
-    <figcaption><b>Figure 18.</b> Grouped query attention is a simple approximation method to share keys/values across heads. In the diagram above, each “vector” is a head rather than a single key/query/value vector. <a href="https://arxiv.org/pdf/2305.13245">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/18.png" alt="gqa">
+  <figcaption><b>Figure 18.</b> Grouped query attention is a simple approximation method to share keys/values across heads. In the diagram above, each “vector” is a head rather than a single key/query/value vector. <a href="https://arxiv.org/pdf/2305.13245">[Image Source]</a></figcaption>
 </figure>
 
 **[Grouped Query Attention](https://arxiv.org/abs/2305.13245) (Ainslie et al., 2023<d-cite key="ainslie2023gqatraininggeneralizedmultiquery"></d-cite>)**. A super simple but widely used approximate attention method is to preserve the standard per-head attention, but instead share keys/values across different heads to reduce the memory footprint. The original work ([multi-query attention](https://arxiv.org/abs/1911.02150)) re-used the same keys/values across all heads, but in this work they find it better to tune this re-use factor. It turns out that we can get away with this in practice, and from an implementation stand-point there is no hidden drawback to doing this.
@@ -820,10 +707,8 @@ While many tricks like sparsity, [low-rankness](https://www.ethanepperly.com/ind
 Some architecture choices have been motivated by existing bottlenecks in scaling large models. For language models, the naive approach is to just increase the number of attention blocks, but there are other methods that balance memory and capacity tradeoffs differently.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/19.png" style="width:100%" alt="moe">
-    <figcaption><b>Figure 19.</b> Mixture-of-Experts layer used in the Switch Transformer to scale LLMs to trillions of parameters without exploding working memory. <a href="https://arxiv.org/abs/2101.03961">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/19.png" alt="moe">
+  <figcaption><b>Figure 19.</b> Mixture-of-Experts layer used in the Switch Transformer to scale LLMs to trillions of parameters without exploding working memory. <a href="https://arxiv.org/abs/2101.03961">[Image Source]</a></figcaption>
 </figure>
 
 **[Mixture-of-Experts in NLP](https://arxiv.org/pdf/1701.06538) (Shazeer et al. 2017<d-cite key="shazeer2017outrageouslylargeneuralnetworks"></d-cite>)**. Mixture-of-Experts (MoE) is an older technique<d-footnote>Huggingface has a nice article on the history, which dates back to the 90’s: https://huggingface.co/blog/moe#a-brief-history-of-moes</d-footnote> for scaling deep learning models to extremely high parameter counts without needing to access all the parameters at any time. The first interesting application was done on the LSTM architecture, and generally it consists of a small learnable gating network that activates a subset of the parameters sitting on different devices. As we will see, MoE is particularly useful for LLMs, as it enables scaling model capacity without scaling the resource consumption.
@@ -852,10 +737,8 @@ It is well known that pre-training large foundation models is way out of the bud
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/20.png" style="width:100%" alt="qlora">
-    <figcaption><b>Figure 20.</b> In Q-LoRA, they quantize a Transformer to 4-bit NormalFloat (NF4) and perform LoRA over a larger selection of weights due to the extra allowable memory, which they attribute to its good performance. They demonstrate that fine-tuning a 65B LLM can be done with 48GB of DRAM (on a single device!) with minimal performance degradation. <a href="https://arxiv.org/abs/2305.14314">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/20.png" alt="qlora">
+  <figcaption><b>Figure 20.</b> In Q-LoRA, they quantize a Transformer to 4-bit NormalFloat (NF4) and perform LoRA over a larger selection of weights due to the extra allowable memory, which they attribute to its good performance. They demonstrate that fine-tuning a 65B LLM can be done with 48GB of DRAM (on a single device!) with minimal performance degradation. <a href="https://arxiv.org/abs/2305.14314">[Image Source]</a></figcaption>
 </figure>
 
 **[Q-LoRA](https://arxiv.org/abs/2305.14314) (Dettmers et al., 2023<d-cite key="dettmers2023qloraefficientfinetuningquantized"></d-cite>)**. This landmark paper enabled a lot of future work on fine-tuning LLMs, diffusion models, and other foundation models on a single device. They observe that 1) base models are still huge and need to **fit in memory when using LoRA**, 2) activations/gradients have a large memory footprint in LoRA, which [activation/gradient checkpointing](#CITE EARLY INSIGHTS) can partially solve, and 3) block-wise quantization can have many constants take up significant space in memory. 
@@ -890,14 +773,14 @@ $$
 $$
 </p>
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 def attention(Q: torch.Tensor, K: torch.Tensor, V: torch.Tensor) -> torch.Tensor:
     d_k = math.sqrt(Q.size(-1))
     scores = torch.matmul(Q, K.transpose(-2, -1)) / d_k
     p_attn = scores.softmax(dim=-1)
     O = torch.matmul(p_attn, V)
     return O
-</d-code>
+```
 
 In eager execution mode or without a clever compiler, every assignment $y = f(x_1,x_2,...)$ in the code above will do something like this. 
 
@@ -940,10 +823,8 @@ In the following section, we’ll talk a bit about existing fused kernel strateg
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/21.png" style="width:100%" alt="flashattention">
-    <figcaption><b>Figure 21.</b> Visualization of the original FlashAttention implementation and the associated GPU memory hierarchy that it optimizes. <a href="https://arxiv.org/pdf/2205.14135">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/21.png" alt="flashattention">
+  <figcaption><b>Figure 21.</b> Visualization of the original FlashAttention implementation and the associated GPU memory hierarchy that it optimizes. <a href="https://arxiv.org/pdf/2205.14135">[Image Source]</a></figcaption>
 </figure>
 
 **[FlashAttention](https://arxiv.org/abs/2205.14135) (Dao et al., 2022<d-cite key="dao2022flashattentionfastmemoryefficientexact"></d-cite>)**. Standard attention implementations, like the PyTorch implementation above, involve several passes to and from GPU DRAM/HBM. The key insight in building the fused attention kernel is computing the softmax block-by-block — however, computing the softmax requires loading all keys into a block, which does not fit into the limited SRAM space. The authors instead minimize accesses to global memory by using a trick called the [online softmax](https://arxiv.org/abs/1805.02867) while simultaneously loading in the relevant value blocks. Furthermore, they re-compute the attention matrix in the backwards pass. Launched kernels are parallelized over the batch size and the number of heads.
@@ -975,10 +856,8 @@ In the following section, we’ll talk a bit about existing fused kernel strateg
 Another parallel thread that the community was interested in was building specialized compilers<d-footnote>I’m going to assume the reader is at least familiar with what a compiler is useful for. A lot of the optimizations done by programming language compilers like constant folding and register assignment are also done by a deep learning compiler, and LLVM itself is used in this setting for compiling to the instruction-level. </d-footnote> for deep learning operations. ML compilers are really annoying to build because 1) there are so many different hardware devices that we can use (e.g. CPU, GPU, TPU, other ASICs), 2) in a standard compiler like gcc, we would normally have access to the entire codebase we are compiling. For ML, a “codebase” is basically the model computation graph, but this isn’t always accessible (i.e. eager mode in PyTorch)<d-footnote>On point (2), you probably don’t need a powerful compiler unless you are running production code, in which case you should not be running your models in eager mode. Regardless, as we will see, the PyTorch team still added an option through torch.jit() for compiling parts of your eager execution code.</d-footnote>.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/22.png" style="width:100%" alt="compiler targeting">
-    <figcaption><b>Figure 22.</b> Deep learning compilers are hard to develop because different devices have completely different memory hierarchies and compute primitives. <a href="https://arxiv.org/pdf/1802.04799">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/22.png" alt="compiler targeting">
+  <figcaption><b>Figure 22.</b> Deep learning compilers are hard to develop because different devices have completely different memory hierarchies and compute primitives. <a href="https://arxiv.org/pdf/1802.04799">[Image Source]</a></figcaption>
 </figure>
 
 **Intermediate representations (IR)** are a critical element of modern compilers — instead of building a compiler for each pair of (language, hardware), we would ideally like to compile each language into a [common intermediate language](https://mcyoung.xyz/2023/08/01/llvm-ir/) that can be converted to each specific [machine code](https://www.codecademy.com/resources/docs/general/machine-code). Deep learning applications are typically optimized in two steps, namely [graph-level optimization](https://uditagarwal.in/ml-compilers-part-2-graph-optimizations/) of operators, and low-level optimization of the actual device-specific instructions. Below, we discuss some important frameworks and compilers that have evolved throughout the years — the list is not comprehensive (check out [https://github.com/merrymercy/awesome-tensor-compilers](https://github.com/merrymercy/awesome-tensor-compilers)!), but focuses mainly on applications that have been popular for a while.<d-footnote>As I was researching this section, I came to the realization that a lot of it starts to bleed into standard compilers research, which is extensive and difficult for me to motivate. I’ve instead decided to just provide some high-level intuition for what these frameworks do, but I won’t be touching on the exact optimizations and design choices for each of these compilers, which was my original intention.</d-footnote>
@@ -990,10 +869,8 @@ Another parallel thread that the community was interested in was building specia
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/23.png" style="width:100%" alt="compilers">
-    <figcaption><b>Figure 23.</b> Most DL compilers first optimize over the compute graph, then target specific devices for a second pass of optimizations. <a href="https://arxiv.org/pdf/2002.03794">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/23.png" alt="compilers">
+  <figcaption><b>Figure 23.</b> Most DL compilers first optimize over the compute graph, then target specific devices for a second pass of optimizations. <a href="https://arxiv.org/pdf/2002.03794">[Image Source]</a></figcaption>
 </figure>
 
 **Agnostic stacks**. These frameworks are designed for developers to be able to modify and add certain parts of their compilers stack (e.g. targeting your own edge devices), and are widely used as general purpose compilers. They often features multiple IR conversion and optimization steps, and provide functionality for targeting your own hardware.
@@ -1017,20 +894,16 @@ Another parallel thread that the community was interested in was building specia
 Imagine that you are a {insert big tech company or unicorn startup} in 2020, and you are now a big believer in scale — you want to build, say, a trillion parameter model, but you now have a whole suite of new problems in the distributed setting. I previously mentioned adding more GPUs as an “obvious” solution to scaling models, but doing this is a lot harder than it sounds — a lot of work goes into **minimizing various overheads**, circumventing **communication errors**, and building **fault-tolerant and stable** algorithms for distributed workloads.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/24.png" style="width:90%" alt="compilers">
-    <figcaption><b>Figure 24.</b> Differences between model parallelism and data parallelism. Model parallelism partitions a model across devices, and has potentially blocking operations. Data parallelism partitions along the batch dimension. <a href="https://medium.com/@minhanh.dongnguyen/megatron-lm-how-model-parallelism-is-pushing-language-models-to-new-heights-c21a5343e06a">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/24.png" alt="compilers">
+  <figcaption><b>Figure 24.</b> Differences between model parallelism and data parallelism. Model parallelism partitions a model across devices, and has potentially blocking operations. Data parallelism partitions along the batch dimension. <a href="https://medium.com/@minhanh.dongnguyen/megatron-lm-how-model-parallelism-is-pushing-language-models-to-new-heights-c21a5343e06a">[Image Source]</a></figcaption>
 </figure>
 
 ### III.2.a: Data parallelism 
 Suppose I have a **1B parameter (~2GB)** language model that I want to train on the [C4 dataset](https://huggingface.co/datasets/allenai/c4) (~750 GB). One common approach to accelerating training is to increase the batch size to increase the training throughput by taking advantage of the GPU’s parallelism (e.g. [Llama 3](https://arxiv.org/pdf/2407.21783) uses a **batch size of each least 250K**). Because we know that models make updates after batches of training, the naive approach is to put a copy of the model on each GPU and distribute the batch across multiple GPUs so it can fit in memory. Certain libraries like PyTorch have wrappers that handle distributing and gathering gradients across GPUs to make sure the model copies on each device are in sync<d-footnote>See the DistributedDataParallel module: https://pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html</d-footnote>. The most common data parallel scheme is to distribute a large batch of samples $B$ across many devices, compute the forward and backwards passes, then sum and broadcast all gradients to all devices in an [MPI-allreduce](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html)<d-footnote>There are a bunch of collective operations like allreduce that are used to communicate effectively across multiple nodes. For example, the NCCL operations can be found here: https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html</d-footnote> operation. 
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/25.png" style="width:90%" alt="minima">
-    <figcaption><b>Figure 25.</b> Visual example of how sharp minima can be problematic when minimizing the training loss function — these issues can be attributed to a slight mismatch between the testing loss function and training loss function. <a href="https://arxiv.org/pdf/1609.04836">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/25.png" alt="minima">
+  <figcaption><b>Figure 25.</b> Visual example of how sharp minima can be problematic when minimizing the training loss function — these issues can be attributed to a slight mismatch between the testing loss function and training loss function. <a href="https://arxiv.org/pdf/1609.04836">[Image Source]</a></figcaption>
 </figure>
 
 **[On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima](https://arxiv.org/abs/1609.04836) (Keskar et al., 2016<d-cite key="keskar2017largebatchtrainingdeeplearning"></d-cite>)**. Data parallelism effectively provides a linear relationship between the number of available GPUs and the allowable batch size during training. This work empirically show that as we increase the batch size $B$, their models (applied to [MNIST](https://www.kaggle.com/datasets/hojjatk/mnist-dataset) and CIFAR-10, both old and relatively small by today’s standards) begin converging to non-general solutions, which they attribute to large-batch solutions converging to sharp minima (e.g. areas of the loss landscape where the eigenvalues of $\nabla^2 f$ are large), and **not** to overfitting (see **Figure 25** above)<d-footnote>Computing the eigenvalues of the Hessian is hard, so actually in the original paper they approximate the sharpness measure, which you can read about in the original paper.</d-footnote>. So even if your model can fit on a single GPU, the effectiveness of data parallelism saturates as we scale. It has therefore become more interesting to cleverly parallelize our model computations across multiple devices.
@@ -1053,10 +926,8 @@ Another similar term you will probably see a lot is “**tensor parallelism**”
 Model parallelism & Mesh TensorFlow suffer from significant downtime when dependencies are involved. For example, if we split a model into layer A and B, where the output of A is the input of B, the devices holding layer B are blocked until layer A is finished. Pipeline parallelism is basically like pipelining in computer architecture — we pass partially computed tensors to satisfy dependencies, while also keeping GPU utilization high.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/26.png" style="width:100%" alt="pipeline">
-    <figcaption><b>Figure 26.</b> Pipeline parallelism increases GPU utilization for model parallelism schemes and reduces bubbling. <a href="https://arxiv.org/pdf/1811.06965">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/26.png" alt="pipeline">
+  <figcaption><b>Figure 26.</b> Pipeline parallelism increases GPU utilization for model parallelism schemes and reduces bubbling. <a href="https://arxiv.org/pdf/1811.06965">[Image Source]</a></figcaption>
 </figure>
 
 **[G-Pipe](https://arxiv.org/abs/1811.06965) (Huang et al., 2018<d-cite key="huang2019gpipeefficienttraininggiant"></d-cite>)**. One of the first open-source pipeline parallelism works for deep learning, G-Pipe is extremely simple and intuitive. To avoid stalls, they simply schedule sequential “micro-batches” on each device, so if device B has to wait for device A, it can process an earlier micro-batch while waiting for device A to finish its micro-batch. Like pipelining, there are bubbles that occur in this simple process, but compared to model parallelism, it significantly increases GPU utilization. They naively handle the backwards pass by waiting for all forward pass micro-batches to finish, due to the reverse layer-order dependency of the backwards pass. Finally, they perform a synchronous model update across all devices.
@@ -1080,10 +951,8 @@ This mini-section is somewhat overlapping with the previous two, as model and pi
 We can generally get away with multi-GPU workloads on a single node (e.g. a [DGX A100 8x80GB](https://images.nvidia.com/aem-dam/Solutions/Data-Center/nvidia-dgx-a100-datasheet.pdf) server) without having to deal with a scheduling algorithm or factoring node-to-node network bandwidth as a bottleneck, but as we **start scaling even further to pre-training foundation models, we have to consider multi-node multi-GPU** training frameworks.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/27.png" style="width:100%" alt="zero">
-    <figcaption><b>Figure 27.</b> ZeRO-DP features 3 different stages of optimization, each of which partition more data across the devices. The base version of data parallelism makes copies of everything on every device, and each stage of ZeRO-DP partitions different types of data to reduce the overall memory footprint. <a href="https://arxiv.org/pdf/1910.02054">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/27.png" alt="zero">
+  <figcaption><b>Figure 27.</b> ZeRO-DP features 3 different stages of optimization, each of which partition more data across the devices. The base version of data parallelism makes copies of everything on every device, and each stage of ZeRO-DP partitions different types of data to reduce the overall memory footprint. <a href="https://arxiv.org/pdf/1910.02054">[Image Source]</a></figcaption>
 </figure>
 
 **[ZeRO](https://arxiv.org/abs/1910.02054) (Rajbhandari et al., 2020<d-cite key="rajbhandari2020zeromemoryoptimizationstraining"></d-cite>)**. ZeRO cleans up most of the redundant memory footprint in data-parallel training schemes **by partitioning across multiple devices / nodes**. ZeRO is a family of optimizations separated into two classes: ZeRO-DP for “states”, and ZeRO-R for “residual memory”<d-footnote>The paper introduces residual memory as activations, temporary buffers, and fragmented memory, but this is basically like the constantly changing / temporary data.</d-footnote>. 
@@ -1096,10 +965,8 @@ There are a lot of rich details regarding how each optimization is ZeRO is imple
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/28.png" style="width:90%" alt="ringattention">
-    <figcaption><b>Figure 28.</b> An example of how RingAttention partitions query and key/value blocks on different hosts and also how this can result in redundancies with a causal mask. <a href="https://arxiv.org/pdf/2311.09431">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/28.png" alt="ringattention">
+  <figcaption><b>Figure 28.</b> An example of how RingAttention partitions query and key/value blocks on different hosts and also how this can result in redundancies with a causal mask. <a href="https://arxiv.org/pdf/2311.09431">[Image Source]</a></figcaption>
 </figure>
 
 **[RingAttention](https://arxiv.org/abs/2310.01889) (Liu et al., 2023<d-cite key="liu2023ringattentionblockwisetransformers"></d-cite>)** [[unofficial code](https://github.com/lucidrains/ring-attention-pytorch)]. When we increase the effective context window of a model, we start getting to the regime where a single attention operation has to be split across multiple devices. Recall from our [discussion of FlashAttention](#iii1d-fused-kernels-and-the-gpgpu) that we can compute attention by splitting $Q$  and $K,V$ into blocks. The [Blockwise Parallel Transformer (BPT)](https://arxiv.org/abs/2305.19370) takes this further by also fusing the subsequent feedforward layer with the attention layer, which operates independently on each $Q$ block<d-footnote>Allow me to clarify. When you look at FlashAttention, you’ll notice that the output block $O$ is computed by taking a block $Q$ with all the keys and values. In other words, $Q$ and $O$ are synced, and $K$ and $V$ are synced. Each FFN layer gets applied independently along the sequence dimension of the $O$ block, so we can apply it immediately when any $O$ block is computed.</d-footnote>. RingAttention uses the intuition from BPT with one more observation: for every output block $O$, we compute it using a query block $Q$ and all key/value blocks, and the order that we load $K/V$ blocks is entirely permutation invariant! Thus, we can form a “ring” of host devices that each handle one query block, while we move each $K/V$ block from host to host to compute the $O$ block so each query block will see each $K/V$ block exactly once in some arbitrary order. This scheme overlaps the communication cost of moving around the $K/V$ blocks with the BPT computation, effectively hiding most of the latency that a naive distributed Transformer would have. 
@@ -1118,12 +985,12 @@ Multi-GPU and multi-node algorithms like ZeRO have been integrated into librarie
 - The **device rank** or world rank is a unique identifier in $\mathbb{N}$ for each device in the distributed network. The **local rank** is the identifier of a process within a node (e.g. gpu:0), and the **world size** is the total number of devices.
 - The communication **backend** is the protocol that defines how messages are sent and received across nodes and devices, as well as the available communication collectives (e.g. [send, recv, all_reduce, all_to_all, reduce_scatter](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html), etc.).
 
-<d-code block language="python" style="font-size:0.7em">
+```python
 # Define node-specific constants
 os.environ['MASTER_ADDR']= '127.0.0.1'
 os.environ['MASTER_PORT']= '01134'
 torch.distributed.init_process_group(backend, rank=rank, world_size=size)
-</d-code>
+```
 
 Modern libraries like `deepspeed` will make these primitives a lot easier for you, and will even make launching these applications with their [CLI tools](https://aws.amazon.com/what-is/cli/) a lot simpler (you’ll probably just have to run `deepspeed program.py ...`).  If you were to manually run a distributed workload (e.g. with [PyTorch’s DistributedDataParallel](https://pytorch.org/tutorials/intermediate/ddp_tutorial.html) or by defining your own sends and receives), you would typically have to run the program on each separate node while specifying their individual ranks. 
 
@@ -1153,10 +1020,8 @@ and find that existing theoretical works estimate these constants incorrectly �
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/29.png" style="width:90%" alt="power law">
-    <figcaption><b>Figure 29.</b> Single-variable power-law functions of the test loss align closely with the empirical results in (Kaplan et al., 2020).<a href="https://arxiv.org/pdf/2001.08361">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/29.png" alt="power law">
+  <figcaption><b>Figure 29.</b> Single-variable power-law functions of the test loss align closely with the empirical results in (Kaplan et al., 2020).<a href="https://arxiv.org/pdf/2001.08361">[Image Source]</a></figcaption>
 </figure>
 
 **[Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361) (Kaplan et al., 2020<d-cite key="kaplan2020scalinglawsneurallanguage"></d-cite>)**. This paper proposes scaling laws across dataset size $D$, model size $N \in [768, 10^9]$, and compute budget $C \in [10^{12}, 10^{21}]$ FLOPS. They focus mainly on Transformer decoders on trained on [WebText2](https://openwebtext2.readthedocs.io/en/latest/), and they first analyze single-variable scaling laws by fixing $2/3$ of the above variables at a “sufficient level” and analyzing the third. They estimate in these models that each parameter costs roughly 6 FLOPS per token in the forward + backwards pass. These scaling laws are a power-law function of the test loss:
@@ -1211,10 +1076,8 @@ Similarly sized models follow the same training recipe (i.e. really “high qual
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/30.png" style="width:100%" alt="sheared llama">
-    <figcaption><b>Figure 30.</b> In Sheared LLaMa, they preserve locality and dense matmuls while pruning large language models by pruning at a higher abstraction. The diagram above shows an example of pruning out attention heads and hidden dimensions without the need for sparse kernels. <a href="https://arxiv.org/pdf/2310.06694">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/30.png" alt="sheared llama">
+  <figcaption><b>Figure 30.</b> In Sheared LLaMa, they preserve locality and dense matmuls while pruning large language models by pruning at a higher abstraction. The diagram above shows an example of pruning out attention heads and hidden dimensions without the need for sparse kernels. <a href="https://arxiv.org/pdf/2310.06694">[Image Source]</a></figcaption>
 </figure>
 
 <hr style="margin-bottom: 20px;margin-top: 20px">
@@ -1234,10 +1097,8 @@ Similarly sized models follow the same training recipe (i.e. really “high qual
 We revisit the topic of quantization and some popular research directions related to it. Quantization is especially interesting for language models because it can be made efficient for modern hardware without affecting the architecture of the model. However, **unless the entire model is quantized, quantization methods still suffer from a lack of hardware support for speed-ups**.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/31.png" style="width:70%" alt="llm.int8()">
-    <figcaption><b>Figure 31.</b> In LLM.int8(), the authors observe that when scaling OPT beyond 2.7B, naive post-training 8-bit quantization collapses. They attribute model collapse to outlier features that cause large quantization errors to propagate throughout the model. <a href="https://arxiv.org/abs/2208.07339">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/31.png" alt="llm.int8()">
+  <figcaption><b>Figure 31.</b> In LLM.int8(), the authors observe that when scaling OPT beyond 2.7B, naive post-training 8-bit quantization collapses. They attribute model collapse to outlier features that cause large quantization errors to propagate throughout the model. <a href="https://arxiv.org/abs/2208.07339">[Image Source]</a></figcaption>
 </figure>
 
 **[LLM.int8()](https://arxiv.org/abs/2208.07339) (Dettmers et al., 2022<d-cite key="dettmers2022llmint88bitmatrixmultiplication"></d-cite>)**. While FP32 and FP16 (+ mixed precision training) have been shown to work fairly well with LLMs, this work was the first to perform 8-bit (INT) quantization for large-scale LLMs. The authors discover that **<1% of input features have a high variance/magnitude, which causes a large quantization error** when going down to 8-bit representations. They also find that this “outlier” phenomenon occurs along the same hidden dimensions across most sequences, so they separate these outliers out using an outer-product notation for matrix multiplication. More formally, for outlier dimensions $O$,
@@ -1265,10 +1126,8 @@ Intuitively, what we’re doing here is quantizing a row of the weights, then ad
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/32.png" style="width:100%" alt="AWQ">
-    <figcaption><b>Figure 32.</b> Activation-aware weight quantization (AWQ) is far more effective than naive weight quantization without any fancy machinery.<a href="https://arxiv.org/abs/2306.00978">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/32.png" alt="AWQ">
+  <figcaption><b>Figure 32.</b> Activation-aware weight quantization (AWQ) is far more effective than naive weight quantization without any fancy machinery.<a href="https://arxiv.org/abs/2306.00978">[Image Source]</a></figcaption>
 </figure>
 
 **[Activation-Aware Weight Quantization (AWQ)](https://arxiv.org/abs/2306.00978) (Lin et al., 2023<d-cite key="lin2024awqactivationawareweightquantization"></d-cite>)**. The authors observe in experiments that only a **small percentage of weights in an LLM are “salient”**, meaning they are extremely sensitive to quantization. Furthermore, they observe that the saliency metric is dependent on the input data (i.e. the activation resulting from the weight times the input). Thus, prior to the post-quantization step, they sample a subset of the original data distribution and find the high-variance activations to determine salient weights (see **Figure 32.b**). Instead of keeping these salient weights at full precision<d-footnote>From a hardware perspective it’s always hard to intermix weights at different precisions because 1) you need kernels that can handle this and 2) the way it’s stored in memory is not convenient — imagine implementing a C-array that can take multiple types. Indexing into the array with pointers would be a pain.</d-footnote>, they find in theory that adding a computed scaling factor can reduce quantization error without affecting the range of representable values (see **Figure 32.c**). They demonstrate their method by using 4-bit AWQ on LLaMA-2 70B to deploy on a single [NVIDIA Jetson Orin 64GB](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/).
@@ -1276,10 +1135,8 @@ Intuitively, what we’re doing here is quantizing a row of the weights, then ad
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/33.png" style="width:90%" alt="AWQ">
-    <figcaption><b>Figure 33.</b> The fact that 1-bit/ternary weights have been shown to work for LLMs is cool, but it also features a significantly simplified relationship between the input and the weights — no scalar multiplication! <a href="https://arxiv.org/abs/2310.11453">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/33.png" alt="AWQ">
+  <figcaption><b>Figure 33.</b> The fact that 1-bit/ternary weights have been shown to work for LLMs is cool, but it also features a significantly simplified relationship between the input and the weights — no scalar multiplication! <a href="https://arxiv.org/abs/2310.11453">[Image Source]</a></figcaption>
 </figure>
 
 **[BitNet](https://arxiv.org/abs/2310.11453) (Wang et al., 2023<d-cite key="wang2023bitnetscaling1bittransformers"></d-cite>)**. Another research direction that emerged was [quantization-aware training](https://pytorch.org/blog/quantization-aware-training/), where a model stores weights and gradient updates in full precision, but computes the forward pass in the quantized regime (a straight-through estimator is used for gradient computation). BitNet replace all linear layers (e.g. `nn.Linear` or just the $W$ matrices) with rounded 1-bit variants (i.e. $W_{i,j} \in $ { $-1,1$ }) and quantize the activations to 8-bits with absmax quantization. While BitNet was a cool experiment, the **results were subpar compared to other existing quantization techniques**, and the **produced model was not any faster on existing hardware** than a standard LLM.
@@ -1293,9 +1150,7 @@ Intuitively, what we’re doing here is quantizing a row of the weights, then ad
 **[SmoothQuant](https://arxiv.org/abs/2211.10438) (Xiao et al., 2023<d-cite key="xiao2024smoothquantaccurateefficientposttraining"></d-cite>)**. Most of the **aforementioned methods focused more on memory reductions rather than speed improvements**. Like other papers, the authors observe that outliers cause a lot of problems for quantization schemes. SmoothQuant chooses to work entirely in the **quantized regime for both weights and activations** without needing to dequantize anything. Because we can’t control outliers in the activations (this is input dependent) but we can control the initial distribution of weights, SmoothQuant adds a per-channel scaling factor based on a calibration set<d-footnote>Similar to what AWQ does (from the same lab), they use calibration sets as an approximation of the data distribution.</d-footnote> to scale down outlier activation channels, and a corresponding inverse per-channel scaling factor to the weight matrix. Effectively, they squash outliers in the inputs by introducing some outliers to the weights, which they argue is better than large outliers.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/smoothquant.png" style="width:60%" alt="smoothquant">
-</center>
+  <img src="/assets/img/efficient_dl/smoothquant.png" alt="smoothquant">
 </figure>
 
 Under this scheme, we never need to go back and forth between different precisions, so we can directly apply low-precision kernels that enable speed-ups!
@@ -1306,10 +1161,8 @@ Under this scheme, we never need to go back and forth between different precisio
 One research direction that hasn’t really taken off for the past few years is **introducing sparsity or sparse decompositions to model parameters**. We mentioned in [III.1.a: Shaving complexity: Approximate Methods](#iii1a-shaving-complexity-through-approximate-methods) that sparse attention methods were just not efficient on modern parallel processors, which is not entirely true(-ish). 
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/34.png" style="width:90%" alt="sparsity masks">
-    <figcaption><b>Figure 34.</b> Different attention masks (dense and sparse) that can be written in a fused FlashAttention-like CUDA kernel on parallel processors. <a href="https://hanlab.mit.edu/blog/block-sparse-attention">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/34.png" alt="sparsity masks">
+  <figcaption><b>Figure 34.</b> Different attention masks (dense and sparse) that can be written in a fused FlashAttention-like CUDA kernel on parallel processors. <a href="https://hanlab.mit.edu/blog/block-sparse-attention">[Image Source]</a></figcaption>
 </figure>
 
 **[StreamingLLMs with Attention Sinks](https://arxiv.org/abs/2309.17453) (Xiao et al., 2023<d-cite key="xiao2024efficientstreaminglanguagemodels"></d-cite>)**. It should be somewhat clear by now that pre-defined sparsity patterns can be made efficient on GPUs. In this work, they return to [window attention](https://paperswithcode.com/method/sliding-window-attention) masks (causal mask that can only attend back a certain length) and add the ability to attend to a fix (set of) “attention sink” tokens, which they hypothesize contain global information due to the inherent structure of the attention mechanism. Furthermore, the authors develop efficient fused kernels in [https://hanlab.mit.edu/blog/block-sparse-attention](https://hanlab.mit.edu/blog/block-sparse-attention) for efficiently handling these sparse patterns.
@@ -1336,10 +1189,8 @@ The most naive form of model serving for generative Transformers is to batch a b
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/35.png" style="width:70%" alt="orca">
-    <figcaption><b>Figure 35.</b> In order to optimize token-level scheduling, Orca exploits an observation that linear layers can be arbitrarily batched, while attention operations cannot, so they selectively batch operations to enable scheduling requests of different lengths. <a href="https://www.usenix.org/system/files/osdi22-yu.pdf">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/35.png" alt="orca">
+  <figcaption><b>Figure 35.</b> In order to optimize token-level scheduling, Orca exploits an observation that linear layers can be arbitrarily batched, while attention operations cannot, so they selectively batch operations to enable scheduling requests of different lengths. <a href="https://www.usenix.org/system/files/osdi22-yu.pdf">[Image Source]</a></figcaption>
 </figure>
 
 **[Orca](https://www.usenix.org/conference/osdi22/presentation/yu) (Yu et al., 2022<d-cite key="280922"></d-cite>)**. One of the **first open-source engines for model serving optimized for throughput**. Given a batch of requests, their **scheduler works at the token-level (they call it iteration-level)**, meaning it doesn’t care if two requests were launched at different times. Furthermore, they notice that certain operations in a Transformer in non-batchable requests (e.g. they’re in different stages or of different lengths) can actually be batched — any linear transforms can be batched regardless of length (see **Figure 35**).  
@@ -1347,10 +1198,8 @@ The most naive form of model serving for generative Transformers is to batch a b
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/36.png" style="width:70%" alt="sparsity masks">
-    <figcaption><b>Figure 36.</b> Prior to vLLM, most serving engines would pre-allocate a buffer in DRAM for the KV cache to live on, resulting in several forms of memory fragmentation and insufficient memory usage. Reserved inefficiency is when a smaller batch request could be using memory that a larger request will later use, but can’t because it’s pre-allocated. Internal fragmentation occurs when memory was pre-allocated but is never used. External fragmentation is your typical malloc memory fragmentation, where small pockets of contiguous memory are free but inaccessible because the KV cache is always larger. <a href="https://arxiv.org/pdf/2309.06180">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/36.png" alt="sparsity masks">
+  <figcaption><b>Figure 36.</b> Prior to vLLM, most serving engines would pre-allocate a buffer in DRAM for the KV cache to live on, resulting in several forms of memory fragmentation and insufficient memory usage. Reserved inefficiency is when a smaller batch request could be using memory that a larger request will later use, but can’t because it’s pre-allocated. Internal fragmentation occurs when memory was pre-allocated but is never used. External fragmentation is your typical malloc memory fragmentation, where small pockets of contiguous memory are free but inaccessible because the KV cache is always larger. <a href="https://arxiv.org/pdf/2309.06180">[Image Source]</a></figcaption>
 </figure>
 
 **[vLLM and PagedAttention](https://arxiv.org/abs/2309.06180) (Kwon et al., 2023<d-cite key="kwon2023efficientmemorymanagementlarge"></d-cite>)**. Keeping the KV cache on the same device is critical for keeping model throughput high, as it avoids overhead communication costs. However, prior works like Orca handle the KV cache naively — they generally pre-allocate a fixed length memory buffer for the KV cache, which causes several memory inefficiencies highlighted in **Figure 36**. Furthermore, these methods have no way of sharing KV caches for shared prefixes across multiple requests. PagedAttention mitigates these issues by introducing ideas from virtual memory in an operating system — they **block up the KV cache into equal and fixed size chunks and use a translation table to map them to physical DRAM**. Equivalent chunks in different requests get mapped to the same physical memory, enabling memory sharing. While the KV blocks are not contiguous in physical memory, the elements in the block are locally contiguous and internal and external fragmentation are significantly reduced. **vLLM is a serving engine on top of PagedAttention that operates at the request level** (batches according to request arrival) and handles the virtual and physical KV cache for a variety of common decoding methods on single and distributed hardware.
@@ -1369,10 +1218,8 @@ We have mentioned over and over again that many Transformer computations are mem
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/37.png" style="width:60%" alt="sparsity masks">
-    <figcaption><b>Figure 37.</b> The Medusa heads are small learnable projections that, like the draft models in speculative decoding, are allowed to generate sequences of tokens rather than just a single token. <a href="https://arxiv.org/pdf/2401.10774">[Image Source]</a> </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/37.png" alt="sparsity masks">
+  <figcaption><b>Figure 37.</b> The Medusa heads are small learnable projections that, like the draft models in speculative decoding, are allowed to generate sequences of tokens rather than just a single token. <a href="https://arxiv.org/pdf/2401.10774">[Image Source]</a></figcaption>
 </figure>
 
 **[Medusa: Multiple Decoding Heads](https://arxiv.org/abs/2401.10774) (Cai et al., 2024<d-cite key="cai2024medusasimplellminference"></d-cite>)**. Instead of using a smaller draft model, which is hard to fit into the GPU memory hierarchy without being slow, Medusa uses **multiple prediction heads** (each head is just a [FFN](https://medium.com/image-processing-with-python/the-feedforward-network-ffn-in-the-transformer-model-6bb6e0ff18db) with a residual connection) at the last hidden state and a sparsely structured attention mask over the predictions (basically to make sure they only attend heads can’t attend to tokens they didn’t generate) which they call “tree attention”. Unlike speculative decoding, the authors argue that matching the original model distribution is unnecessary, as long as the outputs are “reasonable” (they define a rule based on [truncated sampling](https://arxiv.org/abs/2210.15191)).
@@ -1400,10 +1247,8 @@ I got curious about these numbers, because Meta’s [LLaMA 3.1 family was report
 I’ve always been curious how fast we can train older algorithms on new hardware with all the new fancy tricks we’ve learned throughout the years. Here is a thread of some interesting works in this direction.
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/38.png" style="width:80%" alt="sparsity masks">
-    <figcaption><b>Figure 38.</b> Comparison of convergence rates of different iterations of GPT-2, plot taken from [https://github.com/KellerJordan/modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt) </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/38.png" alt="sparsity masks">
+  <figcaption><b>Figure 38.</b> Comparison of convergence rates of different iterations of GPT-2, plot taken from [https://github.com/KellerJordan/modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt)</figcaption>
 </figure>
 
 **[llm.c to speedrunning NanoGPT](https://github.com/KellerJordan/modded-nanogpt?tab=readme-ov-file#world-record-history) (Keller Jordan, 2024 - )**.
@@ -1416,10 +1261,8 @@ Andrej Karpathy’s super efficient implementation of GPT-2 (124M parameters) ca
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/39.png" style="width:90%" alt="mosaic">
-    <figcaption><b>Figure 39.</b> Table 1 in <a href="https://www.databricks.com/blog/mosaicbert">https://www.databricks.com/blog/mosaicbert</a>, the original BERT average GLUE score is 79.6, which they reach in 1.13 hours on an 8xA100. </figcaption>
-</center>
+  <img src="/assets/img/efficient_dl/39.png" alt="mosaic">
+  <figcaption><b>Figure 39.</b> Table 1 in <a href="https://www.databricks.com/blog/mosaicbert">https://www.databricks.com/blog/mosaicbert</a>, the original BERT average GLUE score is 79.6, which they reach in 1.13 hours on an 8xA100.</figcaption>
 </figure>
 
 **[Pre-training BERT for under $20](https://www.databricks.com/blog/mosaicbert) (Mosaic AI, 2024)**. I really like this blog, as it showcases how far we’ve come in deep learning efficiency. BERT and [RoBERTa](https://arxiv.org/abs/1907.11692) were some of my first introductions to the field of deep learning, and they were known at the time to be some of the biggest training jobs, costing upwards of $300 and [taking >4 days on 16 TPUs](https://arxiv.org/abs/1810.04805)! They use a suite of tricks like [FlashAttention](https://github.com/Dao-AILab/flash-attention), [ALiBi](https://arxiv.org/abs/2108.12409), and [unpadding](https://arxiv.org/pdf/2208.08124), as well as the popular [C4](https://huggingface.co/datasets/allenai/c4) corpus for pre-training. Basically, this paper takes the original BERT model and trains it entirely differently while using modern hardware and libraries, and it turns out to work extremely well. I’m excited to see how fast we can train LLaMA 3.1 405B in the future!
@@ -1487,9 +1330,7 @@ For any kind of efficient deep learning work, it is always important to profile 
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/nvitop.png" style="width:90%" alt="nvitop">
-</center>
+  <img src="/assets/img/efficient_dl/nvitop.png" alt="nvitop">
 </figure>
 
 [nvitop](https://nvitop.readthedocs.io/en/latest/). You can always just use `nvidia-smi` to view the memory / power usage of your GPUs, but there are some cool alternatives that are prettier and more customizable. I pretty much use nvitop as an nvidia-smi replacement, but there are a lot of other features they have in their GitHub that you can play with.
@@ -1497,9 +1338,7 @@ For any kind of efficient deep learning work, it is always important to profile 
 <hr style="margin-bottom: 20px;margin-top: 20px">
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/pytorch_profiler.png" style="width:100%" alt="pytorch profiler">
-</center>
+  <img src="/assets/img/efficient_dl/pytorch_profiler.png" alt="pytorch profiler">
 </figure>
 
 [Pytorch Profiler](https://pytorch.org/tutorials/recipes/recipes/profiler_recipe.html). PyTorch has a simple profiler that you can wrap around your code for viewing the individual kernels / CPU calls. It also has peak memory usage / compute time statistics that it prints out for you, and is relatively simple to insert into your code for debugging. 
@@ -1508,9 +1347,7 @@ For any kind of efficient deep learning work, it is always important to profile 
 
 
 <figure>
-<center>
-    <img src="/assets/img/efficient_dl/nsight_compute.png" style="width:80%" alt="ncu">
-</center>
+  <img src="/assets/img/efficient_dl/nsight_compute.png" alt="ncu">
 </figure>
 [Nsight Compute](https://developer.nvidia.com/nsight-compute) and the [Nsight Compute CLI (ncu)](https://docs.nvidia.com/nsight-compute/NsightComputeCli/index.html) are excellent profiling tools for your CUDA kernels. It provides analysis on potential bottlenecks, as well thread, memory, and kernel call information at a very fine granularity. It also provides thorough analysis and recommendations for fixing bottlenecks in your kernels.
 

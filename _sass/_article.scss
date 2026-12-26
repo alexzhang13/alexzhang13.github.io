@@ -1,0 +1,828 @@
+/*******************************************************************************
+ * Article layout (`layout: article`): a centred reading column, with the table
+ * of contents in the left margin and the post details in the right one.
+ *
+ * Text and figures are set in a 720px column. Tables and the code comparison
+ * viewer use the full 872px of the centre column.
+ ******************************************************************************/
+
+$article-rails-from: 1200px; // narrower than this, the margins fold into one column
+
+body.article-layout {
+  // Typefaces. To try another pairing, change these two stacks and the font
+  // request in _layouts/article.liquid.
+  --article-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --article-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --article-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --article-text: #171716;
+  --article-muted: #65635e;
+  --article-rule: var(--global-divider-color);
+  --article-surface: #f6f6f3;
+
+  --article-text-width: 720px;
+  --article-media-width: 872px;
+  --article-nav-height: 56px; // room to leave under the fixed site navbar
+
+  font-family: var(--article-sans);
+  color: var(--article-text);
+
+  // An opened figure has to cover the fixed navbar.
+  .medium-zoom-overlay,
+  .medium-zoom-image--opened {
+    z-index: 1040;
+  }
+}
+
+.article-page {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px);
+  font-weight: 400; // the site's body weight is 300, which is thin at these sizes
+}
+
+// _base.scss gives these elements an explicit colour, which stops them taking
+// the colour of the block they sit in. `:where` keeps this reset weak enough
+// that any class-based rule still wins.
+:where(.article-page) :is(p, h1, h2, h3, h4, h5, h6, em, div, li, span, strong) {
+  color: inherit;
+}
+
+/* Title ---------------------------------------------------------------------*/
+
+.article-header {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 76px) 0 clamp(36px, 5vw, 60px);
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(30px, 3.4vw, 40px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 660px;
+    margin: 18px auto 0;
+    font-family: var(--article-serif);
+    font-size: clamp(17px, 1.6vw, 20px);
+    line-height: 1.45;
+    color: var(--article-muted);
+    text-wrap: pretty;
+  }
+
+  // Byline: names only, since affiliations are in the details column.
+  .article-authors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    // Flex drops the template's whitespace, which would otherwise sit on one
+    // side of the dot.
+    li {
+      display: flex;
+    }
+
+    li + li::before {
+      content: "·";
+      margin: 0 10px;
+      color: var(--article-muted);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+}
+
+/* Columns -------------------------------------------------------------------*/
+
+.article-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "meta" "toc" "body";
+  row-gap: 28px;
+
+  @media (min-width: $article-rails-from) {
+    // The centre column takes its full width first; the margins share the rest.
+    grid-template-columns: minmax(200px, 1fr) minmax(0, var(--article-media-width)) minmax(200px, 1fr);
+    grid-template-areas: "toc body meta";
+    column-gap: clamp(32px, 3.5vw, 64px);
+    align-items: start;
+  }
+}
+
+.article-meta,
+.article-toc {
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+
+  @media (max-width: $article-rails-from - 1px) {
+    width: 100%;
+    max-width: var(--article-text-width);
+    margin: 0 auto;
+  }
+}
+
+/* Post details --------------------------------------------------------------*/
+
+.article-meta {
+  grid-area: meta;
+
+  dl {
+    margin: 0;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid var(--article-rule);
+  }
+
+  dt {
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--article-muted);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    margin-top: 5px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--article-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  // Links carry an icon; a fixed icon width lines the labels up in a column.
+  a:has(> i) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    &:hover {
+      text-decoration: none;
+    }
+
+    i {
+      flex: none;
+      width: 15px;
+      font-size: 14px;
+      line-height: 1;
+      text-align: center;
+    }
+  }
+
+  // In a single column, several values sit on one line to save height.
+  @media (max-width: $article-rails-from - 1px) {
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 16px;
+    }
+
+    li + li {
+      margin-top: 0;
+    }
+  }
+}
+
+/* Table of contents ---------------------------------------------------------*/
+
+.article-toc {
+  grid-area: toc;
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  > ol > li {
+    border-top: 1px solid var(--article-rule);
+  }
+
+  a {
+    display: flex;
+    gap: 14px;
+    padding: 11px 0;
+    color: var(--article-text);
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--article-text);
+      text-decoration: none;
+    }
+  }
+
+  .article-toc-number {
+    flex: none;
+    font-family: var(--article-mono);
+    font-size: 12px;
+    line-height: 19.5px;
+    color: var(--article-muted);
+  }
+
+  .article-toc-children {
+    a {
+      padding: 4px 0 4px 31px;
+      color: var(--article-muted);
+    }
+
+    li:last-child a {
+      padding-bottom: 12px;
+    }
+  }
+
+  // Once article.js is following the scroll position, the current entry is
+  // dark and the rest recede; subsections show only for the current section.
+  &.is-tracking {
+    a,
+    .article-toc-children a {
+      color: var(--article-muted);
+    }
+
+    a:hover,
+    a.is-active,
+    li.is-current > a {
+      color: var(--article-text);
+    }
+
+    li.is-current > a .article-toc-number {
+      color: var(--article-text);
+    }
+
+    .article-toc-children {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+
+      > ol {
+        min-height: 0;
+        overflow: hidden;
+      }
+    }
+
+    li.is-current > .article-toc-children {
+      grid-template-rows: 1fr;
+    }
+  }
+
+  @media (min-width: $article-rails-from) {
+    position: sticky;
+    top: calc(var(--article-nav-height) + 24px);
+    max-height: calc(100vh - var(--article-nav-height) - 48px);
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    .article-toc-toggle {
+      display: none;
+    }
+  }
+
+  // In a single column the list is only the top-level sections, and article.js
+  // folds it behind a "Contents" button.
+  @media (max-width: $article-rails-from - 1px) {
+    border-bottom: 1px solid var(--article-rule);
+
+    .article-toc-children {
+      display: none !important;
+    }
+
+    &.is-collapsible:not(.is-open) > ol {
+      display: none;
+    }
+  }
+}
+
+.article-toc-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 0;
+  border: 0;
+  border-top: 1px solid var(--article-rule);
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--article-text);
+  cursor: pointer;
+
+  &::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-right: 3px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+
+  &[aria-expanded="true"]::after {
+    transform: translateY(2px) rotate(-135deg);
+  }
+}
+
+/* Text ----------------------------------------------------------------------*/
+
+.article-body {
+  grid-area: body;
+  position: relative; // margin notes are placed against this box
+  min-width: 0;
+  font-family: var(--article-serif);
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+
+  @media (max-width: 600px) {
+    font-size: 17px;
+  }
+
+  // Everything sits in the text column unless it is listed as a wide block.
+  > * {
+    max-width: var(--article-text-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  > :is(table, .code-comparison-carousel) {
+    max-width: none;
+  }
+
+  // This component sets its own width and margins; keep it in the text column.
+  > .sptc-py {
+    max-width: var(--article-text-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--article-nav-height) + 20px);
+  }
+
+  p,
+  ul,
+  ol,
+  blockquote,
+  details,
+  .highlighter-rouge,
+  figure.highlight {
+    margin-top: 0;
+    margin-bottom: 22px;
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-family: var(--article-sans);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    margin-top: 56px;
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  h3 {
+    margin-top: 40px;
+    margin-bottom: 14px;
+    font-size: 21px;
+    font-weight: 650;
+  }
+
+  h4 {
+    margin-top: 32px;
+    margin-bottom: 10px;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: 0;
+  }
+
+  // Headings are often wrapped in ** in the source; keep one heading weight.
+  :is(h2, h3, h4) strong {
+    font-weight: inherit;
+  }
+
+  strong,
+  b {
+    font-weight: 650;
+  }
+
+  a:not([class]) {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 0, 0, 0.32);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease;
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  ul,
+  ol {
+    padding-left: 1.35em;
+
+    ul,
+    ol {
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+  }
+
+  li + li {
+    margin-top: 8px;
+  }
+
+  hr {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    border-top-color: var(--article-rule);
+  }
+
+  blockquote {
+    padding: 0 0 0 20px;
+    border-left: 2px solid var(--article-rule);
+    background: none;
+    font-size: inherit;
+    color: var(--article-muted);
+  }
+
+  details {
+    padding: 13px 18px;
+    border: 1px solid var(--article-rule);
+    border-radius: 8px;
+    font-size: 0.94em;
+
+    summary {
+      font-family: var(--article-sans);
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+
+    &[open] summary {
+      margin-bottom: 12px;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Figures: the image and its caption share the text column's two edges. */
+
+  figure:not(.highlight) {
+    margin-top: 44px;
+    margin-bottom: 44px;
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      margin-top: 16px;
+      font-family: var(--article-sans);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--article-muted);
+
+      strong {
+        color: var(--article-text);
+      }
+    }
+  }
+
+  /* Code */
+
+  :is(p, li, td, th, figcaption, summary, details, h2, h3, h4) > code,
+  :is(strong, em, a) > code {
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--article-rule);
+    border-radius: 4px;
+    background: var(--article-surface);
+    font-family: var(--article-mono);
+    font-size: 0.8em;
+    color: inherit;
+  }
+
+  .highlighter-rouge pre,
+  figure.highlight pre {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--article-rule);
+    border-radius: 8px;
+    background: var(--article-surface);
+    font-family: var(--article-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--article-text);
+
+    code {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    // Text the lexer could not parse is not worth painting red in a post.
+    .err {
+      background: none;
+      color: inherit;
+    }
+  }
+
+  // A prompt or other long passage quoted verbatim: set as code, but wrapped.
+  .code-box {
+    margin-bottom: 22px;
+    padding: 14px 16px;
+    border: 1px solid var(--article-rule);
+    border-radius: 8px;
+    background: var(--article-surface);
+    font-family: var(--article-mono);
+    font-size: 13px;
+    line-height: 1.6;
+
+    code {
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: inherit;
+    }
+  }
+
+  /* Tables */
+
+  table {
+    width: 100%;
+    margin-top: 32px;
+    margin-bottom: 32px;
+    border-collapse: collapse;
+    font-family: var(--article-sans);
+    font-size: 14px;
+    line-height: 1.5;
+
+    th,
+    td {
+      padding: 10px 14px 10px 0;
+      border-bottom: 1px solid var(--article-rule);
+      font-size: inherit;
+      text-align: left;
+      vertical-align: top;
+      color: inherit;
+    }
+
+    th {
+      font-weight: 650;
+    }
+  }
+
+  /* Display math scrolls sideways instead of widening the page. */
+
+  mjx-container[display="true"] {
+    margin: 24px auto !important; // auto keeps a top-level equation in the text column
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  /* Citations and footnote marks */
+
+  .article-cite,
+  a.footnote {
+    font-family: var(--article-sans);
+    font-size: 0.74em;
+    font-weight: 500;
+    color: var(--article-muted);
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  a.footnote {
+    padding: 0 0.15em;
+    text-decoration: none;
+  }
+
+  sup[id^="fnref"] {
+    line-height: 0;
+  }
+
+  .article-cite a:hover,
+  a.footnote:hover {
+    color: var(--global-theme-color);
+  }
+
+  // Briefly marks the footnote or reference a link has just jumped to.
+  .is-flashed {
+    animation: article-flash 1.8s ease-out;
+  }
+}
+
+@keyframes article-flash {
+  from {
+    background-color: rgba(231, 117, 0, 0.18);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+/* Footnotes -----------------------------------------------------------------
+ * Listed at the end of the article by default. When the right margin is
+ * showing, article.js adds `has-margin-notes` and sets each note's position so
+ * it sits beside the line that refers to it.
+ */
+
+.article-body .footnotes,
+.article-references {
+  font-family: var(--article-sans);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--article-muted);
+}
+
+.article-body .footnotes {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--article-rule);
+
+  &::before {
+    content: "Footnotes";
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 650;
+    color: var(--article-text);
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: article-footnote;
+  }
+
+  li {
+    position: relative;
+    margin: 0 0 10px;
+    padding-left: 22px;
+    border-radius: 3px;
+    counter-increment: article-footnote;
+
+    &::before {
+      content: counter(article-footnote);
+      position: absolute;
+      left: 0;
+      font-weight: 600;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .reversefootnote {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+}
+
+.article-body.has-margin-notes .footnotes {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &::before,
+  .reversefootnote {
+    display: none;
+  }
+
+  li {
+    position: absolute;
+    margin: 0;
+    font-size: 12.5px;
+  }
+}
+
+/* References ----------------------------------------------------------------*/
+
+.article-references {
+  margin-top: 56px;
+
+  h2 {
+    margin-top: 0;
+    color: var(--article-text);
+  }
+
+  ol {
+    margin: 0;
+    padding-left: 26px;
+  }
+
+  li {
+    padding-left: 4px;
+    border-radius: 3px;
+  }
+
+  li + li {
+    margin-top: 10px;
+  }
+
+  a:not([class]) {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The reference shown when a citation number is hovered. */
+
+.article-popover {
+  position: absolute;
+  z-index: 20;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border: 1px solid var(--article-rule);
+  border-radius: 8px;
+  background: var(--global-bg-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  font-family: var(--article-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--article-text);
+  overflow-wrap: anywhere;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.12s ease,
+    visibility 0.12s;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 0, 0, 0.32);
+    text-underline-offset: 2px;
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+}
