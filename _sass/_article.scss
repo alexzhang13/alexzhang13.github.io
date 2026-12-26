@@ -515,6 +515,20 @@ body.article-layout {
     }
   }
 
+  // "Citation if needed": a line of text that opens a BibTeX block. The block
+  // has a frame of its own, so the drop-down goes without one.
+  details.cite-drop {
+    margin-top: 40px;
+    padding: 0;
+    border: 0;
+
+    summary {
+      margin-bottom: 0;
+      font-size: 15px;
+      font-weight: 650;
+    }
+  }
+
   /* Figures: the image and its caption share the text column's two edges. */
 
   figure:not(.highlight) {
@@ -671,7 +685,7 @@ body.article-layout {
 
 @keyframes article-flash {
   from {
-    background-color: rgba(231, 117, 0, 0.18);
+    background-color: color-mix(in srgb, var(--global-theme-color) 18%, transparent);
   }
   to {
     background-color: transparent;
@@ -823,6 +837,74 @@ body.article-layout {
 
     &:hover {
       color: var(--global-theme-color);
+    }
+  }
+}
+
+/* Essay ---------------------------------------------------------------------
+ * `layout: essay`: the same type for a shorter, more informal post. The title
+ * is set left over the text, with no table of contents or details column. The
+ * right margin is left empty for footnotes (see article.js).
+ */
+
+.article-page--essay {
+  .article-header {
+    max-width: var(--article-text-width);
+    padding: clamp(36px, 5vw, 64px) 0 clamp(28px, 3.5vw, 40px);
+    text-align: left;
+
+    h1 {
+      font-size: clamp(28px, 3vw, 36px);
+    }
+  }
+
+  // Authors, then the date: "Alex Zhang, Omar Khattab · Apr 26, 2026".
+  .article-byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--article-muted);
+
+    .article-authors {
+      justify-content: flex-start;
+      margin: 0;
+      color: var(--article-text);
+
+      li + li::before {
+        content: none;
+      }
+
+      li:not(:last-child)::after {
+        content: ",";
+        margin-right: 0.3em;
+      }
+    }
+
+    .article-authors + time::before {
+      content: "·";
+      margin: 0 10px;
+    }
+  }
+
+  .article-columns {
+    grid-template-areas: "body";
+
+    @media (min-width: $article-rails-from) {
+      // The text column takes its full width first; the margins share the rest.
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--article-text-width)) minmax(0, 1fr);
+      grid-template-areas: ". body margin";
+    }
+  }
+
+  .article-margin {
+    grid-area: margin;
+    max-width: 260px; // a note's measure, however wide the window is
+
+    @media (max-width: $article-rails-from - 1px) {
+      display: none;
     }
   }
 }

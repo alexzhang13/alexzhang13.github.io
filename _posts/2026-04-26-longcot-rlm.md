@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: essay
 title: A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)
 date: 2026-04-26
 giscus_comments: false
@@ -19,10 +19,10 @@ engagement:
 preview_byline: Alex Zhang and Omar Khattab
 authors:
   - name: Alex Zhang
+    url: /
   - name: Omar Khattab
+    url: https://omarkhattab.com
 ---
-Alex Zhang, Omar Khattab
-
 I believe it’s worth discussing an example of the [Mismanaged Geniuses Hypothesis](https://alexzhang13.github.io/blog/2026/mgh/) at play: **we underestimate how good language models actually are, and they are inhibited by how we use them.**
 
 These days, I feel it’s pretty common to wake up and see a new benchmark come out which shows that “we’re not there yet”. The sense I get from these releases is that, despite perhaps the authors’ best interests, *it often leads to the feeling that “the latest frontier model cannot solve a certain category of task”*. 
@@ -31,14 +31,9 @@ I often wonder whether this is really the conclusion we should be drawing nowada
 
 
 <figure>
-<center>
-    <img src="/assets/img/mgh_longcot/longcot_fig1.png" style="width:100%; margin-bottom: 10px" alt="teaser">
-</center>
-    <figcaption style="width:100%; margin:auto"><em>Taken from <strong>Figure 2</strong> of the LongCoT paper. A LongCoT / LongCoT-mini task consists of a graph (often DAG) where each node is a sub-problem. The sub-problem relies on answers to incoming nodes, and these answers are needed to solve outgoing nodes.</em></figcaption>
+  <img src="/assets/img/mgh_longcot/longcot_fig1.png" alt="teaser">
+  <figcaption><em>Taken from <strong>Figure 2</strong> of the LongCoT paper. A LongCoT / LongCoT-mini task consists of a graph (often DAG) where each node is a sub-problem. The sub-problem relies on answers to incoming nodes, and these answers are needed to solve outgoing nodes.</em></figcaption>
 </figure>
-
-<br>
-<!-- Add more spacing if needed: <br> -->
 
 ### Prelim: Frontier Models and RLMs on LongCoT-mini
 
@@ -47,10 +42,8 @@ I’ll restrict this post to LongCoT-mini, as the problems are structurally the 
 In the paper, they report GPT-5.2 as the strongest model, solving **38.7%** of LongCoT-mini.
 
 <figure>
-<center>
-    <img src="/assets/img/mgh_longcot/longcot_fig2.png" style="width:85%; margin-bottom: 10px" alt="longcot figure 9 results">
-</center>
-    <figcaption style="width:100%; margin:auto"><em>The LongCoT paper reports scores for frontier models on LongCoT-mini in <strong>Figure 9</strong>. The performance is generally low across the board, with the highest scoring model (GPT-5.2) solving 38.7% of tasks.</em></figcaption>
+  <img src="/assets/img/mgh_longcot/longcot_fig2.png" alt="longcot figure 9 results">
+  <figcaption><em>The LongCoT paper reports scores for frontier models on LongCoT-mini in <strong>Figure 9</strong>. The performance is generally low across the board, with the highest scoring model (GPT-5.2) solving 38.7% of tasks.</em></figcaption>
 </figure>
 
 For a reasoning benchmark this is quite significant, considering it is pretty hard to craft problems that LMs have not loosely seen already. Furthermore, despite my intuition that an RLM would absolutely ace this benchmark through composition, it turned out that in most cases the RLM actually reportedly performed *worse* than the base model itself. The general conclusion, also by the authors, is that RLMs need to be trained for this style of graph-based compositional reasoning.
@@ -73,7 +66,6 @@ I decided to compare against GPT-5.2, as it was the strongest performing model r
 | Raymond Weitekamp’s DSPy.RLM + Claude Sonnet 4.5 | 45.4% | 6.3% | 31.0% | 4.0% | **96.2%** | 85.0% |
 | RLM(GPT-5.2) | **50.6%** | 5.6% | **50.0%** | 11.0% | 86.7% | **93.0%** |
 | GPT-5.2 (base) | 38.7% | **26.0%** | 37.0% | **40.4%** | 53.6% | 36.6% |
-{: .table .table-sm .table-striped .table-bordered }
 
 </div>
 
@@ -82,9 +74,7 @@ Now against [@Xeophon’s best wishes](https://x.com/xeophon/status/204541511763
 So overnight, I asked Claude Code to look at the trajectories, write tips for the RLM to not make mistakes, and restart the run on LongCoT-mini. When I woke up in the morning, the updated results were as follows:
 
 <figure>
-<center>
-    <img src="/assets/img/mgh_longcot/plot.png" style="width:85%; margin-bottom: 10px" alt="updated longcot-mini results plot">
-</center>
+  <img src="/assets/img/mgh_longcot/plot.png" alt="updated longcot-mini results plot">
 </figure>
 
 Not only did it greatly increase performance across the board, the overall performance jumped from **38.7% —> 65.6%**. I also tracked partial rewards (i.e. many tasks ask for multiple answers which all need to be correct, and the model sometimes gets one wrong) which jumped the performance to well above **70%**! I'm pretty confident we could further push these scores, but I think the point I'm trying to make is well illustrated from this jump alone.
@@ -114,7 +104,7 @@ In general, our intuition about how an RLM *should* behave is likely sub-optimal
 - My RLM implementation: [https://github.com/alexzhang13/rlm](https://github.com/alexzhang13/rlm)
 - Prime Intellect’s RLM implementation in verifiers: [https://github.com/PrimeIntellect-ai/verifiers/blob/main/verifiers/envs/experimental/rlm_env.py](https://github.com/PrimeIntellect-ai/verifiers/blob/main/verifiers/envs/experimental/rlm_env.py)
 
-## Citation
+### Citation
 You can cite this blog here:
 
 <div class="sptc-py" data-lang="bibtex" markdown="0"><pre>

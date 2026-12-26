@@ -25,143 +25,169 @@
     {% assign article = content | article_prepare: article_references %}
     {% assign affiliations = page.authors | map: 'affiliations' | compact | map: 'name' | compact | uniq %}
 
+    {% capture article_authors %}
+      {% if page.authors %}
+        <ul class="article-authors" aria-label="Authors">
+          {% for author in page.authors %}
+            <li>
+              {% if author.url %}
+                <a href="{{ author.url }}">{{ author.name | escape }}</a>
+              {% else %}
+                {{ author.name | escape }}
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endcapture %}
+
+    {% capture article_body %}
+      <article class="article-body">
+        {{ article.html }}
+        {% if article.references %}
+          <section class="article-references">
+            <h2 id="references">References</h2>
+            {{ article.references }}
+          </section>
+        {% endif %}
+      </article>
+    {% endcapture %}
+
     <!-- Content -->
-    <main class="article-page">
-      <header class="article-header">
-        <h1>{{ page.title }}</h1>
-        {% if page.description %}
-          <p>{{ page.description }}</p>
-        {% endif %}
-        {% if page.authors %}
-          <ul class="article-authors" aria-label="Authors">
-            {% for author in page.authors %}
-              <li>
-                {% if author.url %}
-                  <a href="{{ author.url }}">{{ author.name | escape }}</a>
-                {% else %}
-                  {{ author.name | escape }}
-                {% endif %}
-              </li>
-            {% endfor %}
-          </ul>
-        {% endif %}
-      </header>
+    {% if page.layout == 'essay' %}
+      <main class="article-page article-page--essay">
+        <header class="article-header">
+          <h1>{{ page.title }}</h1>
+          <div class="article-byline">
+            {{ article_authors }}
+            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %-d, %Y' }}</time>
+          </div>
+        </header>
 
-      <div class="article-columns">
-        <aside class="article-meta" aria-label="About this post">
-          <dl>
-            <div>
-              <dt>Published</dt>
-              <dd>
-                <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %-d, %Y' }}</time>
-              </dd>
-            </div>
-            {% if page.authors %}
-              <div>
-                <dt>
-                  {% if page.authors.size > 1 %}Authors{% else %}Author{% endif %}
-                </dt>
-                <dd>
-                  <ul>
-                    {% for author in page.authors %}
-                      <li>
-                        {% if author.url %}
-                          <a href="{{ author.url }}">{{ author.name | escape }}</a>
-                        {% else %}
-                          {{ author.name | escape }}
-                        {% endif %}
-                      </li>
-                    {% endfor %}
-                  </ul>
-                </dd>
-              </div>
-            {% endif %}
-            {% if affiliations.size > 0 %}
-              <div>
-                <dt>
-                  {% if affiliations.size > 1 %}Affiliations{% else %}Affiliation{% endif %}
-                </dt>
-                <dd>
-                  <ul>
-                    {% for affiliation in affiliations %}
-                      <li>{{ affiliation | escape }}</li>
-                    {% endfor %}
-                  </ul>
-                </dd>
-              </div>
-            {% endif %}
-            {% if page.card_links.size > 0 %}
-              <div>
-                <dt>Links</dt>
-                <dd>
-                  <ul>
-                    {% for link in page.card_links %}
-                      <li>
-                        <a href="{{ link.url }}" target="_blank" rel="noopener">
-                          {%- case link.kind -%}
-                            {%- when 'arxiv' -%}
-                              <i class="ai ai-arxiv" aria-hidden="true"></i>
-                              <span>arXiv</span>
-                            {%- when 'github' -%}
-                              <i class="fa-brands fa-github" aria-hidden="true"></i>
-                              <span>GitHub</span>
-                            {%- when 'x' -%}
-                              <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-                              <span>X</span>
-                            {%- when 'neurips' -%}
-                              <i class="fa-solid fa-chalkboard" aria-hidden="true"></i>
-                              <span>{{ link.label | escape }}</span>
-                            {%- else -%}
-                              <i class="fa-solid fa-link" aria-hidden="true"></i>
-                              <span>{{ link.label | escape }}</span>
-                          {%- endcase -%}
-                        </a>
-                      </li>
-                    {% endfor %}
-                  </ul>
-                </dd>
-              </div>
-            {% endif %}
-          </dl>
-        </aside>
-
-        {% if article.toc.size > 0 %}
-          <nav class="article-toc" aria-label="Table of contents">
-            <ol>
-              {% for section in article.toc %}
-                <li>
-                  <a href="#{{ section.id }}">
-                    <span class="article-toc-number" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-                    <span>{{ section.title | escape }}</span>
-                  </a>
-                  {% if section.children.size > 0 %}
-                    <div class="article-toc-children">
-                      <ol>
-                        {% for child in section.children %}
-                          <li>
-                            <a href="#{{ child.id }}">{{ child.title | escape }}</a>
-                          </li>
-                        {% endfor %}
-                      </ol>
-                    </div>
-                  {% endif %}
-                </li>
-              {% endfor %}
-            </ol>
-          </nav>
-        {% endif %}
-
-        <article class="article-body">
-          {{ article.html }}
-          {% if article.references %}
-            <section class="article-references">
-              <h2 id="references">References</h2>
-              {{ article.references }}
-            </section>
+        <div class="article-columns">
+          {{ article_body }}
+          <!-- Empty on purpose: article.js sets footnotes in this margin when it is wide enough -->
+          <div class="article-margin" aria-hidden="true"></div>
+        </div>
+      </main>
+    {% else %}
+      <main class="article-page">
+        <header class="article-header">
+          <h1>{{ page.title }}</h1>
+          {% if page.description %}
+            <p>{{ page.description }}</p>
           {% endif %}
-        </article>
-      </div>
-    </main>
+          {{ article_authors }}
+        </header>
+
+        <div class="article-columns">
+          <aside class="article-meta" aria-label="About this post">
+            <dl>
+              <div>
+                <dt>Published</dt>
+                <dd>
+                  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %-d, %Y' }}</time>
+                </dd>
+              </div>
+              {% if page.authors %}
+                <div>
+                  <dt>
+                    {% if page.authors.size > 1 %}Authors{% else %}Author{% endif %}
+                  </dt>
+                  <dd>
+                    <ul>
+                      {% for author in page.authors %}
+                        <li>
+                          {% if author.url %}
+                            <a href="{{ author.url }}">{{ author.name | escape }}</a>
+                          {% else %}
+                            {{ author.name | escape }}
+                          {% endif %}
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </dd>
+                </div>
+              {% endif %}
+              {% if affiliations.size > 0 %}
+                <div>
+                  <dt>
+                    {% if affiliations.size > 1 %}Affiliations{% else %}Affiliation{% endif %}
+                  </dt>
+                  <dd>
+                    <ul>
+                      {% for affiliation in affiliations %}
+                        <li>{{ affiliation | escape }}</li>
+                      {% endfor %}
+                    </ul>
+                  </dd>
+                </div>
+              {% endif %}
+              {% if page.card_links.size > 0 %}
+                <div>
+                  <dt>Links</dt>
+                  <dd>
+                    <ul>
+                      {% for link in page.card_links %}
+                        <li>
+                          <a href="{{ link.url }}" target="_blank" rel="noopener">
+                            {%- case link.kind -%}
+                              {%- when 'arxiv' -%}
+                                <i class="ai ai-arxiv" aria-hidden="true"></i>
+                                <span>arXiv</span>
+                              {%- when 'github' -%}
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                <span>GitHub</span>
+                              {%- when 'x' -%}
+                                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                                <span>X</span>
+                              {%- when 'neurips' -%}
+                                <i class="fa-solid fa-chalkboard" aria-hidden="true"></i>
+                                <span>{{ link.label | escape }}</span>
+                              {%- else -%}
+                                <i class="fa-solid fa-link" aria-hidden="true"></i>
+                                <span>{{ link.label | escape }}</span>
+                            {%- endcase -%}
+                          </a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </dd>
+                </div>
+              {% endif %}
+            </dl>
+          </aside>
+
+          {% if article.toc.size > 0 %}
+            <nav class="article-toc" aria-label="Table of contents">
+              <ol>
+                {% for section in article.toc %}
+                  <li>
+                    <a href="#{{ section.id }}">
+                      <span class="article-toc-number" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                      <span>{{ section.title | escape }}</span>
+                    </a>
+                    {% if section.children.size > 0 %}
+                      <div class="article-toc-children">
+                        <ol>
+                          {% for child in section.children %}
+                            <li>
+                              <a href="#{{ child.id }}">{{ child.title | escape }}</a>
+                            </li>
+                          {% endfor %}
+                        </ol>
+                      </div>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ol>
+            </nav>
+          {% endif %}
+
+          {{ article_body }}
+        </div>
+      </main>
+    {% endif %}
 
     <!-- Footer -->
     {% include footer.liquid %}
