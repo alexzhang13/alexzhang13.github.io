@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <!-- Metadata, OpenGraph and Schema.org -->
@@ -177,7 +177,7 @@
 
   <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%AB%A1&lt;/text&gt;&lt;/svg&gt;">
 
-<link rel="stylesheet" href="/assets/css/main.css?839decd38cc409c1f344173ba2f974c5">
+<link rel="stylesheet" href="/assets/css/main.css?1260d54b73b18e42d4598b5ffcb2f004">
 <link rel="canonical" href="https://alexzhang13.github.io/blog/2026/harness/">
 
 <!-- Dark Mode -->
@@ -194,33 +194,10 @@
 
 
 
-    
-      <!-- Medium Zoom JS -->
-      <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
-      <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
-    
-    <!-- jQuery -->
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-
-    
-  
-    <!-- MathJax -->
-    <script type="text/javascript">
-      window.MathJax = {
-        tex: {
-          tags: 'ams',
-        },
-      };
-    </script>
-    <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
-    <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
-  
-
-
-    <!-- Distill js -->
-    <script src="/assets/js/distillpub/template.v2.js"></script>
-    <script src="/assets/js/distillpub/transforms.v2.js"></script>
-    <script src="/assets/js/distillpub/overrides.js"></script>
+    <!-- Article typefaces: Inter for headings and labels, Source Serif 4 for the text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;display=swap">
     
       <!-- Page/Post style -->
       <style type="text/css">
@@ -236,12 +213,6 @@
   margin: 12px 0;
   text-align: center;
   font-size: 16px;
-} d-article mjx-container[display="true"], d-article .katex-display {
-  grid-column-start: 3;
-  grid-column-end: -3;
-  display: block;
-  text-align: center !important;
-  margin: 0.5em 0 !important;
 } table.distance-metrics {
   table-layout: fixed;
   width: 100%;
@@ -257,60 +228,7 @@
     
   </head>
 
-  <body class="fixed-top-nav sticky-bottom-footer">
-    <!--
-      Keep d-front-matter inside <body>. If it sits between </head> and <body>,
-      HTML parsers invent an empty <body> and drop fixed-top-nav / sticky-bottom-footer.
-    -->
-    <d-front-matter>
-      <script async type="text/json">
-        {
-              "title": "Language model harnesses are compositional generalizers",
-              "description": "Harnesses can lead to compositional generalization: we observe a property in training RLMs, in which similarly structured tasks are viewed as isomorphic and all individual LM calls in the harness become in-distribution.",
-              "published": "July 20, 2026",
-              "authors": [
-                
-                {
-                  "author": "Alex Zhang",
-                  "authorURL": "",
-                  "affiliations": [
-                    {
-                      "name": "MIT CSAIL",
-                      "url": ""
-                    }
-                  ]
-                },
-                
-                {
-                  "author": "Omar Khattab",
-                  "authorURL": "",
-                  "affiliations": [
-                    {
-                      "name": "MIT CSAIL",
-                      "url": ""
-                    }
-                  ]
-                }
-                
-              ],
-              "katex": {
-                "delimiters": [
-                  {
-                    "left": "$",
-                    "right": "$",
-                    "display": false
-                  },
-                  {
-                    "left": "$$",
-                    "right": "$$",
-                    "display": true
-                  }
-                ]
-              }
-            }
-      </script>
-    </d-front-matter>
-
+  <body class="article-layout fixed-top-nav sticky-bottom-footer">
     <!-- Header -->
     <header>
   <!-- Nav Bar -->
@@ -463,37 +381,182 @@
 </header>
 
 
-    <!-- Content -->
-    <div class="post distill">
-      <d-title>
-        <h1>Language model harnesses are compositional generalizers</h1>
-        <p>Harnesses can lead to compositional generalization: we observe a property in training RLMs, in which similarly structured tasks are viewed as isomorphic and all individual LM calls in the harness become in-distribution.</p>
-      </d-title>
-      
-        <d-byline>
-          <div class="byline grid">
-            <div class="authors-affiliations grid">
-              <h3>Authors</h3>
-              <h3>Affiliations</h3>
-              
-                <p class="author"><span class="name">Alex Zhang</span></p>
-                <p class="affiliation">MIT CSAIL</p>
-              
-                <p class="author"><span class="name">Omar Khattab</span></p>
-                <p class="affiliation">MIT CSAIL</p>
-              
-            </div>
-            <div>
-              <h3>Published</h3>
-              <p><time datetime="2026-07-20T00:00:00+00:00">July 20, 2026</time></p>
-            </div>
-          </div>
-        </d-byline>
-      
+    
+    
+    
 
-      <d-article>
+    <!-- Content -->
+    <main class="article-page">
+      <header class="article-header">
+        <h1>Language model harnesses are compositional generalizers</h1>
         
-        <p><em>A denser version of this blogpost, with expanded experiments and surrogate harness training can be found here: <a href="https://www.alphaxiv.org/abs/2611.28298" rel="external nofollow noopener" target="_blank">https://www.alphaxiv.org/abs/2611.28298</a>.</em></p>
+          <p>Harnesses can lead to compositional generalization: we observe a property in training RLMs, in which similarly structured tasks are viewed as isomorphic and all individual LM calls in the harness become in-distribution.</p>
+        
+        
+          <ul class="article-authors" aria-label="Authors">
+            
+              <li>
+                
+                  <a href="/">Alex Zhang</a>
+                
+              </li>
+            
+              <li>
+                
+                  <a href="https://omarkhattab.com" rel="external nofollow noopener" target="_blank">Omar Khattab</a>
+                
+              </li>
+            
+          </ul>
+        
+      </header>
+
+      <div class="article-columns">
+        <aside class="article-meta" aria-label="About this post">
+          <dl>
+            <div>
+              <dt>Published</dt>
+              <dd>
+                <time datetime="2026-07-20T00:00:00+00:00">Jul 20, 2026</time>
+              </dd>
+            </div>
+            
+              <div>
+                <dt>
+                  Authors
+                </dt>
+                <dd>
+                  <ul>
+                    
+                      <li>
+                        
+                          <a href="/">Alex Zhang</a>
+                        
+                      </li>
+                    
+                      <li>
+                        
+                          <a href="https://omarkhattab.com" rel="external nofollow noopener" target="_blank">Omar Khattab</a>
+                        
+                      </li>
+                    
+                  </ul>
+                </dd>
+              </div>
+            
+            
+              <div>
+                <dt>
+                  Affiliation
+                </dt>
+                <dd>
+                  <ul>
+                    
+                      <li>MIT CSAIL</li>
+                    
+                  </ul>
+                </dd>
+              </div>
+            
+            
+              <div>
+                <dt>Links</dt>
+                <dd>
+                  <ul>
+                    
+                      <li>
+                        <a href="https://arxiv.org/abs/2611.28298" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i>
+                              <span>arXiv</span></a>
+                      </li>
+                    
+                      <li>
+                        <a href="https://x.com/a1zhang/status/2079203524395573442" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                              <span>X</span></a>
+                      </li>
+                    
+                  </ul>
+                </dd>
+              </div>
+            
+          </dl>
+        </aside>
+
+        
+          <nav class="article-toc" aria-label="Table of contents">
+            <ol>
+              
+                <li>
+                  <a href="#better-scaling-requires-compositional-generalization">
+                    <span class="article-toc-number" aria-hidden="true">01</span>
+                    <span>Better scaling requires compositional generalization</span>
+                  </a>
+                  
+                </li>
+              
+                <li>
+                  <a href="#the-capacity-for-compositional-generalization-can-live-in-the-harness">
+                    <span class="article-toc-number" aria-hidden="true">02</span>
+                    <span>The capacity for compositional generalization can live in the harness</span>
+                  </a>
+                  
+                </li>
+              
+                <li>
+                  <a href="#rlms-are-surprisingly-good-at-compositional-generalization">
+                    <span class="article-toc-number" aria-hidden="true">03</span>
+                    <span>RLMs are surprisingly good at compositional generalization</span>
+                  </a>
+                  
+                    <div class="article-toc-children">
+                      <ol>
+                        
+                          <li>
+                            <a href="#equivalence-classes-over-trajectories-induced-by-the-rlm-harness">Equivalence classes over trajectories induced by the RLM harness</a>
+                          </li>
+                        
+                          <li>
+                            <a href="#rlms-can-train-on-short-tasks-and-generalize-to-longer-unseen-tasks">RLMs can train on short tasks and generalize to longer, unseen tasks</a>
+                          </li>
+                        
+                          <li>
+                            <a href="#rlms-can-generalize-to-unseen-tasks-that-share-latent-structure-observed-in-training">RLMs can generalize to unseen tasks that share latent structure observed in training</a>
+                          </li>
+                        
+                          <li>
+                            <a href="#how-close-are-unseen-rlm-task-trajectories-to-train-trajectories">How close are unseen RLM task trajectories to train trajectories?</a>
+                          </li>
+                        
+                          <li>
+                            <a href="#the-scaling-picture-and-moving-forward">The Scaling Picture and Moving Forward</a>
+                          </li>
+                        
+                          <li>
+                            <a href="#appendix">Appendix</a>
+                          </li>
+                        
+                          <li>
+                            <a href="#acknowledgements">Acknowledgements</a>
+                          </li>
+                        
+                      </ol>
+                    </div>
+                  
+                </li>
+              
+                <li>
+                  <a href="#citation">
+                    <span class="article-toc-number" aria-hidden="true">04</span>
+                    <span>Citation</span>
+                  </a>
+                  
+                </li>
+              
+            </ol>
+          </nav>
+        
+
+        <article class="article-body">
+          <p><em>A denser version of this blogpost, with expanded experiments and surrogate harness training can be found here: <a href="https://www.alphaxiv.org/abs/2611.28298" rel="external nofollow noopener" target="_blank">https://www.alphaxiv.org/abs/2611.28298</a>.</em></p>
 
 <p><strong>Modern post-training has become a brute-force paradigm of curating ever more environments and ever longer training horizons.</strong> In large part, this is because frontier Transformers are still poor at <em>compositional generalization</em>, the ability to solve unseen problems by composing familiar ones. Unless our models compose the individual lessons they learn, scaling will have slower returns than it should, as every new domain will demand its own investment in the form of training data.</p>
 
@@ -504,32 +567,26 @@
 <p>We test this by using reinforcement learning (RL) to train a Recursive Language Model (RLM), a harness in which the model offloads its context and defers execution to programmatic decomposition and recursive sub-calls. The results are summarized in Figure 1. Training on only short tasks generalizes to held-out tasks 8–32x longer, with roughly 10x the eval lift with the same train lift over training the underlying Transformer directly. Moreover, training on one domain transfers to other domains at a far better rate than that of a vanilla Transformer.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig1b_length_strategy_generalization_lift.png" style="width:90%; margin-bottom: 10px" alt="Figure 1: Length and strategy generalization lift">
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 1.</strong> We train Qwen3-30B-A3B-Instruct-2507 as an RLM and as a base Transformer (+ YaRN) on a suite of tasks, and plot train and eval lift. On the left, we independently train 6 different short task environments, and evaluate on the same task environments, but a split that is 8-32x longer in context length. On the right, we train on 3 different task environments, and evaluate on 3 different domains that use a similar decomposition strategy. We find that the eval lift for the RLM matches or exceeds the train lift, while the base Transformer struggles to generalize. In some length-generalization experiments, we find that the RLM starts with a non-generalizable solution that only works on short tasks but eventually discovers a more generalizable decomposition strategy, yielding a higher eval lift than train lift.</figcaption>
+  <img src="/assets/img/lm_compo/fig1b_length_strategy_generalization_lift.png" alt="Figure 1: Length and strategy generalization lift">
+  <figcaption><strong>Figure 1.</strong> We train Qwen3-30B-A3B-Instruct-2507 as an RLM and as a base Transformer (+ YaRN) on a suite of tasks, and plot train and eval lift. On the left, we independently train 6 different short task environments, and evaluate on the same task environments, but a split that is 8-32x longer in context length. On the right, we train on 3 different task environments, and evaluate on 3 different domains that use a similar decomposition strategy. We find that the eval lift for the RLM matches or exceeds the train lift, while the base Transformer struggles to generalize. In some length-generalization experiments, we find that the RLM starts with a non-generalizable solution that only works on short tasks but eventually discovers a more generalizable decomposition strategy, yielding a higher eval lift than train lift.</figcaption>
 </figure>
 
 <p>We observe this generalization effect because the RLM harness induces an equivalence relation between tasks with latent similarities, meaning the RLM’s main context sees nearly the same token-level trajectory between these tasks. This is illustrated in Figure 2. These results suggest that, similar to tuning model architectures and training recipes, well-designed harnesses can reduce the cost of curating more data and generating longer rollouts while increasing the coverage of tasks solvable through post-training.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig1a_rlm_trajectory_isomorphism.png" style="width:80%; margin-bottom: 10px" alt="Figure 2: RLM trajectory isomorphism across BrowseComp-Plus and OOLONG">
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 2.</strong> An illustrated example of a Recursive Language Model (RLM) harness on two different tasks, BrowseComp-Plus and OOLONG, which can (in theory) see the exact same trajectory on the root LM's context window by deferring task-specific queries to its sub-calls and moving information through REPL variables. If the RLM trained on one task, it would generalize to the other because the root LM now can see them as isomorphic. This isomorphism occurs when two tasks share latent structure that the RLM can exploit programmatically using sub-calls, while offloading domain-specific information as sub-tasks. In other words, the harness induces a quotient set (Hi/Q) over all trajectories, reducing similar tasks to the same token trajectory.</figcaption>
+  <img src="/assets/img/lm_compo/fig1a_rlm_trajectory_isomorphism.png" alt="Figure 2: RLM trajectory isomorphism across BrowseComp-Plus and OOLONG">
+  <figcaption><strong>Figure 2.</strong> An illustrated example of a Recursive Language Model (RLM) harness on two different tasks, BrowseComp-Plus and OOLONG, which can (in theory) see the exact same trajectory on the root LM's context window by deferring task-specific queries to its sub-calls and moving information through REPL variables. If the RLM trained on one task, it would generalize to the other because the root LM now can see them as isomorphic. This isomorphism occurs when two tasks share latent structure that the RLM can exploit programmatically using sub-calls, while offloading domain-specific information as sub-tasks. In other words, the harness induces a quotient set (Hi/Q) over all trajectories, reducing similar tasks to the same token trajectory.</figcaption>
 </figure>
 
 <h2 id="better-scaling-requires-compositional-generalization">Better scaling requires compositional generalization.</h2>
 
 <p>Open problems in AI often boil down to challenges of getting deep neural networks (DNNs) to generalize. This is the issue that modern post-training attempts to bandage with targeted environments based on perceived applications. In this post, we argue that the perhaps boring old concept of <strong>compositional generalization</strong>, which is the ability to solve unseen problems by composing familiar concepts and patterns, is becoming painfully clear as a necessary and scalable meta-capability that we must begin to prioritize in modern AI systems.</p>
 
-<p>We argued before, via the <a href="https://alexzhang13.github.io/blog/2026/mgh/"><strong>Mismanaged Geniuses Hypothesis (MGH)</strong></a> <d-cite key="zhang2026mgh"></d-cite>, that tasks which humans care about solving, can apparently almost always be decomposed rather naturally into sub-tasks that are not only far simpler but also which are not far beyond the current generation of language models. Compositional generalization is key for leveraging this in practice and enabling our systems’ reachable task space to extend beyond their training set’s direct coverage, especially for tasks that may look nothing alike in their surface-level tokens while sharing some underlying structure.</p>
+<p>We argued before, via the <a href="https://alexzhang13.github.io/blog/2026/mgh/"><strong>Mismanaged Geniuses Hypothesis (MGH)</strong></a> <span class="article-cite">[<a href="#zhang2026mgh">1</a>]</span>, that tasks which humans care about solving, can apparently almost always be decomposed rather naturally into sub-tasks that are not only far simpler but also which are not far beyond the current generation of language models. Compositional generalization is key for leveraging this in practice and enabling our systems’ reachable task space to extend beyond their training set’s direct coverage, especially for tasks that may look nothing alike in their surface-level tokens while sharing some underlying structure.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig2_mgh_long_task_decomposition.png" style="width:90%; margin-bottom: 10px" alt="Figure 3: MGH long-task decomposition">
-</center>
-    <figcaption style="width:90%; margin:auto"><strong>Figure 3.</strong>Human-defined tasks and their artifacts that we use to train our models on (e.g. web data) are inherently bounded, but longer form tasks have a describable structure that can be effectively decomposed. The key is that the decomposition itself is short and simple.</figcaption>
+  <img src="/assets/img/lm_compo/fig2_mgh_long_task_decomposition.png" alt="Figure 3: MGH long-task decomposition">
+  <figcaption><strong>Figure 3.</strong>Human-defined tasks and their artifacts that we use to train our models on (e.g. web data) are inherently bounded, but longer form tasks have a describable structure that can be effectively decomposed. The key is that the decomposition itself is short and simple.</figcaption>
 </figure>
 
 <p>Sadly, if the past few years of astronomic spending on training language models are any indication, Transformers and other existing neural sequence models are, at best, unreliable at compositional generalization. Though it seems very plausible that compositional generalization may emerge at a vanilla neural level, it just doesn’t seem that the basic differentiable neural operations <a href="https://arxiv.org/abs/1706.03762" rel="external nofollow noopener" target="_blank">put together 5 years after AlexNet</a> are particularly optimal when it comes to encoding the inductive biases we need for training our language systems. Indeed, precisely because we now have such powerful priors and models of language, we think it is time to seriously ask whether our inductive biases that aren’t simply geometric or about simple symmetries but which can begin to live at a far higher level of abstraction.</p>
@@ -543,15 +600,13 @@
 <p>Luckily, we can put this in a way that facilitates <em>improved</em> scaling. <strong>A good harness is a harness that <em>reduces unfamiliar problems to familiar ones</em> and <em>reduces complex problems to simple ones</em>.</strong> In other words, even if the state $s$ is out-of-distribution (OOD) to what any individual language model call was trained for, a good harness produces observations $o$ that are <strong><em>locally in-distribution (LID)</em></strong>, which we define as every individual LM call over this observation being in-distribution with respect to the training data.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig3_locally_in_distribution.png" style="width:100%; margin-bottom: 10px" alt="Figure 4: Locally in-distribution LM systems">
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 4.</strong> Good harnesses are designed so each individual LM call sees a prompt that is locally "in-distribution" with what it has learned during training, even if the full task trajectory itself is out-of-distribution (OOD).</figcaption>
+  <img src="/assets/img/lm_compo/fig3_locally_in_distribution.png" alt="Figure 4: Locally in-distribution LM systems">
+  <figcaption><strong>Figure 4.</strong> Good harnesses are designed so each individual LM call sees a prompt that is locally "in-distribution" with what it has learned during training, even if the full task trajectory itself is out-of-distribution (OOD).</figcaption>
 </figure>
 
 <p>Sadly, existing harness designs such as Claude Code and Codex fail at facilitating locally in-distribution (LID) observations for the underlying neural network. In particular, they fundamentally rely on flooding the context window of the Transformer with interleaved task-specific information, tool call outputs, and reasoning that get continuously appended. Yes, this supplies plenty of context to the model, but these bloated histories quickly fall out of the training distribution, manifesting in the “<a href="https://www.trychroma.com/research/context-rot" rel="external nofollow noopener" target="_blank">context rot</a>” phenomenon that we often observe in practice.</p>
 
-<p>Instead, we propose that a good harness should <strong>enable individual LM calls to see structurally similar tasks as isomorphic</strong>, enabling compositional generalization. Formally, a harness induces an equivalence operator $\sim_{H}$ over the set of all task states $\mathcal{T}$, meaning structurally similar tasks fall under the same harness-induced equivalence class<d-footnote>For the sake of being pedantic, in order for this equivalence class construction to hold, we need some notion of "equivalence" to be based on fitting inside of an epsilon-ball centered at some point in trajectory / token-space under some distance metric, rather than purely distance between two trajectories. If this doesn't make sense just ignore it, but if you're curious how we can collapse "similar" trajectories to the same equivalence class without breaking transitivity, this is how.</d-footnote> and produce similar sets of observations for the neural network involved. For most harnesses that use a main LM with sub-agents, we can understand this argument with respect to the main context, assuming the sub-agents deal with small, individually in-distribution sub-tasks.</p>
+<p>Instead, we propose that a good harness should <strong>enable individual LM calls to see structurally similar tasks as isomorphic</strong>, enabling compositional generalization. Formally, a harness induces an equivalence operator $\sim_{H}$ over the set of all task states $\mathcal{T}$, meaning structurally similar tasks fall under the same harness-induced equivalence class<sup id="fnref:1"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup> and produce similar sets of observations for the neural network involved. For most harnesses that use a main LM with sub-agents, we can understand this argument with respect to the main context, assuming the sub-agents deal with small, individually in-distribution sub-tasks.</p>
 
 <p>Good harnesses induce equivalence classes over tasks, and thereby enable far better and more composable learning. A well-designed harness not only reduces the space of learnable trajectories to a small $\mathcal{T} / \sim_{H}$, but it also generalizes to a wider class of trajectories than the set of available training tasks, including those that do not fit in the base model’s context window.</p>
 
@@ -562,13 +617,11 @@
 <p>An ideal harness decomposes a task such that the main context is abstracted to <strong>literally</strong> appear token-for-token similar for similar problems, i.e. those that fall under the same harness-induced equivalence class $[\tau^\prime] = \lbrace\tau \in \mathcal{T} : \tau^\prime \sim \tau\rbrace$. This isomorphism enables generalizations of the form: <em>if a system can solve task X, it should transitively be able to solve task Y</em>.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig4_context_offloading_programmatic_subcalls.png" style="width:100%; margin-bottom: 10px" alt="Figure 5: Context offloading and programmatic sub-agent calling">
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 5.</strong> We compare how context offloading and programmatic sub-agent calling, two primary components of the RLM, enable the root LM to view two different problems as the same / similar. <strong>(1)</strong> Standard agent methods stuff the entire query and context as a prefix to the prompt. Between two different tasks, this prefix significantly changes the output distribution of the model, even if the tasks are solved the same way. Context offloading allows similar problems to be viewed as the same. <strong>(2)</strong> Standard agent methods use tool calls, which return information directly to the main context. Programmatic sub-agent calling allows intermediate computations and information to be stored in the REPL, so the main context does not need to see task-specific information, which can alter its output distribution.</figcaption>
+  <img src="/assets/img/lm_compo/fig4_context_offloading_programmatic_subcalls.png" alt="Figure 5: Context offloading and programmatic sub-agent calling">
+  <figcaption><strong>Figure 5.</strong> We compare how context offloading and programmatic sub-agent calling, two primary components of the RLM, enable the root LM to view two different problems as the same / similar. <strong>(1)</strong> Standard agent methods stuff the entire query and context as a prefix to the prompt. Between two different tasks, this prefix significantly changes the output distribution of the model, even if the tasks are solved the same way. Context offloading allows similar problems to be viewed as the same. <strong>(2)</strong> Standard agent methods use tool calls, which return information directly to the main context. Programmatic sub-agent calling allows intermediate computations and information to be stored in the REPL, so the main context does not need to see task-specific information, which can alter its output distribution.</figcaption>
 </figure>
 
-<p>The Recursive Language Model (RLM) harness is designed around abstracting tasks by their decomposition and deferring input-specific information to sub-calls. In this sense, RLMs view similarly decomposed problems as isomorphic<d-footnote>Notably, the argument below holds recursively, as we can treat each offloaded sub-agent as its own instance with its own “main” context. This is the intended design of an RLM being recursive, but it is not strictly necessary for maintaining locally in-distribution observations.</d-footnote>, and it achieves this by:</p>
+<p>The Recursive Language Model (RLM) harness is designed around abstracting tasks by their decomposition and deferring input-specific information to sub-calls. In this sense, RLMs view similarly decomposed problems as isomorphic<sup id="fnref:2"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>, and it achieves this by:</p>
 
 <p><strong>(1) Context offloading</strong>, where input-specific context is passed as a symbolic variable so the root language model call does not directly see it, enables different problems to appear similar at the first step. Recently, several scaffolds have adopted this feature as a form of context management (see <a href="https://www.anthropic.com/engineering/managed-agents" rel="external nofollow noopener" target="_blank">Anthropic’s Managed Agents blog</a>). On its own, context offloading does not prevent environment feedback and/or sub-agent information from returning back to the main context. Over long trajectory horizons, the main context becomes OOD, breaking LID.</p>
 
@@ -576,11 +629,11 @@
 
 <h3 id="rlms-can-train-on-short-tasks-and-generalize-to-longer-unseen-tasks">RLMs can train on short tasks and generalize to longer, unseen tasks.</h3>
 
-<p>It is widely known that training Transformer-based LMs on a domain at a particular context length does not necessarily generalize to longer context lengths <d-cite key="anil2022length"></d-cite>. A large chunk of mid-training and post-training work in production models like <a href="https://arxiv.org/abs/2505.09388" rel="external nofollow noopener" target="_blank">Qwen 3.x</a>, <a href="https://arxiv.org/abs/2507.20534" rel="external nofollow noopener" target="_blank">Kimi K2.x</a>, <a href="https://arxiv.org/abs/2602.15763" rel="external nofollow noopener" target="_blank">GLM 5.x</a>, etc. has been dedicated to carefully introducing longer and longer data into the training mix so LMs can learn to handle those context lengths, and then again many modern applications commonly exceed those lengths. The length generalization issue especially impacts standard agent designs like <a href="https://arxiv.org/abs/2210.03629" rel="external nofollow noopener" target="_blank">ReAct</a> <d-cite key="yao2023react"></d-cite>, <a href="https://arxiv.org/abs/2402.01030" rel="external nofollow noopener" target="_blank">CodeAct</a> <d-cite key="wang2024codeact"></d-cite>, <a href="https://code.claude.com/docs/en/overview" rel="external nofollow noopener" target="_blank">Claude Code</a>, <a href="https://openai.com/codex/" rel="external nofollow noopener" target="_blank">Codex</a>, etc. which as we mentioned, rely on appending observations to a growing prefix history of context.</p>
+<p>It is widely known that training Transformer-based LMs on a domain at a particular context length does not necessarily generalize to longer context lengths <span class="article-cite">[<a href="#anil2022length">2</a>]</span>. A large chunk of mid-training and post-training work in production models like <a href="https://arxiv.org/abs/2505.09388" rel="external nofollow noopener" target="_blank">Qwen 3.x</a>, <a href="https://arxiv.org/abs/2507.20534" rel="external nofollow noopener" target="_blank">Kimi K2.x</a>, <a href="https://arxiv.org/abs/2602.15763" rel="external nofollow noopener" target="_blank">GLM 5.x</a>, etc. has been dedicated to carefully introducing longer and longer data into the training mix so LMs can learn to handle those context lengths, and then again many modern applications commonly exceed those lengths. The length generalization issue especially impacts standard agent designs like <a href="https://arxiv.org/abs/2210.03629" rel="external nofollow noopener" target="_blank">ReAct</a> <span class="article-cite">[<a href="#yao2023react">3</a>]</span>, <a href="https://arxiv.org/abs/2402.01030" rel="external nofollow noopener" target="_blank">CodeAct</a> <span class="article-cite">[<a href="#wang2024codeact">4</a>]</span>, <a href="https://code.claude.com/docs/en/overview" rel="external nofollow noopener" target="_blank">Claude Code</a>, <a href="https://openai.com/codex/" rel="external nofollow noopener" target="_blank">Codex</a>, etc. which as we mentioned, rely on appending observations to a growing prefix history of context.</p>
 
 <p>We hypothesize that for RLMs, similar tasks of a different length can fall under the same equivalence class under $\sim_{RLM}$. In the following experiment, we explore how training only the root LM of an RLM exclusively on short sequences can generalize sequences an order of magnitude longer, as we posit that the decomposition, and hence the trajectory the RLM’s root LM sees on both settings, are nearly identical.</p>
 
-<p>We consider a suite of 6 different environments across different axes of length: varying the input length, output length, and number of instructions. We explicitly train only on a split containing short tasks, and evaluate on a split only containing significantly longer tasks within the same domain. Across all the settings below, we train for 150 steps (batch size 64, 4 rollouts per) with <code class="language-plaintext highlighter-rouge">prime-rl</code> (<a href="https://verl.readthedocs.io/en/latest/algo/rollout_corr_math.html#decoupled-ppo-achieving-batch-size-invariance" rel="external nofollow noopener" target="_blank">Decoupled PPO</a> <d-cite key="hilton2022batch"></d-cite> with GRPO-like advantages + KL loss) and evaluate every 10 steps.</p>
+<p>We consider a suite of 6 different environments across different axes of length: varying the input length, output length, and number of instructions. We explicitly train only on a split containing short tasks, and evaluate on a split only containing significantly longer tasks within the same domain. Across all the settings below, we train for 150 steps (batch size 64, 4 rollouts per) with <code class="language-plaintext highlighter-rouge">prime-rl</code> (<a href="https://verl.readthedocs.io/en/latest/algo/rollout_corr_math.html#decoupled-ppo-achieving-batch-size-invariance" rel="external nofollow noopener" target="_blank">Decoupled PPO</a> <span class="article-cite">[<a href="#hilton2022batch">5</a>]</span> with GRPO-like advantages + KL loss) and evaluate every 10 steps.</p>
 
 <ul>
   <li>
@@ -600,10 +653,8 @@
 <p>We plot both the training reward on short tasks (translucent) and the evaluation reward (dark) on the longer version of the tasks. We compare training an RLM, an RLM where we nudge it to state the decomposition it wants to perform, and a base Transformer (with YaRN for longer settings). We use <a href="https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507" rel="external nofollow noopener" target="_blank"><strong>Qwen3-30B-A3B-Instruct-2507</strong></a> as the model for all settings.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig5_length_generalization_curves.png" style="width:100%; margin-bottom: 10px" alt="Figure 6: Length generalization training curves">
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 6.</strong> Across six benchmarks with length-varying splits, we train Qwen3-30B-A3B-Instruct-2507 as an RLM with a decomposition hint, a base RLM, and on its own as a Transformer, on short splits of the environment. We evaluate on longer splits 8-32x longer at every 10 step checkpoint, and plot both the evaluation score on the long eval, and train reward on short task (smoothed) over 150 steps. We also plot a frontier model, GPT-5.5, with the RLM harness as a point of comparison. The Transformer on MRCRv2 baseline was omitted because it cannot fit 2M tokens in context, even with context extension.</figcaption>
+  <img src="/assets/img/lm_compo/fig5_length_generalization_curves.png" alt="Figure 6: Length generalization training curves">
+  <figcaption><strong>Figure 6.</strong> Across six benchmarks with length-varying splits, we train Qwen3-30B-A3B-Instruct-2507 as an RLM with a decomposition hint, a base RLM, and on its own as a Transformer, on short splits of the environment. We evaluate on longer splits 8-32x longer at every 10 step checkpoint, and plot both the evaluation score on the long eval, and train reward on short task (smoothed) over 150 steps. We also plot a frontier model, GPT-5.5, with the RLM harness as a point of comparison. The Transformer on MRCRv2 baseline was omitted because it cannot fit 2M tokens in context, even with context extension.</figcaption>
 </figure>
 
 <p>Across all six tasks, the RLM yields significantly better eval results on long tasks by training exclusively on short tasks, beating out the base Transformer by a significant margin even when starting with a lower step-0 eval performance. On MRCRv2, GraphWalks, OOLONG, and OOLONG-Pairs, the trained Qwen3-30B-A3B-Instruct-2507 RLM approaches or exceeds an RLM with a frontier model, GPT-5.5 on the long eval, while far exceeding the base Transformer.</p>
@@ -630,10 +681,8 @@
 </ul>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig6_strategy_generalization_curves.png" style="width:100%; margin-bottom: 10px" alt="Figure 7: Strategy generalization training curves">
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 7.</strong> Across three benchmarks with length-varying splits, we train Qwen3-30B-A3B-Instruct-2507 as an RLM and on its own as a Transformer, on one environment domain. We evaluate on a different environment split at every 20 step checkpoint, and plot both the evaluation score and train reward (smoothed) over 500 steps.</figcaption>
+  <img src="/assets/img/lm_compo/fig6_strategy_generalization_curves.png" alt="Figure 7: Strategy generalization training curves">
+  <figcaption><strong>Figure 7.</strong> Across three benchmarks with length-varying splits, we train Qwen3-30B-A3B-Instruct-2507 as an RLM and on its own as a Transformer, on one environment domain. We evaluate on a different environment split at every 20 step checkpoint, and plot both the evaluation score and train reward (smoothed) over 500 steps.</figcaption>
 </figure>
 
 <p>We similarly find that the RLM exhibits clear generalization capabilities on <strong>completely different domains</strong> than the one it trained on, while the base Transformer struggles to meaningfully improve. Similar to in the length generalization experiments, initial improvements in eval performance on OBLIQ-Bench during the base Transformer training generally come from learning to follow the proper answer format, which quickly diminishes. Interestingly, <em>the train reward of the base Transformer generally exceeds that of the RLM despite clear gaps in performance on the eval</em>. Instead, the train reward of the RLM closely matches the trend of the eval reward, despite being on a completely different domain.</p>
@@ -741,10 +790,8 @@ $$
 </table>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig7_trajectory_similarity.png" style="width:100%; margin-bottom: 10px" alt="Figure 8: Similarity of eval vs closest train trajectories">
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 8.</strong> Across the 5/6 length generalization experiments that include a base Transformer and the 3 strategy generalization experiments, we plot the average distance of the eval trajectories of the best training checkpoint to its nearest training trajectory it has seen before. We plot across 5 different distance metrics to highlight how much closer RLM trajectories on unseen tasks look than an appended context baseline like a base Transformer.</figcaption>
+  <img src="/assets/img/lm_compo/fig7_trajectory_similarity.png" alt="Figure 8: Similarity of eval vs closest train trajectories">
+  <figcaption><strong>Figure 8.</strong> Across the 5/6 length generalization experiments that include a base Transformer and the 3 strategy generalization experiments, we plot the average distance of the eval trajectories of the best training checkpoint to its nearest training trajectory it has seen before. We plot across 5 different distance metrics to highlight how much closer RLM trajectories on unseen tasks look than an appended context baseline like a base Transformer.</figcaption>
 </figure>
 
 <p>Figure 8 illustrates the general point that the root LM’s trajectories share more similarities to the trajectories it sees during training, which primarily comes from context offloading. However, the plots above don’t fully capture the semantic similarities between these trajectories (e.g. it doesn’t say anything about if the RLM generally chooses the same decomposition strategy as its train trajectories).</p>
@@ -768,37 +815,36 @@ $$
 }
 </pre></div>
 
-      </d-article>
+<div class="footnotes" role="doc-endnotes"><ol>
+<li id="fn:1"><p>For the sake of being pedantic, in order for this equivalence class construction to hold, we need some notion of "equivalence" to be based on fitting inside of an epsilon-ball centered at some point in trajectory / token-space under some distance metric, rather than purely distance between two trajectories. If this doesn't make sense just ignore it, but if you're curious how we can collapse "similar" trajectories to the same equivalence class without breaking transitivity, this is how. <a href="#fnref:1" class="reversefootnote" role="doc-backlink">↩</a></p></li>
+<li id="fn:2"><p>Notably, the argument below holds recursively, as we can treat each offloaded sub-agent as its own instance with its own “main” context. This is the intended design of an RLM being recursive, but it is not strictly necessary for maintaining locally in-distribution observations. <a href="#fnref:2" class="reversefootnote" role="doc-backlink">↩</a></p></li>
+</ol></div>
 
-      <d-appendix>
-        <d-footnote-list></d-footnote-list>
-        <d-citation-list distill-prerendered>
-          <h3 id="references">References</h3>
-<ol class="references" id="references-list">
+          
+            <section class="article-references">
+              <h2 id="references">References</h2>
+              <ol class="references" id="references-list">
 <li>
-<span id="zhang2026mgh">Zhang, A., Li, Z., &amp; Khattab, O. (2026). <i>The Mismanaged Geniuses Hypothesis</i>. Blog post. https://alexzhang13.github.io/blog/2026/mgh/</span>
+<span id="zhang2026mgh">Zhang, A., Li, Z., &amp; Khattab, O. (2026). <i>The Mismanaged Geniuses Hypothesis</i>. Blog post. <a href="https://alexzhang13.github.io/blog/2026/mgh/">https://alexzhang13.github.io/blog/2026/mgh/</a></span>
 </li>
 <li>
-<span id="anil2022length">Anil, C., Wu, Y., Andreassen, A., Lewkowycz, A., Misra, V., Ramasesh, V., Slone, A., Gur-Ari, G., Dyer, E., &amp; Neyshabur, B. (2022). <i>Exploring Length Generalization in Large Language Models</i>. https://arxiv.org/abs/2207.04901</span>
+<span id="anil2022length">Anil, C., Wu, Y., Andreassen, A., Lewkowycz, A., Misra, V., Ramasesh, V., Slone, A., Gur-Ari, G., Dyer, E., &amp; Neyshabur, B. (2022). <i>Exploring Length Generalization in Large Language Models</i>. <a href="https://arxiv.org/abs/2207.04901" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2207.04901</a></span>
 </li>
 <li>
-<span id="yao2023react">Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., &amp; Cao, Y. (2023). ReAct: Synergizing Reasoning and Acting in Language Models. <i>International Conference on Learning Representations</i>. https://arxiv.org/abs/2210.03629</span>
+<span id="yao2023react">Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., &amp; Cao, Y. (2023). ReAct: Synergizing Reasoning and Acting in Language Models. <i>International Conference on Learning Representations</i>. <a href="https://arxiv.org/abs/2210.03629" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2210.03629</a></span>
 </li>
 <li>
-<span id="wang2024codeact">Wang, X., Chen, Y., Yuan, L., Zhang, Y., Li, Y., Peng, H., &amp; Ji, H. (2024). Executable Code Actions Elicit Better LLM Agents. <i>International Conference on Machine Learning</i>. https://arxiv.org/abs/2402.01030</span>
+<span id="wang2024codeact">Wang, X., Chen, Y., Yuan, L., Zhang, Y., Li, Y., Peng, H., &amp; Ji, H. (2024). Executable Code Actions Elicit Better LLM Agents. <i>International Conference on Machine Learning</i>. <a href="https://arxiv.org/abs/2402.01030" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2402.01030</a></span>
 </li>
 <li>
-<span id="hilton2022batch">Hilton, J., Cobbe, K., &amp; Schulman, J. (2022). Batch size-invariance for policy optimization. <i>Advances in Neural Information Processing Systems</i>. https://arxiv.org/abs/2110.00641</span>
+<span id="hilton2022batch">Hilton, J., Cobbe, K., &amp; Schulman, J. (2022). Batch size-invariance for policy optimization. <i>Advances in Neural Information Processing Systems</i>. <a href="https://arxiv.org/abs/2110.00641" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2110.00641</a></span>
 </li>
 </ol>
-        </d-citation-list>
-      </d-appendix>
-
-      <d-bibliography src="/assets/bibliography/locally_in_distribution.bib"></d-bibliography>
-
-      
-      
-    </div>
+            </section>
+          
+        </article>
+      </div>
+    </main>
 
     <!-- Footer -->
     
@@ -816,10 +862,35 @@ $$
   </footer>
 
 
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
     <!-- Bootsrap & MDB scripts -->
 <script src="/assets/js/bootstrap.bundle.min.js"></script>
 <!-- <script src="/assets/js/mdb.min.js"></script> -->
 <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+
+    
+  
+    <!-- MathJax -->
+    <script type="text/javascript">
+      window.MathJax = {
+        tex: {
+          tags: 'ams',
+          
+          
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true,
+          
+        },
+      };
+    </script>
+    <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
+  
+
 
     
   <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -923,10 +994,259 @@ $$
 
 
     
+  <script type="module" src="/assets/js/search/ninja-keys.min.js?601a2d3465e2a52bec38b600518d5f70"></script>
+  <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+  <script>
+    let searchTheme = determineComputedTheme();
+    const ninjaKeys = document.querySelector('ninja-keys');
+
+    if (searchTheme === 'dark') {
+      ninjaKeys.classList.add('dark');
+    } else {
+      ninjaKeys.classList.remove('dark');
+    }
+
+    const openSearchModal = () => {
+      // collapse navbarNav if expanded on mobile
+      const $navbarNav = $('#navbarNav');
+      if ($navbarNav.hasClass('show')) {
+        $navbarNav.collapse('hide');
+      }
+      ninjaKeys.open();
+    };
+  </script>
+  <script>
+    // get the ninja-keys element
+    const ninja = document.querySelector('ninja-keys');
+
+    // add the home and posts menu items
+    ninja.data = [{
+        id: "nav-about",
+        title: "about",
+        section: "Navigation",
+        handler: () => {
+          window.location.href = "/";
+        },
+      },{id: "nav-blog",
+              title: "blog",
+              description: "high-quality and concise technical posts",
+              section: "Navigation",
+              handler: () => {
+                window.location.href = "/blog/";
+              },
+            },{id: "nav-publications-and-pre-prints",
+              title: "publications and pre-prints",
+              description: "publications by categories in reversed chronological order. *,^ denotes equal author contribution.",
+              section: "Navigation",
+              handler: () => {
+                window.location.href = "/publications/";
+              },
+            },{id: "nav-misc",
+              title: "misc",
+              description: "Some other related projects and things I&#39;ve worked on in the past. Everything here is either a personal project or involvement unrelated to my research.",
+              section: "Navigation",
+              handler: () => {
+                window.location.href = "/misc/";
+              },
+            },{id: "nav-academics",
+              title: "academics",
+              description: "awards &amp; coursework I&#39;ve taken / TA&#39;d for",
+              section: "Navigation",
+              handler: () => {
+                window.location.href = "/academics/";
+              },
+            },{id: "post-can-alternate-bets-on-ai-progress-uncover-the-fundamental-structure-of-tasks",
+          
+            // TODO: fix the svg icon position for external posts
+            title: 'Can alternate bets on AI progress uncover the fundamental structure of “tasks?” <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          
+          description: "Whether we can describe how human-solvable tasks are structured, and how this informs bets on bridging symbolic algorithms and learned AI.",
+          section: "Posts",
+          handler: () => {
+            
+              window.open("https://csailmit.substack.com/p/can-alternate-bets-on-ai-progress", "_blank");
+            
+          },
+        },{id: "post-sparks-of-weight-space-programming-llms-can-natively-read-amp-write-neural-network-weights",
+          
+            // TODO: fix the svg icon position for external posts
+            title: 'Sparks of Weight-Space Programming: LLMs can natively read &amp; write neural network weights <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          
+          description: "Frontier LLMs can natively read and write neural network weights, past what we would expect from humans or conventional optimizers.",
+          section: "Posts",
+          handler: () => {
+            
+              window.open("https://rikiyat.github.io/blog/weight-space-programming/", "_blank");
+            
+          },
+        },{id: "post-language-model-quot-shape-quot",
+          
+            title: "Language Model &quot;Shape&quot;",
+          
+          description: "Some short musings on the shape of language models, e.g. what it means to design a language model around a harness, and not the other way around.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/shape/";
+            
+          },
+        },{id: "post-speculative-programmatic-tool-calling",
+          
+            title: "Speculative Programmatic Tool Calling",
+          
+          description: "Speculative programmatic tool calling is a class of techniques for overlapping tool call computation with the code being generated by a harness.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/spec-ptc/";
+            
+          },
+        },{id: "post-language-model-harnesses-are-compositional-generalizers",
+          
+            title: "Language model harnesses are compositional generalizers",
+          
+          description: "Harnesses can lead to compositional generalization: we observe a property in training RLMs, in which similarly structured tasks are viewed as isomorphic and all individual LM calls in the harness become in-distribution.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/harness/";
+            
+          },
+        },{id: "post-a-mini-exercise-on-the-mismanaged-geniuses-hypothesis-rlms-on-longcot",
+          
+            title: "A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)",
+          
+          description: "We study an example of the Mismanaged Geniuses Hypothesis at play on the LongCoT benchmark",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/longcot-rlm/";
+            
+          },
+        },{id: "post-the-mismanaged-geniuses-hypothesis",
+          
+            title: "The Mismanaged Geniuses Hypothesis",
+          
+          description: "We propose the mismanaged geniuses hypothesis, which posits that existing frontier language models are severely underutilized due to sub-optimal use of individual language model calls.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/mgh/";
+            
+          },
+        },{id: "post-language-models-will-be-scaffolds",
+          
+            title: "Language Models will be Scaffolds",
+          
+          description: "The language models we interact with in the near future will be what we call scaffolds today.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/scaffold/";
+            
+          },
+        },{id: "post-towards-automated-gpu-kernel-generation",
+          
+            // TODO: fix the svg icon position for external posts
+            title: 'Towards Automated GPU Kernel Generation <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          
+          description: "A one-year retrospective on KernelBench and progress toward automated GPU kernel generation.",
+          section: "Posts",
+          handler: () => {
+            
+              window.open("https://simonguo.tech/blog/2025-10-automated-gpu-kernels.html", "_blank");
+            
+          },
+        },{id: "post-recursive-language-models",
+          
+            title: "Recursive Language Models",
+          
+          description: "We propose Recursive Language Models (RLMs), an inference strategy where language models can decompose and recursively interact with input context of unbounded length through REPL environments.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2025/rlm/";
+            
+          },
+        },{id: "post-an-introspective-on-gpu-mode-s-trimul-competition",
+          
+            // TODO: fix the svg icon position for external posts
+            title: 'An Introspective on GPU MODE’s TriMul Competition <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          
+          description: "A short look at GPU MODE’s Triangle Multiplicative Update competition, why the kernel is hard, and what the winning submissions did.",
+          section: "Posts",
+          handler: () => {
+            
+              window.open("https://www.gpumode.com/news/triangle-multiplication-success", "_blank");
+            
+          },
+        },{id: "post-a-meticulous-guide-to-advances-in-deep-learning-efficiency-over-the-years",
+          
+            title: "A Meticulous Guide to Advances in Deep Learning Efficiency over the Years",
+          
+          description: "A very long and thorough guide how deep learning algorithms, hardware, libraries, compilers, and more have become more efficient.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2024/efficient-dl/";
+            
+          },
+        },{id: "post-the-annotated-kolmogorov-arnold-network-kan",
+          
+            title: "The Annotated Kolmogorov-Arnold Network (KAN)",
+          
+          description: "An annotated guide to the Kolmogorov-Arnold Network",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2024/annotated-kan/";
+            
+          },
+        },{id: "post-highlights-of-neurips-2023-from-reading-all-3584-abstracts",
+          
+            title: "Highlights of NeurIPS 2023 from Reading All 3584 Abstracts",
+          
+          description: "Just me reading through every paper abstract...",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2024/neurips2023/";
+            
+          },
+        },{id: "news-went-on-stage-with-lisa-su-ceo-of-amd-who-recognized-our-amd-gpu-programming-competition-and-announced-the-winners-picture-https-x-com-a1zhang-status-1933558754831999318",
+          title: 'Went on stage with Lisa Su, CEO of AMD, who recognized our AMD GPU programming competition and announced the winners! [[picture]](https://x.com/a1zhang/status/1933558754831999318).',
+          description: "",
+          section: "News",},{id: "news-started-as-a-researcher-at-vantai-https-www-vant-ai-under-the-wonderful-luca-naef-https-x-com-naefluca",
+          title: 'Started as a researcher at [VantAI](https://www.vant.ai/) under the wonderful [Luca Naef](https://x.com/naefluca)!',
+          description: "",
+          section: "News",},{id: "news-starting-a-research-internship-at-snapchat-focused-on-large-scale-recommendation-systems",
+          title: 'Starting a research internship at Snapchat focused on large-scale recommendation systems!',
+          description: "",
+          section: "News",},{id: "news-organized-and-went-on-ai-tigertrek-with-my-close-and-brilliant-friends-evan-dogariu-https-edogariu-github-io-michael-tang-https-michaeltang-xyz-and-jiatong-yu-https-www-cs-princeton-edu-jiatongy-we-visited-and-had-q-amp-a-39-s-at-openai-google-anthropic-redwood-research-stanford-hai-nuro-and-more",
+          title: 'Organized and went on AI TigerTrek with my close (and brilliant!) friends [Evan Dogariu](https://edogariu.github.io/), [Michael Tang](https://michaeltang.xyz/), and [Jiatong Yu](https://www.cs.princeton.edu/~jiatongy/)! We visited and had Q&amp;A&#39;s at OpenAI, Google, Anthropic, Redwood Research, Stanford HAI, Nuro, and more!',
+          description: "",
+          section: "News",},{id: "news-finished-my-internship-in-seattle-at-apple-infi-working-on-lms-in-siri",
+          title: 'Finished my internship in Seattle at Apple INFI working on LMs in Siri!',
+          description: "",
+          section: "News",},];
+  </script>
+
+
+    
+      <!-- Prism highlights the Python in the trajectory viewer; data-manual keeps it away from other code blocks -->
+      <script defer data-manual src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" integrity="sha256-bKrTFt2ZHyT4AE4LnBnAVctYKf9l6XP77kBvltgbjn4=" crossorigin="anonymous"></script>
+      <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-python.min.js" integrity="sha256-7UOFaFvPLUk1yNu6tL3hZgPaEyngktK/NsPa3WfpqFw=" crossorigin="anonymous"></script>
+    
+    
   <script defer src="/assets/js/code-comparison-carousel.js?19df98a0540497fb6bebb76152f5d81e"></script>
 
 
     <script src="/assets/js/sptc-code.js?b3974167040b3bad1d1b798631936045"></script>
 
+    
+      <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+    
+    <script defer src="/assets/js/article.js?ab1faf740fcd802eda85a5b25df3690a"></script>
+    <script src="/assets/js/shortcut-key.js"></script>
   </body>
 </html>

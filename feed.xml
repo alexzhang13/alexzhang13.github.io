@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.3.3">Jekyll</generator><link href="https://alexzhang13.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://alexzhang13.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-17T20:39:11+00:00</updated><id>https://alexzhang13.github.io/feed.xml</id><title type="html">blank</title><subtitle>Alex Zhang&apos;s Website.
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.3.3">Jekyll</generator><link href="https://alexzhang13.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://alexzhang13.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-26T05:18:14+00:00</updated><id>https://alexzhang13.github.io/feed.xml</id><title type="html">blank</title><subtitle>Alex Zhang&apos;s Website.
 </subtitle><entry><title type="html">Can alternate bets on AI progress uncover the fundamental structure of “tasks?”</title><link href="https://alexzhang13.github.io/blog/2026/task-structure/" rel="alternate" type="text/html" title="Can alternate bets on AI progress uncover the fundamental structure of “tasks?”" /><published>2026-11-24T00:00:00+00:00</published><updated>2026-11-24T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/task-structure</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/task-structure/"><![CDATA[<p>This post is published at <a href="https://csailmit.substack.com/p/can-alternate-bets-on-ai-progress">csailmit.substack.com</a>.</p>]]></content><author><name>Alex Zhang</name></author><summary type="html"><![CDATA[Whether we can describe how human-solvable tasks are structured, and how this informs bets on bridging symbolic algorithms and learned AI.]]></summary></entry><entry><title type="html">Sparks of Weight-Space Programming: LLMs can natively read &amp;amp; write neural network weights</title><link href="https://alexzhang13.github.io/blog/2026/weight-space-programming/" rel="alternate" type="text/html" title="Sparks of Weight-Space Programming: LLMs can natively read &amp;amp; write neural network weights" /><published>2026-11-02T00:00:00+00:00</published><updated>2026-11-02T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/weight-space-programming</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/weight-space-programming/"><![CDATA[<p>This post is published at <a href="https://rikiyat.github.io/blog/weight-space-programming/">rikiyat.github.io</a>.</p>]]></content><author><name>Alex Zhang</name></author><summary type="html"><![CDATA[Frontier LLMs can natively read and write neural network weights, past what we would expect from humans or conventional optimizers.]]></summary></entry><entry><title type="html">Language Model “Shape”</title><link href="https://alexzhang13.github.io/blog/2026/shape/" rel="alternate" type="text/html" title="Language Model “Shape”" /><published>2026-09-26T00:00:00+00:00</published><updated>2026-09-26T00:00:00+00:00</updated><id>https://alexzhang13.github.io/blog/2026/shape</id><content type="html" xml:base="https://alexzhang13.github.io/blog/2026/shape/"><![CDATA[<p><strong>Alex Zhang, Sep 26, 2026.</strong></p>
 
 <p class="post-lede">Some short musings on the <span class="red-highlight">shape</span> of language models, e.g. what it means to design a language model around a harness, and not the other way around.</p>
@@ -176,7 +176,7 @@
   program runs its seven calls one at a time, after decode.</figcaption> -->
 </figure>
 
-<script src="/assets/js/sptc-teaser.js?4a6c3a09d7b505cdc2cced4a9e169cfd"></script>
+<script src="/assets/js/sptc-teaser.js?40c51f65acb94892a5d6ee451020b2cd"></script>
 
 <p>The associated code is here: <a href="https://github.com/alexzhang13/spec-ptc">https://github.com/alexzhang13/spec-ptc</a></p>
 
@@ -184,11 +184,11 @@
 
 <p>Inspired by <a href="https://en.wikipedia.org/wiki/Speculative_execution">speculative execution</a> in CPUs and <a href="https://arxiv.org/abs/2211.17192">speculative decoding</a> in LLMs, a relatively simple and useful trick I’m proposing in harness design is <strong>speculative programmatic tool calling</strong> (<strong>sPTC</strong>), in which we speculate and pre-launch tool calls from partially generated REPL calls as the harness is still generating tokens, rather than waiting for it to finish the entire generation. In particular, this is mostly useful when the tool of interest is a sub-LLM or sub-agent call, such as in the RLM. If the fully generated REPL actually ends up calling these tools, they immediately return with their cached outputs from the speculated call.</p>
 
-<div class="sptc-video">
+<figure class="sptc-video">
   <div class="sptc-video-frame teaser">
     <iframe title="Speculative programmatic tool calling teaser" src="/assets/video/player.html?src=teaser.mp4" allow="autoplay"></iframe>
   </div>
-</div>
+</figure>
 
 <p>A key observation is that LLM tools, such as sub-agents or search APIs, are often high-latency and are usually the bottleneck in harnesses that rely on code execution as actions. Furthermore, the actual generation of the main context is often also a significant latency bottleneck that blocks intermediate calls from happening.</p>
 
@@ -199,12 +199,12 @@
   <li><strong>Acting as a JIT compiler over REPL calls.</strong> Even without streaming enabled, an obvious optimization is that many REPL programs contain blocking tool calls that aren’t actually blocking — e.g. two independent sub-agent calls that the code does not write as asynchronous, can still be run in parallel. <strong>sPTC</strong> acts as a <em>really naive</em> JIT compiler to prevent such cases, and likely can be improved further across languages and REPL designs.</li>
 </ol>
 
-<div class="sptc-video">
+<figure class="sptc-video">
   <div class="sptc-video-frame comparison">
     <iframe title="Side-by-side speculation examples" src="/assets/video/player.html?src=comparison.mp4" allow="autoplay"></iframe>
   </div>
-  <p class="caption">Side-by-side example of sub-agents with string literal inputs, sub-agents with variable dependencies, and loops over sub-agents with variable dependencies being speculated and overlapped with the main context generation.</p>
-</div>
+  <figcaption>Side-by-side example of sub-agents with string literal inputs, sub-agents with variable dependencies, and loops over sub-agents with variable dependencies being speculated and overlapped with the main context generation.</figcaption>
+</figure>
 
 <p>On locally running LLMs running one or a few chat instances at a time, your inference engine is often highly memory-bound from decoding just the main context, and speculation can help increase the arithmetic intensity. For high-volume serving systems (e.g. if you’re using a frontier lab or model router API), batched requests are abstracted away to various, likely disjoint serving engines, so the gain is purely from either overlapping computation with the main context, or overlapping execution time with a slow REPL call.</p>
 
@@ -217,9 +217,7 @@
 <p>We run below on <a href="https://arxiv.org/abs/2511.02817">OOLONG (trec-coarse, 132k)</a> and <a href="https://huggingface.co/datasets/mit-oasys/oolong-pairs">OOLONG-Pairs (32k)</a> from the original paper, with a node of 8xH100 80B running a vLLM server. We tested two cases with <code class="language-plaintext highlighter-rouge">Qwen3-30B-A3B-Instruct-0527</code>, one with the standard temperature=0.7 and one with temperature=0.0 to control the variance of these RLM runs, whose speed is highly dependent on the trajectory it takes. We run each experiment 5 times. We report the average number of sub-calls and turns to give a relative sense for what each model is doing as well, and report across a setting where we have 4 concurrent runs, and 8 concurrent runs over the same serving engine.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/spec-plot.png" style="width:100%; margin-bottom: 10px" alt="Speculative PTC vs. Base RLM on OOLONG and OOLONG-Pairs" />
-</center>
+  <img src="/assets/img/spec-plot.png" alt="Speculative PTC vs. Base RLM on OOLONG and OOLONG-Pairs" />
 </figure>
 
 <p>The speed-ups for the RLM are generally on the order of 1-1.2x. We also tested a more “deterministic” suite of LM programs where we’d observe hypothetical or realistic runtime speed-ups in the codebase, but we omit them here because they are too specific.</p>
@@ -367,19 +365,15 @@ c = llm_query("Summarize: " + a)  # speculated after a
 <p>We test this by using reinforcement learning (RL) to train a Recursive Language Model (RLM), a harness in which the model offloads its context and defers execution to programmatic decomposition and recursive sub-calls. The results are summarized in Figure 1. Training on only short tasks generalizes to held-out tasks 8–32x longer, with roughly 10x the eval lift with the same train lift over training the underlying Transformer directly. Moreover, training on one domain transfers to other domains at a far better rate than that of a vanilla Transformer.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig1b_length_strategy_generalization_lift.png" style="width:90%; margin-bottom: 10px" alt="Figure 1: Length and strategy generalization lift" />
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 1.</strong> We train Qwen3-30B-A3B-Instruct-2507 as an RLM and as a base Transformer (+ YaRN) on a suite of tasks, and plot train and eval lift. On the left, we independently train 6 different short task environments, and evaluate on the same task environments, but a split that is 8-32x longer in context length. On the right, we train on 3 different task environments, and evaluate on 3 different domains that use a similar decomposition strategy. We find that the eval lift for the RLM matches or exceeds the train lift, while the base Transformer struggles to generalize. In some length-generalization experiments, we find that the RLM starts with a non-generalizable solution that only works on short tasks but eventually discovers a more generalizable decomposition strategy, yielding a higher eval lift than train lift.</figcaption>
+  <img src="/assets/img/lm_compo/fig1b_length_strategy_generalization_lift.png" alt="Figure 1: Length and strategy generalization lift" />
+  <figcaption><strong>Figure 1.</strong> We train Qwen3-30B-A3B-Instruct-2507 as an RLM and as a base Transformer (+ YaRN) on a suite of tasks, and plot train and eval lift. On the left, we independently train 6 different short task environments, and evaluate on the same task environments, but a split that is 8-32x longer in context length. On the right, we train on 3 different task environments, and evaluate on 3 different domains that use a similar decomposition strategy. We find that the eval lift for the RLM matches or exceeds the train lift, while the base Transformer struggles to generalize. In some length-generalization experiments, we find that the RLM starts with a non-generalizable solution that only works on short tasks but eventually discovers a more generalizable decomposition strategy, yielding a higher eval lift than train lift.</figcaption>
 </figure>
 
 <p>We observe this generalization effect because the RLM harness induces an equivalence relation between tasks with latent similarities, meaning the RLM’s main context sees nearly the same token-level trajectory between these tasks. This is illustrated in Figure 2. These results suggest that, similar to tuning model architectures and training recipes, well-designed harnesses can reduce the cost of curating more data and generating longer rollouts while increasing the coverage of tasks solvable through post-training.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig1a_rlm_trajectory_isomorphism.png" style="width:80%; margin-bottom: 10px" alt="Figure 2: RLM trajectory isomorphism across BrowseComp-Plus and OOLONG" />
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 2.</strong> An illustrated example of a Recursive Language Model (RLM) harness on two different tasks, BrowseComp-Plus and OOLONG, which can (in theory) see the exact same trajectory on the root LM's context window by deferring task-specific queries to its sub-calls and moving information through REPL variables. If the RLM trained on one task, it would generalize to the other because the root LM now can see them as isomorphic. This isomorphism occurs when two tasks share latent structure that the RLM can exploit programmatically using sub-calls, while offloading domain-specific information as sub-tasks. In other words, the harness induces a quotient set (Hi/Q) over all trajectories, reducing similar tasks to the same token trajectory.</figcaption>
+  <img src="/assets/img/lm_compo/fig1a_rlm_trajectory_isomorphism.png" alt="Figure 2: RLM trajectory isomorphism across BrowseComp-Plus and OOLONG" />
+  <figcaption><strong>Figure 2.</strong> An illustrated example of a Recursive Language Model (RLM) harness on two different tasks, BrowseComp-Plus and OOLONG, which can (in theory) see the exact same trajectory on the root LM's context window by deferring task-specific queries to its sub-calls and moving information through REPL variables. If the RLM trained on one task, it would generalize to the other because the root LM now can see them as isomorphic. This isomorphism occurs when two tasks share latent structure that the RLM can exploit programmatically using sub-calls, while offloading domain-specific information as sub-tasks. In other words, the harness induces a quotient set (Hi/Q) over all trajectories, reducing similar tasks to the same token trajectory.</figcaption>
 </figure>
 
 <h2 id="better-scaling-requires-compositional-generalization">Better scaling requires compositional generalization.</h2>
@@ -389,10 +383,8 @@ c = llm_query("Summarize: " + a)  # speculated after a
 <p>We argued before, via the <a href="https://alexzhang13.github.io/blog/2026/mgh/"><strong>Mismanaged Geniuses Hypothesis (MGH)</strong></a> <d-cite key="zhang2026mgh"></d-cite>, that tasks which humans care about solving, can apparently almost always be decomposed rather naturally into sub-tasks that are not only far simpler but also which are not far beyond the current generation of language models. Compositional generalization is key for leveraging this in practice and enabling our systems’ reachable task space to extend beyond their training set’s direct coverage, especially for tasks that may look nothing alike in their surface-level tokens while sharing some underlying structure.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig2_mgh_long_task_decomposition.png" style="width:90%; margin-bottom: 10px" alt="Figure 3: MGH long-task decomposition" />
-</center>
-    <figcaption style="width:90%; margin:auto"><strong>Figure 3.</strong>Human-defined tasks and their artifacts that we use to train our models on (e.g. web data) are inherently bounded, but longer form tasks have a describable structure that can be effectively decomposed. The key is that the decomposition itself is short and simple.</figcaption>
+  <img src="/assets/img/lm_compo/fig2_mgh_long_task_decomposition.png" alt="Figure 3: MGH long-task decomposition" />
+  <figcaption><strong>Figure 3.</strong>Human-defined tasks and their artifacts that we use to train our models on (e.g. web data) are inherently bounded, but longer form tasks have a describable structure that can be effectively decomposed. The key is that the decomposition itself is short and simple.</figcaption>
 </figure>
 
 <p>Sadly, if the past few years of astronomic spending on training language models are any indication, Transformers and other existing neural sequence models are, at best, unreliable at compositional generalization. Though it seems very plausible that compositional generalization may emerge at a vanilla neural level, it just doesn’t seem that the basic differentiable neural operations <a href="https://arxiv.org/abs/1706.03762">put together 5 years after AlexNet</a> are particularly optimal when it comes to encoding the inductive biases we need for training our language systems. Indeed, precisely because we now have such powerful priors and models of language, we think it is time to seriously ask whether our inductive biases that aren’t simply geometric or about simple symmetries but which can begin to live at a far higher level of abstraction.</p>
@@ -406,10 +398,8 @@ c = llm_query("Summarize: " + a)  # speculated after a
 <p>Luckily, we can put this in a way that facilitates <em>improved</em> scaling. <strong>A good harness is a harness that <em>reduces unfamiliar problems to familiar ones</em> and <em>reduces complex problems to simple ones</em>.</strong> In other words, even if the state $s$ is out-of-distribution (OOD) to what any individual language model call was trained for, a good harness produces observations $o$ that are <strong><em>locally in-distribution (LID)</em></strong>, which we define as every individual LM call over this observation being in-distribution with respect to the training data.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig3_locally_in_distribution.png" style="width:100%; margin-bottom: 10px" alt="Figure 4: Locally in-distribution LM systems" />
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 4.</strong> Good harnesses are designed so each individual LM call sees a prompt that is locally "in-distribution" with what it has learned during training, even if the full task trajectory itself is out-of-distribution (OOD).</figcaption>
+  <img src="/assets/img/lm_compo/fig3_locally_in_distribution.png" alt="Figure 4: Locally in-distribution LM systems" />
+  <figcaption><strong>Figure 4.</strong> Good harnesses are designed so each individual LM call sees a prompt that is locally "in-distribution" with what it has learned during training, even if the full task trajectory itself is out-of-distribution (OOD).</figcaption>
 </figure>
 
 <p>Sadly, existing harness designs such as Claude Code and Codex fail at facilitating locally in-distribution (LID) observations for the underlying neural network. In particular, they fundamentally rely on flooding the context window of the Transformer with interleaved task-specific information, tool call outputs, and reasoning that get continuously appended. Yes, this supplies plenty of context to the model, but these bloated histories quickly fall out of the training distribution, manifesting in the “<a href="https://www.trychroma.com/research/context-rot">context rot</a>” phenomenon that we often observe in practice.</p>
@@ -425,10 +415,8 @@ c = llm_query("Summarize: " + a)  # speculated after a
 <p>An ideal harness decomposes a task such that the main context is abstracted to <strong>literally</strong> appear token-for-token similar for similar problems, i.e. those that fall under the same harness-induced equivalence class $[\tau^\prime] = \lbrace\tau \in \mathcal{T} : \tau^\prime \sim \tau\rbrace$. This isomorphism enables generalizations of the form: <em>if a system can solve task X, it should transitively be able to solve task Y</em>.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig4_context_offloading_programmatic_subcalls.png" style="width:100%; margin-bottom: 10px" alt="Figure 5: Context offloading and programmatic sub-agent calling" />
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 5.</strong> We compare how context offloading and programmatic sub-agent calling, two primary components of the RLM, enable the root LM to view two different problems as the same / similar. <strong>(1)</strong> Standard agent methods stuff the entire query and context as a prefix to the prompt. Between two different tasks, this prefix significantly changes the output distribution of the model, even if the tasks are solved the same way. Context offloading allows similar problems to be viewed as the same. <strong>(2)</strong> Standard agent methods use tool calls, which return information directly to the main context. Programmatic sub-agent calling allows intermediate computations and information to be stored in the REPL, so the main context does not need to see task-specific information, which can alter its output distribution.</figcaption>
+  <img src="/assets/img/lm_compo/fig4_context_offloading_programmatic_subcalls.png" alt="Figure 5: Context offloading and programmatic sub-agent calling" />
+  <figcaption><strong>Figure 5.</strong> We compare how context offloading and programmatic sub-agent calling, two primary components of the RLM, enable the root LM to view two different problems as the same / similar. <strong>(1)</strong> Standard agent methods stuff the entire query and context as a prefix to the prompt. Between two different tasks, this prefix significantly changes the output distribution of the model, even if the tasks are solved the same way. Context offloading allows similar problems to be viewed as the same. <strong>(2)</strong> Standard agent methods use tool calls, which return information directly to the main context. Programmatic sub-agent calling allows intermediate computations and information to be stored in the REPL, so the main context does not need to see task-specific information, which can alter its output distribution.</figcaption>
 </figure>
 
 <p>The Recursive Language Model (RLM) harness is designed around abstracting tasks by their decomposition and deferring input-specific information to sub-calls. In this sense, RLMs view similarly decomposed problems as isomorphic<d-footnote>Notably, the argument below holds recursively, as we can treat each offloaded sub-agent as its own instance with its own “main” context. This is the intended design of an RLM being recursive, but it is not strictly necessary for maintaining locally in-distribution observations.</d-footnote>, and it achieves this by:</p>
@@ -457,10 +445,8 @@ c = llm_query("Summarize: " + a)  # speculated after a
 <p>We plot both the training reward on short tasks (translucent) and the evaluation reward (dark) on the longer version of the tasks. We compare training an RLM, an RLM where we nudge it to state the decomposition it wants to perform, and a base Transformer (with YaRN for longer settings). We use <a href="https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507"><strong>Qwen3-30B-A3B-Instruct-2507</strong></a> as the model for all settings.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig5_length_generalization_curves.png" style="width:100%; margin-bottom: 10px" alt="Figure 6: Length generalization training curves" />
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 6.</strong> Across six benchmarks with length-varying splits, we train Qwen3-30B-A3B-Instruct-2507 as an RLM with a decomposition hint, a base RLM, and on its own as a Transformer, on short splits of the environment. We evaluate on longer splits 8-32x longer at every 10 step checkpoint, and plot both the evaluation score on the long eval, and train reward on short task (smoothed) over 150 steps. We also plot a frontier model, GPT-5.5, with the RLM harness as a point of comparison. The Transformer on MRCRv2 baseline was omitted because it cannot fit 2M tokens in context, even with context extension.</figcaption>
+  <img src="/assets/img/lm_compo/fig5_length_generalization_curves.png" alt="Figure 6: Length generalization training curves" />
+  <figcaption><strong>Figure 6.</strong> Across six benchmarks with length-varying splits, we train Qwen3-30B-A3B-Instruct-2507 as an RLM with a decomposition hint, a base RLM, and on its own as a Transformer, on short splits of the environment. We evaluate on longer splits 8-32x longer at every 10 step checkpoint, and plot both the evaluation score on the long eval, and train reward on short task (smoothed) over 150 steps. We also plot a frontier model, GPT-5.5, with the RLM harness as a point of comparison. The Transformer on MRCRv2 baseline was omitted because it cannot fit 2M tokens in context, even with context extension.</figcaption>
 </figure>
 
 <p>Across all six tasks, the RLM yields significantly better eval results on long tasks by training exclusively on short tasks, beating out the base Transformer by a significant margin even when starting with a lower step-0 eval performance. On MRCRv2, GraphWalks, OOLONG, and OOLONG-Pairs, the trained Qwen3-30B-A3B-Instruct-2507 RLM approaches or exceeds an RLM with a frontier model, GPT-5.5 on the long eval, while far exceeding the base Transformer.</p>
@@ -484,10 +470,8 @@ c = llm_query("Summarize: " + a)  # speculated after a
 </ul>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig6_strategy_generalization_curves.png" style="width:100%; margin-bottom: 10px" alt="Figure 7: Strategy generalization training curves" />
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 7.</strong> Across three benchmarks with length-varying splits, we train Qwen3-30B-A3B-Instruct-2507 as an RLM and on its own as a Transformer, on one environment domain. We evaluate on a different environment split at every 20 step checkpoint, and plot both the evaluation score and train reward (smoothed) over 500 steps.</figcaption>
+  <img src="/assets/img/lm_compo/fig6_strategy_generalization_curves.png" alt="Figure 7: Strategy generalization training curves" />
+  <figcaption><strong>Figure 7.</strong> Across three benchmarks with length-varying splits, we train Qwen3-30B-A3B-Instruct-2507 as an RLM and on its own as a Transformer, on one environment domain. We evaluate on a different environment split at every 20 step checkpoint, and plot both the evaluation score and train reward (smoothed) over 500 steps.</figcaption>
 </figure>
 
 <p>We similarly find that the RLM exhibits clear generalization capabilities on <strong>completely different domains</strong> than the one it trained on, while the base Transformer struggles to meaningfully improve. Similar to in the length generalization experiments, initial improvements in eval performance on OBLIQ-Bench during the base Transformer training generally come from learning to follow the proper answer format, which quickly diminishes. Interestingly, <em>the train reward of the base Transformer generally exceeds that of the RLM despite clear gaps in performance on the eval</em>. Instead, the train reward of the RLM closely matches the trend of the eval reward, despite being on a completely different domain.</p>
@@ -595,10 +579,8 @@ $$
 </table>
 
 <figure>
-<center>
-    <img src="/assets/img/lm_compo/fig7_trajectory_similarity.png" style="width:100%; margin-bottom: 10px" alt="Figure 8: Similarity of eval vs closest train trajectories" />
-</center>
-    <figcaption style="width:100%; margin:auto"><strong>Figure 8.</strong> Across the 5/6 length generalization experiments that include a base Transformer and the 3 strategy generalization experiments, we plot the average distance of the eval trajectories of the best training checkpoint to its nearest training trajectory it has seen before. We plot across 5 different distance metrics to highlight how much closer RLM trajectories on unseen tasks look than an appended context baseline like a base Transformer.</figcaption>
+  <img src="/assets/img/lm_compo/fig7_trajectory_similarity.png" alt="Figure 8: Similarity of eval vs closest train trajectories" />
+  <figcaption><strong>Figure 8.</strong> Across the 5/6 length generalization experiments that include a base Transformer and the 3 strategy generalization experiments, we plot the average distance of the eval trajectories of the best training checkpoint to its nearest training trajectory it has seen before. We plot across 5 different distance metrics to highlight how much closer RLM trajectories on unseen tasks look than an appended context baseline like a base Transformer.</figcaption>
 </figure>
 
 <p>Figure 8 illustrates the general point that the root LM’s trajectories share more similarities to the trajectories it sees during training, which primarily comes from context offloading. However, the plots above don’t fully capture the semantic similarities between these trajectories (e.g. it doesn’t say anything about if the RLM generally chooses the same decomposition strategy as its train trajectories).</p>
@@ -884,10 +866,8 @@ $$
 <p>We also now have a minimal implementation for people to build on top of: <a href="https://github.com/alexzhang13/rlm-minimal">https://github.com/alexzhang13/rlm-minimal</a></p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/teaser.png" style="width:70%; margin-bottom: 10px" alt="Teaser Figure" />
-</center>
-    <figcaption style="width:70%; margin:auto"><strong>Figure 1.</strong> An example of a recursive language model (RLM) call, which acts as a mapping from text → text, but is more flexible than a standard language model call and can scale to near-infinite context lengths. An RLM allows a language model to interact with an environment (in this instance, a REPL environment) that stores the (potentially huge) context, where it can recursively sub-query “itself”, other LM calls, or other RLM calls, to efficiently parse this context and provide a final response.</figcaption>
+  <img src="/assets/img/rlm/teaser.png" alt="Teaser Figure" />
+  <figcaption><strong>Figure 1.</strong> An example of a recursive language model (RLM) call, which acts as a mapping from text → text, but is more flexible than a standard language model call and can scale to near-infinite context lengths. An RLM allows a language model to interact with an environment (in this instance, a REPL environment) that stores the (potentially huge) context, where it can recursively sub-query “itself”, other LM calls, or other RLM calls, to efficiently parse this context and provide a final response.</figcaption>
 </figure>
 
 <h2 id="prelude-why-is-long-context-research-so-unsatisfactory">Prelude: Why is “long-context” research so unsatisfactory?</h2>
@@ -895,10 +875,8 @@ $$
 <p>There is this well-known but difficult to characterize phenomenon in language models (LMs) known as “context rot”. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic defines context rot</a> as “[when] the number of tokens in the context window increases, the model’s ability to accurately recall information from that context decreases”, but many researchers in the community know this definition doesn’t <em>fully</em> hit the mark. For example, if we look at popular needle-in-the-haystack benchmarks like <a href="https://arxiv.org/abs/2404.06654">RULER</a>, most frontier models actually do extremely well (90%+ on 1-year old models).</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/pumpkin.png" style="width:70%; margin-bottom: 10px" alt="Pun kin" />
-</center>
-    <figcaption style="width:70%; margin:auto"><em>I asked my LM to finish carving the pumpkin joke it started yesterday. It said, “Pumpkin? What pumpkin?” — the context completely rotted.</em></figcaption>
+  <img src="/assets/img/rlm/pumpkin.png" alt="Pun kin" />
+  <figcaption><em>I asked my LM to finish carving the pumpkin joke it started yesterday. It said, “Pumpkin? What pumpkin?” — the context completely rotted.</em></figcaption>
 </figure>
 
 <p>But <a href="https://x.com/kwindla/status/1962230672082497866">people have noticed</a> that context rot is this weird thing that happens when your Claude Code history gets bloated, or you chat with ChatGPT for a long time — it’s almost like, as the conversation goes on, the model gets…dumber? It’s sort of this well-known but hard to describe failure mode that we don’t talk about in our papers because we can’t benchmark it. The natural solution is something along the lines of, “well maybe if I split the context into two model calls, then combine them in a third model call, I’d avoid this degradation issue”. We take this intuition as the basis for a recursive language model.</p>
@@ -908,10 +886,8 @@ $$
 <p>A recursive language model is a thin wrapper around a LM that can spawn (recursive) LM calls for intermediate computation — from the perspective of the user or programmer, it is the same as a model call. In other words, you query a RLM as an “API” like you would a LM, i.e. <code class="language-plaintext highlighter-rouge">rlm.completion(messages)</code> is a direct replacement for <code class="language-plaintext highlighter-rouge">gpt5.completion(messages)</code>. We take a <strong>context-centric view</strong> rather than a <strong>problem-centric view</strong> of input decomposition. This framing retains the functional view that we want a system that can answer a particular <strong style="color:purple;">query</strong> over some associated <strong style="color:orange;">context</strong>:</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/api.png" style="width:70%; margin-bottom: 10px" alt="API" />
-</center>
-    <figcaption style="width:70%; margin:auto"><strong>Figure 2.</strong> A recursive language model call replaces a language model call. It provides the user the illusion of near infinite context, while under the hood a language model manages, partitions, and recursively calls itself or another LM over the context accordingly to avoid context rot.</figcaption>
+  <img src="/assets/img/rlm/api.png" alt="API" />
+  <figcaption><strong>Figure 2.</strong> A recursive language model call replaces a language model call. It provides the user the illusion of near infinite context, while under the hood a language model manages, partitions, and recursively calls itself or another LM over the context accordingly to avoid context rot.</figcaption>
 </figure>
 
 <p>Under the hood, a RLM provides only the <strong style="color:purple;">query</strong> to the LM (which we call the <strong style="color:green;">root LM</strong>, or LM with depth=0), and allows this LM to interact with an <strong style="color:#5bc0fb;">environment</strong>, which stores the (potentially huge) <strong style="color:orange;">context</strong>.</p>
@@ -919,10 +895,8 @@ $$
 <p>We choose the <strong style="color:#5bc0fb;">environment</strong> to be a loop where the LM can write to and read the output of cells of a Python REPL Notebook (similar to a Jupyter Notebook environment) that is pre-loaded with the <strong style="color:orange;">context</strong> as a variable in memory. The <strong style="color:green;">root LM</strong> has the ability to call a recursive LM (or LM with depth=1) inside the REPL <strong style="color:#5bc0fb;">environment</strong> as if it were a function in code, allowing it to naturally peek at, partition, grep through, and launch recursive sub-queries over the <strong style="color:orange;">context</strong>. <strong>Figure 3</strong> shows an example of how the RLM with a REPL <strong style="color:#5bc0fb;">environment</strong> produces a final answer.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/repl.png" style="width:90%; margin-bottom: 10px" alt="API" />
-</center>
-    <figcaption style="width:90%; margin:auto"><strong>Figure 3.</strong> Our instantiation of the RLM framework provides the root LM the ability to analyze the context in a Python notebook environment, and launch recursive LM calls (depth=1) over any string stored in a variable. The LM interacts by outputting code blocks, and it receives a (truncated) version of the output in its context. When it is done, it outputs a final answer with `FINAL(…)` tags or it can choose to use a string in the code execution environment with `FINAL_VAR(…)`.</figcaption>
+  <img src="/assets/img/rlm/repl.png" alt="API" />
+  <figcaption><strong>Figure 3.</strong> Our instantiation of the RLM framework provides the root LM the ability to analyze the context in a Python notebook environment, and launch recursive LM calls (depth=1) over any string stored in a variable. The LM interacts by outputting code blocks, and it receives a (truncated) version of the output in its context. When it is done, it outputs a final answer with <code>FINAL(…)</code> tags or it can choose to use a string in the code execution environment with <code>FINAL_VAR(…)</code>.</figcaption>
 </figure>
 
 <p>When the <strong>root LM</strong> is confident it has an answer, it can either directly output the answer as <code class="language-plaintext highlighter-rouge">FINAL(answer)</code>, or it can build up an answer using the variables in its REPL environment, and return the string inside that answer as <code class="language-plaintext highlighter-rouge">FINAL_VAR(final_ans_var)</code>.</p>
@@ -942,12 +916,13 @@ $$
 <p>We were excited by the design of CodeAct<d-cite key="wang2024executable"></d-cite>, and reasoned that adding recursive model calls to this system could result in significantly stronger capabilities — after all, LM function calls are incredibly powerful. However, we argue that RLMs fundamentally view LM usage and code execution differently than prior works: the <strong>context</strong> here is an object to be understood by the model, and code execution and recursive LM calls are a means of understanding this context efficiently. Lastly, in our experiments we only consider a recursive depth of 1 — i.e. the root LM can only call LMs, not other RLMs. It is a relatively easy change to allow the REPL environment to call RLMs instead of LMs, but we felt that for most modern “long context” benchmarks, a recursive depth of 1 was sufficient to handle most problems. However, for future work and investigation into RLMs, enabling larger recursive depth will naturally lead to stronger and more interesting systems.</p>
 
 <details>
-<summary><strong>The formal definition (click to expand)</strong></summary>
-Consider a general setup of a language model $M$ receiving a query $q$ with some associated, potentially long context $C = {[c_1,c_2,…,c_m]}$. The standard approach is to treat $M(q,C)$ like a black box function call, which takes a query and context and returns some `str` output. We retain this frame of view, but define a thin scaffold on top of the model to provide a more <strong>expressive</strong> and <strong>interpretable</strong> function call $RLM_M(q,C)$ with the same input and output spaces.
+  <summary><strong>The formal definition (click to expand)</strong></summary>
 
-Formally, a recursive language model $RLM_{M}(q, C)$ over an environment $\mathcal{E}$ similarly receives a query $q$ and some associated, potentially long context $C = [c_1,c_2,…,c_m]$ and returns some `str` output. The primary difference is that we provide the model a tool call $RLM_M(\hat{q}, \hat{C})$, which spawns an isolated sub-RLM instance using a new query $\hat{q}$ and a transformed version of the context $\hat{C}$ with its own isolated environment $\hat{\mathcal{E}}$; eventually, the final output of this recursive callee is fed back into the environment of the original caller.
+  <p>Consider a general setup of a language model $M$ receiving a query $q$ with some associated, potentially long context $C = {[c_1,c_2,…,c_m]}$. The standard approach is to treat $M(q,C)$ like a black box function call, which takes a query and context and returns some <code class="language-plaintext highlighter-rouge">str</code> output. We retain this frame of view, but define a thin scaffold on top of the model to provide a more <strong>expressive</strong> and <strong>interpretable</strong> function call $RLM_M(q,C)$ with the same input and output spaces.</p>
 
-The environment $\mathcal{E}$ abstractly determines the control flow of how the language model $M$ is prompted, queried, and handled to provide a final output. In this paper, we specifically explore the use of a Python REPL environment that stores the input context $C$ as a variable in memory. This specific choice of environment enables the language model to <strong>peek at</strong>, <strong>partition</strong>, <strong>transform</strong>, and <strong>map</strong> over the input context and use recursive LMs to answer sub-queries about this context. Unlike prior agentic methods that rigidly define these workflow patterns, RLMs defer these decisions entirely to the language model. Finally, we note that particular choices of environments $\mathcal{E}$ are flexible and are a generalization of a base model call: the simplest possible environment $\mathcal{E}_0$ queries the model $M$ with input query and context $q, C$ and returns the model output as the final answer.
+  <p>Formally, a recursive language model $RLM_{M}(q, C)$ over an environment $\mathcal{E}$ similarly receives a query $q$ and some associated, potentially long context $C = [c_1,c_2,…,c_m]$ and returns some <code class="language-plaintext highlighter-rouge">str</code> output. The primary difference is that we provide the model a tool call $RLM_M(\hat{q}, \hat{C})$, which spawns an isolated sub-RLM instance using a new query $\hat{q}$ and a transformed version of the context $\hat{C}$ with its own isolated environment $\hat{\mathcal{E}}$; eventually, the final output of this recursive callee is fed back into the environment of the original caller.</p>
+
+  <p>The environment $\mathcal{E}$ abstractly determines the control flow of how the language model $M$ is prompted, queried, and handled to provide a final output. In this paper, we specifically explore the use of a Python REPL environment that stores the input context $C$ as a variable in memory. This specific choice of environment enables the language model to <strong>peek at</strong>, <strong>partition</strong>, <strong>transform</strong>, and <strong>map</strong> over the input context and use recursive LMs to answer sub-queries about this context. Unlike prior agentic methods that rigidly define these workflow patterns, RLMs defer these decisions entirely to the language model. Finally, we note that particular choices of environments $\mathcal{E}$ are flexible and are a generalization of a base model call: the simplest possible environment $\mathcal{E}_0$ queries the model $M$ with input query and context $q, C$ and returns the model output as the final answer.</p>
 
 </details>
 
@@ -963,7 +938,7 @@ The environment $\mathcal{E}$ abstractly determines the control flow of how the 
 
 <p><strong>Setup.</strong> The <code class="language-plaintext highlighter-rouge">trec_coarse</code> split consists of 6 different types of queries to answer distributional queries about a giant list of “question” entries. For example, one question looks like:</p>
 
-<div class="code-box" style="border: 1px solid #ccc; border-radius: 6px; background: #f8f8f8; padding: 15px 20px; margin: 18px 0; font-size: 97%; overflow-x: auto;">
+<div class="code-box">
 <code>For the following question, only consider the subset of instances that are associated with user IDs 67144, 53321, 38876, 59219, 18145, 64957, 32617, 55177, 91019, 53985, 84171, 82372, 12053, 33813, 82982, 25063, 41219, 90374, 83707, 59594. Among instances associated with these users, how many data points should be classified as label 'entity'? Give your final answer in the form 'Answer: number'.</code>
 </div>
 
@@ -989,19 +964,15 @@ The environment $\mathcal{E}$ abstractly determines the control flow of how the 
 <p><strong>Results.</strong> We focus explicitly on questions with contexts over 128k tokens (~100 queries), and we track both the performance on the benchmark, as well as the overall API cost of each query. In all of the following results (Figure <strong>4a,b</strong>), <strong>the entire input fits in the context window of GPT-5 / GPT-5-mini</strong> — i.e., incorrect predictions are never due to truncation or context window size limitations:</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/oolong-132k.png" style="width:90%; margin-bottom: 10px" alt="API" />
-</center>
-    <figcaption style="width:90%; margin:auto"><strong>Figure 4a.</strong> We report the overall score for each method on the `trec_coarse` dataset of the OOLONG benchmark for queries that have a context length of 132k tokens. We compare performance to GPT-5. RLM(GPT-5-mini) outperforms GPT-5 by over <strong>34 points (~114% increase)</strong>, and is nearly as cheap per query (we found that the median query is cheaper due to some outlier, expensive queries).</figcaption>
+  <img src="/assets/img/rlm/oolong-132k.png" alt="API" />
+  <figcaption><strong>Figure 4a.</strong> We report the overall score for each method on the <code>trec_coarse</code> dataset of the OOLONG benchmark for queries that have a context length of 132k tokens. We compare performance to GPT-5. RLM(GPT-5-mini) outperforms GPT-5 by over <strong>34 points (~114% increase)</strong>, and is nearly as cheap per query (we found that the median query is cheaper due to some outlier, expensive queries).</figcaption>
 </figure>
 
 <p>It turns out actually that <strong>RLM(GPT-5-<u>mini</u>)</strong> outperforms <strong>GPT-5</strong> and <strong>GPT-5-mini</strong> by <strong>&gt;33%</strong><span style="color:#388e3c;">↑</span> raw score (over double the performance) while maintaining roughly the same total model API cost as <strong>GPT-5</strong> per query! When ablating recursion, we find that RLM performance degrades by ~10%, likely due to many questions requiring the model to answer semantic questions about the data (e.g. label each question). We see in <strong>Figure 4b</strong> that these gains roughly transfer when we double the size of the context to ~263k tokens as well, although with some performance degradation!</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/oolong-256k.png" style="width:90%; margin-bottom: 10px" alt="API" />
-</center>
-    <figcaption style="width:90%; margin:auto"><strong>Figure 4b.</strong> We report the overall score for each method on the trec_coarse dataset of the OOLONG benchmark for queries that have a context length of 263k tokens, nearly the limit for GPT-5/GPT-5-mini. We compare performance to GPT-5. RLM(GPT-5-mini) outperforms GPT-5 by over <strong>15 points (~49% increase)</strong>, and is cheaper per query on average.</figcaption>
+  <img src="/assets/img/rlm/oolong-256k.png" alt="API" />
+  <figcaption><strong>Figure 4b.</strong> We report the overall score for each method on the trec_coarse dataset of the OOLONG benchmark for queries that have a context length of 263k tokens, nearly the limit for GPT-5/GPT-5-mini. We compare performance to GPT-5. RLM(GPT-5-mini) outperforms GPT-5 by over <strong>15 points (~49% increase)</strong>, and is cheaper per query on average.</figcaption>
 </figure>
 
 <p>Notably, the performance of <strong>GPT-5-mini</strong> drops while <strong>GPT-5</strong> does not, which indicates that context rot is more severe for GPT-5-mini. We additionally noticed that the performance drop for the RLM approaches occurs for <strong><em>counting</em></strong> problems, where it makes more errors when the context length increases — for <strong>GPT-5</strong>, it already got most of these questions incorrect in the 132k context case, which explains why its performance is roughly preserved. Finally, while the <strong>ReAct + GPT-5 + BM25</strong> baseline doesn’t make much sense in this setting, we provide it to show retrieval is difficult here while <strong>RLM</strong> is the more appropriate method.</p>
@@ -1032,10 +1003,8 @@ The environment $\mathcal{E}$ abstractly determines the control flow of how the 
 <p><strong>Results.</strong> We want to emphasize that these preliminary results are not over the entire BrowseComp-Plus dataset, and only a small subset. We report the performance over 20 randomly sampled queries on BrowseComp-Plus when given 10, 50, 100, and 1000 documents in context in <strong>Figure 5.</strong> We always include the gold / evidence document documents in the corpus, as well as the hard-mined negatives if available.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/browsecomp-plus.png" style="width:95%; margin-bottom: 10px" alt="API" />
-</center>
-    <figcaption style="width:95%; margin:auto"><strong>Figure 5.</strong> We plot the performance and API cost per answer of various methods on 20 random queries in BrowseComp-Plus given increasing numbers of documents in context. Only the iterative methods (RLM, ReAct) maintain reasonable performance at 100+ documents.</figcaption>
+  <img src="/assets/img/rlm/browsecomp-plus.png" alt="API" />
+  <figcaption><strong>Figure 5.</strong> We plot the performance and API cost per answer of various methods on 20 random queries in BrowseComp-Plus given increasing numbers of documents in context. Only the iterative methods (RLM, ReAct) maintain reasonable performance at 100+ documents.</figcaption>
 </figure>
 
 <p>There are a few things to observe here — notably, <code class="language-plaintext highlighter-rouge">RLM(GPT-5)</code> is the only model / agent able to achieve and maintain perfect performance at the 1000 document scale, with the ablation (no recursion) able to similarly achieve 90%. The base <code class="language-plaintext highlighter-rouge">GPT-5</code> model approaches, regardless of how they are conditioned, show clear signs of performance dropoff as the number of documents increase. Unlike OOLONG <d-cite key="bertsch2026oolong"></d-cite>, all approaches are able to solve the task when given a sufficiently small context window (10 documents), making this a problem of finding the right information rather than handling complicated queries. Furthermore, the cost per query of <code class="language-plaintext highlighter-rouge">RLM(GPT-5)</code> scales reasonably as a function of the context length!</p>
@@ -1049,9 +1018,7 @@ The environment $\mathcal{E}$ abstractly determines the control flow of how the 
 <p>A strong benefit of the RLM framework is the ability to roughly interpret what it is doing and how it comes to its final answer. We vibe-coded a simple visualizer to peer into the trajectory of an RLM, giving us several interesting examples to share about what the RLM is doing!</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/1.png" style="width:95%; margin-bottom: 10px" alt="API" />
-</center>
+  <img src="/assets/img/rlm/1.png" alt="API" />
 </figure>
 
 <p><strong>Strategies that have emerged that the RLM will attempt.</strong> At the level of the RLM layer, we can completely interpret how the LM chooses to interact with the context. Note that in every case, the root LM starts only with the query and an indication that the context exists in a variable in a REPL environment that it can interact with.</p>
@@ -1059,92 +1026,81 @@ The environment $\mathcal{E}$ abstractly determines the control flow of how the 
 <p><strong>Peeking</strong>. At the start of the RLM loop, the root LM does not see the context at all — it only knows its size. Similar to how a programmer will peek at a few entries when analyzing a dataset, the LM can peek at its context to observe any structure. In the example below on OOLONG, the outer LM grabs the first 2000 characters of the context.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/2.png" style="width:95%; margin-bottom: 10px" alt="API" />
-</center>
+  <img src="/assets/img/rlm/2.png" alt="API" />
 </figure>
 
 <p><strong>Grepping.</strong> To reduce the search space of its context, rather than using semantic retrieval tools, the RLM with REPL can look for keywords or regex patterns to narrow down lines of interest. In the example below, the RLM looks for lines with questions and IDs.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/3.png" style="width:95%; margin-bottom: 10px" alt="API" />
-</center>
+  <img src="/assets/img/rlm/3.png" alt="API" />
 </figure>
 
 <p><strong>Partition + Map.</strong> There are many cases where the model cannot directly grep or retrieve information due to some semantic equivalence of what it is looking for. A common pattern the RLM will perform is to chunk up the context into smaller sizes, and run several recursive LM calls to extract an answer or perform this semantic mapping. In the example below on OOLONG, the root LM asks the recursive LMs to label each question and use these labels to answer the original query.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/4.png" style="width:95%; margin-bottom: 10px" alt="API" />
-</center>
+  <img src="/assets/img/rlm/4.png" alt="API" />
 </figure>
 
 <p><strong>Summarization.</strong> RLMs are a natural generalization of summarization-based strategies commonly used for managing the context window of LMs. RLMs commonly summarize information over subsets of the context for the outer LM to make decisions.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/5.png" style="width:95%; margin-bottom: 10px" alt="API" />
-</center>
+  <img src="/assets/img/rlm/5.png" alt="API" />
 </figure>
 
 <p><strong>Long-input, long-output</strong>. A particularly interesting and expensive case where LMs fail is in tasks that require long output generations. For example, you might give ChatGPT your list of papers and ask it to generate the BibTeX for all of them. Similar to huge multiplication problems, some people may argue that a model should not be expected to solve these programmatic tasks flawlessly — in these instances, RLMs with REPL environments should one-shot these tasks! An example is the <a href="https://abanteai.github.io/LoCoDiff-bench/"><strong>LoCoDiff</strong></a> <d-cite key="LoCoDiffBench2025"></d-cite> benchmark, where language models are tasked with tracking a long <code class="language-plaintext highlighter-rouge">git diff</code> history from start to finish, and outputting the result of this history given the initial file. For histories longer than 75k tokens, GPT-5 can’t even solve 10% of the histories! An example of what the model is given (as provided on the project website) is as follows:</p>
 
-<d-code block="" language="python" style="font-size:0.7em">
-&gt; git log -p \
-    --cc \
+<div class="language-diff highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gi">&gt; git log -p \
+</span>    --cc \
     --reverse \
     --topo-order \
     -- shopping_list.txt
  
  
-commit 008db723cd371b87c8b1e3df08cec4b4672e581b
+<span class="p">commit 008db723cd371b87c8b1e3df08cec4b4672e581b
 Author: Example User 
 Date:   Wed May 7 21:12:52 2025 +0000
- 
+</span> 
     Initial shopping list
  
-diff --git a/shopping_list.txt b/shopping_list.txt
-new file mode 100644
-index 0000000..868d98c
---- /dev/null
-+++ b/shopping_list.txt
-@@ -0,0 +1,6 @@
-+# shopping_list.txt
+<span class="gh">diff --git a/shopping_list.txt b/shopping_list.txt
+</span><span class="p">new file mode 100644
+</span><span class="gh">index 0000000..868d98c
+</span><span class="gd">--- /dev/null
+</span><span class="gi">+++ b/shopping_list.txt
+</span><span class="p">@@ -0,0 +1,6 @@</span>
+<span class="gi">+# shopping_list.txt
 +apples
 +milk
 +bread
 +eggs
 +coffee
- 
-commit b6d826ab1b332fe4ca1dc8f67a00f220a8469e48
+</span> 
+<span class="p">commit b6d826ab1b332fe4ca1dc8f67a00f220a8469e48
 Author: Example User 
 Date:   Wed May 7 21:12:52 2025 +0000
- 
+</span> 
     Change apples to oranges and add cheese
  
-diff --git a/shopping_list.txt b/shopping_list.txt
+<span class="gh">diff --git a/shopping_list.txt b/shopping_list.txt
 index 868d98c..7c335bb 100644
---- a/shopping_list.txt
-+++ b/shopping_list.txt
-@@ -1,6 +1,7 @@
+</span><span class="gd">--- a/shopping_list.txt
+</span><span class="gi">+++ b/shopping_list.txt
+</span><span class="p">@@ -1,6 +1,7 @@</span>
  # shopping_list.txt
--apples
-+oranges
- milk
+<span class="gd">-apples
+</span><span class="gi">+oranges
+</span> milk
  bread
  eggs
  coffee
-+cheese
-...
-</d-code>
+<span class="gi">+cheese
+</span>...
+</code></pre></div></div>
 
 <p>We tried <strong>RLM(GPT-5)</strong> to probe what would happen, and found in some instances that it chooses to one-shot the task by programmatically processing the sequence of diffs! There are many benchmark-able abilities of LMs to perform programmatic tasks (e.g. huge multiplication, diff tracking, etc.), but RLMs offer a framework for avoiding the need for such abilities altogether.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/6.png" style="width:95%; margin-bottom: 10px" alt="API" />
-</center>
+  <img src="/assets/img/rlm/6.png" alt="API" />
 </figure>
 
 <p><strong>More patterns…?</strong> We anticipate that a lot more patterns will emerge over time when 1) models get better and 2) models are trained / fine-tuned to work this way. An underexplored area of this work is how <em>efficient</em> a language model can get with how it chooses to interact with the REPL environment, and we believe all of these objectives (e.g. speed, efficiency, performance, etc.) can be optimized as scalar rewards.</p>
@@ -1160,7 +1116,7 @@ index 868d98c..7c335bb 100644
 
 <h2 id="what-were-thinking-now--for-the-future">What We’re Thinking Now &amp; for the Future.</h2>
 
-<p>Long-context capabilities in language models used to be a model architecture problem (think ALiBi, YaRN, etc.). Then the community claimed it was a systems problem because “attention is quadratic”, but it turned out actually that our MoE layers were the bottleneck. It now has become somewhat of a combination of the two, mixed with the fact that longer and longer contexts do not fall well within the training distributions of our LMs.</p>
+<p>Long-context capabilities in language models used to be a model architecture problem (think <a href="https://arxiv.org/abs/2108.12409">ALiBi</a>, <a href="https://arxiv.org/abs/2309.00071">YaRN</a>, etc.). Then the community claimed it was a systems problem because “attention is quadratic”, but it turned out actually that our MoE layers were the bottleneck. It now has become somewhat of a combination of the two, mixed with the fact that longer and longer contexts do not fall well within the training distributions of our LMs.</p>
 
 <p><strong>Do we have to solve context rot?</strong> There are several reasonable explanations for “context rot”; to me, the most plausible is that longer sequences are out of distribution for model training distributions due to lack of natural occurrence and higher entropy of long sequences. The goal of RLMs has been to propose a framework for issuing LM calls without ever needing to directly solve this problem — while the idea was initially just a framework, we were very surprised with the strong results on modern LMs, and are optimistic that they will continue to scale well.</p>
 
@@ -1172,7 +1128,7 @@ index 868d98c..7c335bb 100644
 
 <p>As a lasting word, RLMs are a fundamentally different bet than modern agents. Agents are designed based on human / expert intuition on how to break down a problem to be digestible for an LM. RLMs are designed based on the principle that fundamentally, LMs should decide how to break down a problem to be digestible for an LM. I personally have no idea what will work in the end, but I’m excited to see where this idea goes!</p>
 
-<p style="text-align: left; margin-left: 40px;">--az</p>
+<p style="padding-left: 40px;">--az</p>
 
 <h2 id="acknowledgements">Acknowledgements</h2>
 

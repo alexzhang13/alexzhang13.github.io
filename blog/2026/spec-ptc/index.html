@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <!-- Metadata, OpenGraph and Schema.org -->
@@ -173,7 +173,7 @@
 
   <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%AB%A1&lt;/text&gt;&lt;/svg&gt;">
 
-<link rel="stylesheet" href="/assets/css/main.css?839decd38cc409c1f344173ba2f974c5">
+<link rel="stylesheet" href="/assets/css/main.css?1260d54b73b18e42d4598b5ffcb2f004">
 <link rel="canonical" href="https://alexzhang13.github.io/blog/2026/spec-ptc/">
 
 <!-- Dark Mode -->
@@ -190,33 +190,10 @@
 
 
 
-    
-      <!-- Medium Zoom JS -->
-      <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
-      <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
-    
-    <!-- jQuery -->
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-
-    
-  
-    <!-- MathJax -->
-    <script type="text/javascript">
-      window.MathJax = {
-        tex: {
-          tags: 'ams',
-        },
-      };
-    </script>
-    <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
-    <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
-  
-
-
-    <!-- Distill js -->
-    <script src="/assets/js/distillpub/template.v2.js"></script>
-    <script src="/assets/js/distillpub/transforms.v2.js"></script>
-    <script src="/assets/js/distillpub/overrides.js"></script>
+    <!-- Article typefaces: Inter for headings and labels, Source Serif 4 for the text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;display=swap">
     
       <!-- Page/Post style -->
       <style type="text/css">
@@ -229,15 +206,7 @@
   --sp-amber-soft: rgba(180, 83, 9, 0.10);
   --sp-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sp-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  margin: 2rem 0;
-  width: 100%;
-  max-width: 100%;
-} /* Distill sets `d-article div { grid-column: 3 / -3 }`, which pulls nested
-   teaser panels into the article grid and stacks them full-width (clipping
-   the side-by-side layout). Reset placement inside the figure. */
-#sptc-teaser div, #sptc-teaser span, #sptc-teaser svg, #sptc-teaser button, #sptc-teaser input {
-  grid-column: auto !important;
-  grid-row: auto !important;
+  margin-block: 2rem;
 } html[data-theme="dark"] #sptc-teaser {
   --sp-bg: #0b0f14; --sp-panel: #11161d; --sp-panel-2: #0e1319; --sp-line: #2a313a;
   --sp-text: #e8edf3; --sp-dim: #77808c; --sp-faint: #4d5661;
@@ -296,17 +265,7 @@
 } #sptc-teaser .teaser-controls button:hover { filter: brightness(0.96); } html[data-theme="dark"] #sptc-teaser .teaser-controls button:hover { filter: brightness(1.15); } #sptc-teaser .teaser-controls button:focus-visible { outline: 2px solid var(--sp-spec); outline-offset: 2px; } #sptc-teaser .teaser-controls input[type="range"] { flex: 1; accent-color: var(--sp-spec); min-width: 160px; } #sptc-teaser .teaser-controls .readout {
   flex: none; width: 84px; text-align: right;
   font: 600 12.5px/1 var(--sp-mono); color: var(--sp-text);
-} #sptc-teaser figcaption { margin-top: 12px; } d-article > .sptc-video {
-  grid-column-start: 3 !important;
-  grid-column-end: -3 !important;
-  min-width: 0 !important;
-  width: auto !important;
-  max-width: none !important;
-  margin: 1.5rem 0;
-  justify-self: stretch;
-} .sptc-video .caption {
-  margin-top: 12px;
-} .sptc-video-frame {
+} #sptc-teaser figcaption { margin-top: 12px; } .sptc-video-frame {
   position: relative;
   width: 100%;
   min-width: 0;
@@ -323,49 +282,7 @@
     
   </head>
 
-  <body class="fixed-top-nav sticky-bottom-footer">
-    <!--
-      Keep d-front-matter inside <body>. If it sits between </head> and <body>,
-      HTML parsers invent an empty <body> and drop fixed-top-nav / sticky-bottom-footer.
-    -->
-    <d-front-matter>
-      <script async type="text/json">
-        {
-              "title": "Speculative Programmatic Tool Calling",
-              "description": "Speculative programmatic tool calling is a class of techniques for overlapping tool call computation with the code being generated by a harness.",
-              "published": "August 24, 2026",
-              "authors": [
-                
-                {
-                  "author": "Alex Zhang",
-                  "authorURL": "",
-                  "affiliations": [
-                    {
-                      "name": "MIT CSAIL",
-                      "url": ""
-                    }
-                  ]
-                }
-                
-              ],
-              "katex": {
-                "delimiters": [
-                  {
-                    "left": "$",
-                    "right": "$",
-                    "display": false
-                  },
-                  {
-                    "left": "$$",
-                    "right": "$$",
-                    "display": true
-                  }
-                ]
-              }
-            }
-      </script>
-    </d-front-matter>
-
+  <body class="article-layout fixed-top-nav sticky-bottom-footer">
     <!-- Header -->
     <header>
   <!-- Nav Bar -->
@@ -518,34 +435,154 @@
 </header>
 
 
-    <!-- Content -->
-    <div class="post distill">
-      <d-title>
-        <h1>Speculative Programmatic Tool Calling</h1>
-        <p>Speculative programmatic tool calling is a class of techniques for overlapping tool call computation with the code being generated by a harness.</p>
-      </d-title>
-      
-        <d-byline>
-          <div class="byline grid">
-            <div class="authors-affiliations grid">
-              <h3>Authors</h3>
-              <h3>Affiliations</h3>
-              
-                <p class="author"><span class="name">Alex Zhang</span></p>
-                <p class="affiliation">MIT CSAIL</p>
-              
-            </div>
-            <div>
-              <h3>Published</h3>
-              <p><time datetime="2026-08-24T00:00:00+00:00">August 24, 2026</time></p>
-            </div>
-          </div>
-        </d-byline>
-      
+    
+    
+    
 
-      <d-article>
+    <!-- Content -->
+    <main class="article-page">
+      <header class="article-header">
+        <h1>Speculative Programmatic Tool Calling</h1>
         
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+          <p>Speculative programmatic tool calling is a class of techniques for overlapping tool call computation with the code being generated by a harness.</p>
+        
+        
+          <ul class="article-authors" aria-label="Authors">
+            
+              <li>
+                
+                  <a href="/">Alex Zhang</a>
+                
+              </li>
+            
+          </ul>
+        
+      </header>
+
+      <div class="article-columns">
+        <aside class="article-meta" aria-label="About this post">
+          <dl>
+            <div>
+              <dt>Published</dt>
+              <dd>
+                <time datetime="2026-08-24T00:00:00+00:00">Aug 24, 2026</time>
+              </dd>
+            </div>
+            
+              <div>
+                <dt>
+                  Author
+                </dt>
+                <dd>
+                  <ul>
+                    
+                      <li>
+                        
+                          <a href="/">Alex Zhang</a>
+                        
+                      </li>
+                    
+                  </ul>
+                </dd>
+              </div>
+            
+            
+              <div>
+                <dt>
+                  Affiliation
+                </dt>
+                <dd>
+                  <ul>
+                    
+                      <li>MIT CSAIL</li>
+                    
+                  </ul>
+                </dd>
+              </div>
+            
+            
+              <div>
+                <dt>Links</dt>
+                <dd>
+                  <ul>
+                    
+                      <li>
+                        <a href="https://github.com/alexzhang13/spec-ptc" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>
+                              <span>GitHub</span></a>
+                      </li>
+                    
+                      <li>
+                        <a href="https://x.com/a1zhang/status/2091938825580716079" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                              <span>X</span></a>
+                      </li>
+                    
+                  </ul>
+                </dd>
+              </div>
+            
+          </dl>
+        </aside>
+
+        
+          <nav class="article-toc" aria-label="Table of contents">
+            <ol>
+              
+                <li>
+                  <a href="#some-comparison-numbers-on-rlms">
+                    <span class="article-toc-number" aria-hidden="true">01</span>
+                    <span>Some Comparison Numbers on RLMs</span>
+                  </a>
+                  
+                </li>
+              
+                <li>
+                  <a href="#designing-speculative-ptc-methods">
+                    <span class="article-toc-number" aria-hidden="true">02</span>
+                    <span>Designing Speculative PTC Methods</span>
+                  </a>
+                  
+                </li>
+              
+                <li>
+                  <a href="#what-you-can-speculate-and-run-ahead-of-time">
+                    <span class="article-toc-number" aria-hidden="true">03</span>
+                    <span>What you can speculate and “run” ahead-of-time</span>
+                  </a>
+                  
+                    <div class="article-toc-children">
+                      <ol>
+                        
+                          <li>
+                            <a href="#speculation-overhead-for-ptc">Speculation Overhead for PTC</a>
+                          </li>
+                        
+                      </ol>
+                    </div>
+                  
+                </li>
+              
+                <li>
+                  <a href="#related-ideas">
+                    <span class="article-toc-number" aria-hidden="true">04</span>
+                    <span>Related Ideas</span>
+                  </a>
+                  
+                </li>
+              
+                <li>
+                  <a href="#ending-note">
+                    <span class="article-toc-number" aria-hidden="true">05</span>
+                    <span>Ending Note</span>
+                  </a>
+                  
+                </li>
+              
+            </ol>
+          </nav>
+        
+
+        <article class="article-body">
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
 
 <figure id="sptc-teaser">
   <div class="teaser">
@@ -641,7 +678,7 @@
   program runs its seven calls one at a time, after decode.</figcaption> -->
 </figure>
 
-<script src="/assets/js/sptc-teaser.js?4a6c3a09d7b505cdc2cced4a9e169cfd"></script>
+<script src="/assets/js/sptc-teaser.js?40c51f65acb94892a5d6ee451020b2cd"></script>
 
 <p>The associated code is here: <a href="https://github.com/alexzhang13/spec-ptc" rel="external nofollow noopener" target="_blank">https://github.com/alexzhang13/spec-ptc</a></p>
 
@@ -649,11 +686,11 @@
 
 <p>Inspired by <a href="https://en.wikipedia.org/wiki/Speculative_execution" rel="external nofollow noopener" target="_blank">speculative execution</a> in CPUs and <a href="https://arxiv.org/abs/2211.17192" rel="external nofollow noopener" target="_blank">speculative decoding</a> in LLMs, a relatively simple and useful trick I’m proposing in harness design is <strong>speculative programmatic tool calling</strong> (<strong>sPTC</strong>), in which we speculate and pre-launch tool calls from partially generated REPL calls as the harness is still generating tokens, rather than waiting for it to finish the entire generation. In particular, this is mostly useful when the tool of interest is a sub-LLM or sub-agent call, such as in the RLM. If the fully generated REPL actually ends up calling these tools, they immediately return with their cached outputs from the speculated call.</p>
 
-<div class="sptc-video">
+<figure class="sptc-video">
   <div class="sptc-video-frame teaser">
     <iframe title="Speculative programmatic tool calling teaser" src="/assets/video/player.html?src=teaser.mp4" allow="autoplay"></iframe>
   </div>
-</div>
+</figure>
 
 <p>A key observation is that LLM tools, such as sub-agents or search APIs, are often high-latency and are usually the bottleneck in harnesses that rely on code execution as actions. Furthermore, the actual generation of the main context is often also a significant latency bottleneck that blocks intermediate calls from happening.</p>
 
@@ -666,12 +703,12 @@
 <strong>Acting as a JIT compiler over REPL calls.</strong> Even without streaming enabled, an obvious optimization is that many REPL programs contain blocking tool calls that aren’t actually blocking — e.g. two independent sub-agent calls that the code does not write as asynchronous, can still be run in parallel. <strong>sPTC</strong> acts as a <em>really naive</em> JIT compiler to prevent such cases, and likely can be improved further across languages and REPL designs.</li>
 </ol>
 
-<div class="sptc-video">
+<figure class="sptc-video">
   <div class="sptc-video-frame comparison">
     <iframe title="Side-by-side speculation examples" src="/assets/video/player.html?src=comparison.mp4" allow="autoplay"></iframe>
   </div>
-  <p class="caption">Side-by-side example of sub-agents with string literal inputs, sub-agents with variable dependencies, and loops over sub-agents with variable dependencies being speculated and overlapped with the main context generation.</p>
-</div>
+  <figcaption>Side-by-side example of sub-agents with string literal inputs, sub-agents with variable dependencies, and loops over sub-agents with variable dependencies being speculated and overlapped with the main context generation.</figcaption>
+</figure>
 
 <p>On locally running LLMs running one or a few chat instances at a time, your inference engine is often highly memory-bound from decoding just the main context, and speculation can help increase the arithmetic intensity. For high-volume serving systems (e.g. if you’re using a frontier lab or model router API), batched requests are abstracted away to various, likely disjoint serving engines, so the gain is purely from either overlapping computation with the main context, or overlapping execution time with a slow REPL call.</p>
 
@@ -684,9 +721,7 @@
 <p>We run below on <a href="https://arxiv.org/abs/2511.02817" rel="external nofollow noopener" target="_blank">OOLONG (trec-coarse, 132k)</a> and <a href="https://huggingface.co/datasets/mit-oasys/oolong-pairs" rel="external nofollow noopener" target="_blank">OOLONG-Pairs (32k)</a> from the original paper, with a node of 8xH100 80B running a vLLM server. We tested two cases with <code class="language-plaintext highlighter-rouge">Qwen3-30B-A3B-Instruct-0527</code>, one with the standard temperature=0.7 and one with temperature=0.0 to control the variance of these RLM runs, whose speed is highly dependent on the trajectory it takes. We run each experiment 5 times. We report the average number of sub-calls and turns to give a relative sense for what each model is doing as well, and report across a setting where we have 4 concurrent runs, and 8 concurrent runs over the same serving engine.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/spec-plot.png" style="width:100%; margin-bottom: 10px" alt="Speculative PTC vs. Base RLM on OOLONG and OOLONG-Pairs">
-</center>
+  <img src="/assets/img/spec-plot.png" alt="Speculative PTC vs. Base RLM on OOLONG and OOLONG-Pairs">
 </figure>
 
 <p>The speed-ups for the RLM are generally on the order of 1-1.2x. We also tested a more “deterministic” suite of LM programs where we’d observe hypothetical or realistic runtime speed-ups in the codebase, but we omit them here because they are too specific.</p>
@@ -799,7 +834,7 @@ c = llm_query("Summarize: " + a)  # speculated after a
 
 <p>Speculative algorithms at the level of LLM decoding (i.e. the streamed outputs) have been explored a little bit for the older tool-calling designs, although not extensively. The likely case is that for standard tool-calling, these techniques were not that useful or the overhead was not worth the marginal latency improvements.</p>
 
-<p><a href="https://arxiv.org/abs/2406.00059" rel="external nofollow noopener" target="_blank">Conveyor (Xu et al., 2024)</a><d-cite key="xu2024conveyorefficienttoolawarellm"></d-cite> allows users to define partial execution opportunities such as a line of code, which are parsed during decoding. In <a href="https://arxiv.org/abs/2605.13360" rel="external nofollow noopener" target="_blank">Speculative Interaction Agents (Hooper et al., 2026)</a><d-cite key="hooper2026speculativeinteractionagentsbuilding"></d-cite>, they formally define the system proposed in Conveyor as <em>speculative tool calling</em>, which mainly reduces time-to-first-token (TTFT) by overlapping long thinking chains of more modern models with an invoked tool call. <a href="https://arxiv.org/abs/2605.15077" rel="external nofollow noopener" target="_blank">AsyncFC (Feng et al., 2026)</a><d-cite key="feng2026concurrencymodelchangesfuturebased"></d-cite> instead argues that tool calls are often implemented in a blocking way, and define a contract for future-based async wrappers around function calls; this however, has the risk of not being 1:1 with the original harness trajectory.</p>
+<p><a href="https://arxiv.org/abs/2406.00059" rel="external nofollow noopener" target="_blank">Conveyor (Xu et al., 2024)</a><span class="article-cite">[<a href="#xu2024conveyorefficienttoolawarellm">1</a>]</span> allows users to define partial execution opportunities such as a line of code, which are parsed during decoding. In <a href="https://arxiv.org/abs/2605.13360" rel="external nofollow noopener" target="_blank">Speculative Interaction Agents (Hooper et al., 2026)</a><span class="article-cite">[<a href="#hooper2026speculativeinteractionagentsbuilding">2</a>]</span>, they formally define the system proposed in Conveyor as <em>speculative tool calling</em>, which mainly reduces time-to-first-token (TTFT) by overlapping long thinking chains of more modern models with an invoked tool call. <a href="https://arxiv.org/abs/2605.15077" rel="external nofollow noopener" target="_blank">AsyncFC (Feng et al., 2026)</a><span class="article-cite">[<a href="#feng2026concurrencymodelchangesfuturebased">3</a>]</span> instead argues that tool calls are often implemented in a blocking way, and define a contract for future-based async wrappers around function calls; this however, has the risk of not being 1:1 with the original harness trajectory.</p>
 
 <p>In the case of sPTC, the reason I’d argue that adding speculation to tools in a more complex program is significantly more useful is because of the unknown runtime of the program itself. For standard tool calling, by the time the LLM has finished generating enough tokens to fully specify the tool call, there likely is not many more tokens left to generate. There are a lot more considerations in the PTC case over what you actually speculate and how, because code execution makes the actual tool call patterns significantly more complicated, leaving more room for overlap.</p>
 
@@ -825,31 +860,25 @@ c = llm_query("Summarize: " + a)  # speculated after a
 }
 </pre></div>
 
-      </d-article>
-
-      <d-appendix>
-        <d-footnote-list></d-footnote-list>
-        <d-citation-list distill-prerendered>
-          <h3 id="references">References</h3>
-<ol class="references" id="references-list">
+          
+            <section class="article-references">
+              <h2 id="references">References</h2>
+              <ol class="references" id="references-list">
 <li>
-<span id="xu2024conveyorefficienttoolawarellm">Xu, Y., Kong, X., Chen, T., &amp; Zhuo, D. (2024). <i>Conveyor: Efficient Tool-aware LLM Serving with Tool Partial Execution</i>. https://arxiv.org/abs/2406.00059</span>
+<span id="xu2024conveyorefficienttoolawarellm">Xu, Y., Kong, X., Chen, T., &amp; Zhuo, D. (2024). <i>Conveyor: Efficient Tool-aware LLM Serving with Tool Partial Execution</i>. <a href="https://arxiv.org/abs/2406.00059" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2406.00059</a></span>
 </li>
 <li>
-<span id="hooper2026speculativeinteractionagentsbuilding">Hooper, C., Kang, M., Moon, S., Lee, N., Wen, E., Wawrzynek, J., Mahoney, M. W., Shao, Y. S., Gholami, A., &amp; Keutzer, K. (2026). <i>Speculative Interaction Agents: Building Real-Time Agents with Asynchronous I/O and Speculative Tool Calling</i>. https://arxiv.org/abs/2605.13360</span>
+<span id="hooper2026speculativeinteractionagentsbuilding">Hooper, C., Kang, M., Moon, S., Lee, N., Wen, E., Wawrzynek, J., Mahoney, M. W., Shao, Y. S., Gholami, A., &amp; Keutzer, K. (2026). <i>Speculative Interaction Agents: Building Real-Time Agents with Asynchronous I/O and Speculative Tool Calling</i>. <a href="https://arxiv.org/abs/2605.13360" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2605.13360</a></span>
 </li>
 <li>
-<span id="feng2026concurrencymodelchangesfuturebased">Feng, G., Mao, H., Dutta, P., &amp; Gonzalez, J. E. (2026). <i>Concurrency without Model Changes: Future-based Asynchronous Function Calling for LLMs</i>. https://arxiv.org/abs/2605.15077</span>
+<span id="feng2026concurrencymodelchangesfuturebased">Feng, G., Mao, H., Dutta, P., &amp; Gonzalez, J. E. (2026). <i>Concurrency without Model Changes: Future-based Asynchronous Function Calling for LLMs</i>. <a href="https://arxiv.org/abs/2605.15077" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2605.15077</a></span>
 </li>
 </ol>
-        </d-citation-list>
-      </d-appendix>
-
-      <d-bibliography src="/assets/bibliography/spec-ptc.bib"></d-bibliography>
-
-      
-      
-    </div>
+            </section>
+          
+        </article>
+      </div>
+    </main>
 
     <!-- Footer -->
     
@@ -867,10 +896,35 @@ c = llm_query("Summarize: " + a)  # speculated after a
   </footer>
 
 
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
     <!-- Bootsrap & MDB scripts -->
 <script src="/assets/js/bootstrap.bundle.min.js"></script>
 <!-- <script src="/assets/js/mdb.min.js"></script> -->
 <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+
+    
+  
+    <!-- MathJax -->
+    <script type="text/javascript">
+      window.MathJax = {
+        tex: {
+          tags: 'ams',
+          
+          
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true,
+          
+        },
+      };
+    </script>
+    <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
+  
+
 
     
   <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -974,8 +1028,253 @@ c = llm_query("Summarize: " + a)  # speculated after a
 
 
     
+  <script type="module" src="/assets/js/search/ninja-keys.min.js?601a2d3465e2a52bec38b600518d5f70"></script>
+  <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+  <script>
+    let searchTheme = determineComputedTheme();
+    const ninjaKeys = document.querySelector('ninja-keys');
+
+    if (searchTheme === 'dark') {
+      ninjaKeys.classList.add('dark');
+    } else {
+      ninjaKeys.classList.remove('dark');
+    }
+
+    const openSearchModal = () => {
+      // collapse navbarNav if expanded on mobile
+      const $navbarNav = $('#navbarNav');
+      if ($navbarNav.hasClass('show')) {
+        $navbarNav.collapse('hide');
+      }
+      ninjaKeys.open();
+    };
+  </script>
+  <script>
+    // get the ninja-keys element
+    const ninja = document.querySelector('ninja-keys');
+
+    // add the home and posts menu items
+    ninja.data = [{
+        id: "nav-about",
+        title: "about",
+        section: "Navigation",
+        handler: () => {
+          window.location.href = "/";
+        },
+      },{id: "nav-blog",
+              title: "blog",
+              description: "high-quality and concise technical posts",
+              section: "Navigation",
+              handler: () => {
+                window.location.href = "/blog/";
+              },
+            },{id: "nav-publications-and-pre-prints",
+              title: "publications and pre-prints",
+              description: "publications by categories in reversed chronological order. *,^ denotes equal author contribution.",
+              section: "Navigation",
+              handler: () => {
+                window.location.href = "/publications/";
+              },
+            },{id: "nav-misc",
+              title: "misc",
+              description: "Some other related projects and things I&#39;ve worked on in the past. Everything here is either a personal project or involvement unrelated to my research.",
+              section: "Navigation",
+              handler: () => {
+                window.location.href = "/misc/";
+              },
+            },{id: "nav-academics",
+              title: "academics",
+              description: "awards &amp; coursework I&#39;ve taken / TA&#39;d for",
+              section: "Navigation",
+              handler: () => {
+                window.location.href = "/academics/";
+              },
+            },{id: "post-can-alternate-bets-on-ai-progress-uncover-the-fundamental-structure-of-tasks",
+          
+            // TODO: fix the svg icon position for external posts
+            title: 'Can alternate bets on AI progress uncover the fundamental structure of “tasks?” <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          
+          description: "Whether we can describe how human-solvable tasks are structured, and how this informs bets on bridging symbolic algorithms and learned AI.",
+          section: "Posts",
+          handler: () => {
+            
+              window.open("https://csailmit.substack.com/p/can-alternate-bets-on-ai-progress", "_blank");
+            
+          },
+        },{id: "post-sparks-of-weight-space-programming-llms-can-natively-read-amp-write-neural-network-weights",
+          
+            // TODO: fix the svg icon position for external posts
+            title: 'Sparks of Weight-Space Programming: LLMs can natively read &amp; write neural network weights <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          
+          description: "Frontier LLMs can natively read and write neural network weights, past what we would expect from humans or conventional optimizers.",
+          section: "Posts",
+          handler: () => {
+            
+              window.open("https://rikiyat.github.io/blog/weight-space-programming/", "_blank");
+            
+          },
+        },{id: "post-language-model-quot-shape-quot",
+          
+            title: "Language Model &quot;Shape&quot;",
+          
+          description: "Some short musings on the shape of language models, e.g. what it means to design a language model around a harness, and not the other way around.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/shape/";
+            
+          },
+        },{id: "post-speculative-programmatic-tool-calling",
+          
+            title: "Speculative Programmatic Tool Calling",
+          
+          description: "Speculative programmatic tool calling is a class of techniques for overlapping tool call computation with the code being generated by a harness.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/spec-ptc/";
+            
+          },
+        },{id: "post-language-model-harnesses-are-compositional-generalizers",
+          
+            title: "Language model harnesses are compositional generalizers",
+          
+          description: "Harnesses can lead to compositional generalization: we observe a property in training RLMs, in which similarly structured tasks are viewed as isomorphic and all individual LM calls in the harness become in-distribution.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/harness/";
+            
+          },
+        },{id: "post-a-mini-exercise-on-the-mismanaged-geniuses-hypothesis-rlms-on-longcot",
+          
+            title: "A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)",
+          
+          description: "We study an example of the Mismanaged Geniuses Hypothesis at play on the LongCoT benchmark",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/longcot-rlm/";
+            
+          },
+        },{id: "post-the-mismanaged-geniuses-hypothesis",
+          
+            title: "The Mismanaged Geniuses Hypothesis",
+          
+          description: "We propose the mismanaged geniuses hypothesis, which posits that existing frontier language models are severely underutilized due to sub-optimal use of individual language model calls.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/mgh/";
+            
+          },
+        },{id: "post-language-models-will-be-scaffolds",
+          
+            title: "Language Models will be Scaffolds",
+          
+          description: "The language models we interact with in the near future will be what we call scaffolds today.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/scaffold/";
+            
+          },
+        },{id: "post-towards-automated-gpu-kernel-generation",
+          
+            // TODO: fix the svg icon position for external posts
+            title: 'Towards Automated GPU Kernel Generation <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          
+          description: "A one-year retrospective on KernelBench and progress toward automated GPU kernel generation.",
+          section: "Posts",
+          handler: () => {
+            
+              window.open("https://simonguo.tech/blog/2025-10-automated-gpu-kernels.html", "_blank");
+            
+          },
+        },{id: "post-recursive-language-models",
+          
+            title: "Recursive Language Models",
+          
+          description: "We propose Recursive Language Models (RLMs), an inference strategy where language models can decompose and recursively interact with input context of unbounded length through REPL environments.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2025/rlm/";
+            
+          },
+        },{id: "post-an-introspective-on-gpu-mode-s-trimul-competition",
+          
+            // TODO: fix the svg icon position for external posts
+            title: 'An Introspective on GPU MODE’s TriMul Competition <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          
+          description: "A short look at GPU MODE’s Triangle Multiplicative Update competition, why the kernel is hard, and what the winning submissions did.",
+          section: "Posts",
+          handler: () => {
+            
+              window.open("https://www.gpumode.com/news/triangle-multiplication-success", "_blank");
+            
+          },
+        },{id: "post-a-meticulous-guide-to-advances-in-deep-learning-efficiency-over-the-years",
+          
+            title: "A Meticulous Guide to Advances in Deep Learning Efficiency over the Years",
+          
+          description: "A very long and thorough guide how deep learning algorithms, hardware, libraries, compilers, and more have become more efficient.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2024/efficient-dl/";
+            
+          },
+        },{id: "post-the-annotated-kolmogorov-arnold-network-kan",
+          
+            title: "The Annotated Kolmogorov-Arnold Network (KAN)",
+          
+          description: "An annotated guide to the Kolmogorov-Arnold Network",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2024/annotated-kan/";
+            
+          },
+        },{id: "post-highlights-of-neurips-2023-from-reading-all-3584-abstracts",
+          
+            title: "Highlights of NeurIPS 2023 from Reading All 3584 Abstracts",
+          
+          description: "Just me reading through every paper abstract...",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2024/neurips2023/";
+            
+          },
+        },{id: "news-went-on-stage-with-lisa-su-ceo-of-amd-who-recognized-our-amd-gpu-programming-competition-and-announced-the-winners-picture-https-x-com-a1zhang-status-1933558754831999318",
+          title: 'Went on stage with Lisa Su, CEO of AMD, who recognized our AMD GPU programming competition and announced the winners! [[picture]](https://x.com/a1zhang/status/1933558754831999318).',
+          description: "",
+          section: "News",},{id: "news-started-as-a-researcher-at-vantai-https-www-vant-ai-under-the-wonderful-luca-naef-https-x-com-naefluca",
+          title: 'Started as a researcher at [VantAI](https://www.vant.ai/) under the wonderful [Luca Naef](https://x.com/naefluca)!',
+          description: "",
+          section: "News",},{id: "news-starting-a-research-internship-at-snapchat-focused-on-large-scale-recommendation-systems",
+          title: 'Starting a research internship at Snapchat focused on large-scale recommendation systems!',
+          description: "",
+          section: "News",},{id: "news-organized-and-went-on-ai-tigertrek-with-my-close-and-brilliant-friends-evan-dogariu-https-edogariu-github-io-michael-tang-https-michaeltang-xyz-and-jiatong-yu-https-www-cs-princeton-edu-jiatongy-we-visited-and-had-q-amp-a-39-s-at-openai-google-anthropic-redwood-research-stanford-hai-nuro-and-more",
+          title: 'Organized and went on AI TigerTrek with my close (and brilliant!) friends [Evan Dogariu](https://edogariu.github.io/), [Michael Tang](https://michaeltang.xyz/), and [Jiatong Yu](https://www.cs.princeton.edu/~jiatongy/)! We visited and had Q&amp;A&#39;s at OpenAI, Google, Anthropic, Redwood Research, Stanford HAI, Nuro, and more!',
+          description: "",
+          section: "News",},{id: "news-finished-my-internship-in-seattle-at-apple-infi-working-on-lms-in-siri",
+          title: 'Finished my internship in Seattle at Apple INFI working on LMs in Siri!',
+          description: "",
+          section: "News",},];
+  </script>
+
+
+    
+    
 
     <script src="/assets/js/sptc-code.js?b3974167040b3bad1d1b798631936045"></script>
 
+    
+      <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+    
+    <script defer src="/assets/js/article.js?ab1faf740fcd802eda85a5b25df3690a"></script>
+    <script src="/assets/js/shortcut-key.js"></script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <!-- Metadata, OpenGraph and Schema.org -->
@@ -177,7 +177,7 @@
 
   <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%AB%A1&lt;/text&gt;&lt;/svg&gt;">
 
-<link rel="stylesheet" href="/assets/css/main.css?839decd38cc409c1f344173ba2f974c5">
+<link rel="stylesheet" href="/assets/css/main.css?1260d54b73b18e42d4598b5ffcb2f004">
 <link rel="canonical" href="https://alexzhang13.github.io/blog/2025/rlm/">
 
 <!-- Dark Mode -->
@@ -194,33 +194,10 @@
 
 
 
-    
-      <!-- Medium Zoom JS -->
-      <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
-      <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
-    
-    <!-- jQuery -->
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-
-    
-  
-    <!-- MathJax -->
-    <script type="text/javascript">
-      window.MathJax = {
-        tex: {
-          tags: 'ams',
-        },
-      };
-    </script>
-    <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
-    <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
-  
-
-
-    <!-- Distill js -->
-    <script src="/assets/js/distillpub/template.v2.js"></script>
-    <script src="/assets/js/distillpub/transforms.v2.js"></script>
-    <script src="/assets/js/distillpub/overrides.js"></script>
+    <!-- Article typefaces: Inter for headings and labels, Source Serif 4 for the text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;display=swap">
     
       <!-- Page/Post style -->
       <style type="text/css">
@@ -242,60 +219,7 @@
     
   </head>
 
-  <body class="fixed-top-nav sticky-bottom-footer">
-    <!--
-      Keep d-front-matter inside <body>. If it sits between </head> and <body>,
-      HTML parsers invent an empty <body> and drop fixed-top-nav / sticky-bottom-footer.
-    -->
-    <d-front-matter>
-      <script async type="text/json">
-        {
-              "title": "Recursive Language Models",
-              "description": "We propose Recursive Language Models (RLMs), an inference strategy where language models can decompose and recursively interact with input context of unbounded length through REPL environments.",
-              "published": "October 15, 2025",
-              "authors": [
-                
-                {
-                  "author": "Alex Zhang",
-                  "authorURL": "",
-                  "affiliations": [
-                    {
-                      "name": "MIT CSAIL",
-                      "url": ""
-                    }
-                  ]
-                },
-                
-                {
-                  "author": "Omar Khattab",
-                  "authorURL": "",
-                  "affiliations": [
-                    {
-                      "name": "MIT CSAIL",
-                      "url": ""
-                    }
-                  ]
-                }
-                
-              ],
-              "katex": {
-                "delimiters": [
-                  {
-                    "left": "$",
-                    "right": "$",
-                    "display": false
-                  },
-                  {
-                    "left": "$$",
-                    "right": "$$",
-                    "display": true
-                  }
-                ]
-              }
-            }
-      </script>
-    </d-front-matter>
-
+  <body class="article-layout fixed-top-nav sticky-bottom-footer">
     <!-- Header -->
     <header>
   <!-- Nav Bar -->
@@ -448,37 +372,208 @@
 </header>
 
 
-    <!-- Content -->
-    <div class="post distill">
-      <d-title>
-        <h1>Recursive Language Models</h1>
-        <p>We propose Recursive Language Models (RLMs), an inference strategy where language models can decompose and recursively interact with input context of unbounded length through REPL environments.</p>
-      </d-title>
-      
-        <d-byline>
-          <div class="byline grid">
-            <div class="authors-affiliations grid">
-              <h3>Authors</h3>
-              <h3>Affiliations</h3>
-              
-                <p class="author"><span class="name">Alex Zhang</span></p>
-                <p class="affiliation">MIT CSAIL</p>
-              
-                <p class="author"><span class="name">Omar Khattab</span></p>
-                <p class="affiliation">MIT CSAIL</p>
-              
-            </div>
-            <div>
-              <h3>Published</h3>
-              <p><time datetime="2025-10-15T00:00:00+00:00">October 15, 2025</time></p>
-            </div>
-          </div>
-        </d-byline>
-      
+    
+    
+    
 
-      <d-article>
+    <!-- Content -->
+    <main class="article-page">
+      <header class="article-header">
+        <h1>Recursive Language Models</h1>
         
-        <p><em>The full paper has been accepted to NeurIPS 2026. Read here: <a href="https://www.alphaxiv.org/abs/2512.24601" rel="external nofollow noopener" target="_blank">https://www.alphaxiv.org/abs/2512.24601</a>.</em></p>
+          <p>We propose Recursive Language Models (RLMs), an inference strategy where language models can decompose and recursively interact with input context of unbounded length through REPL environments.</p>
+        
+        
+          <ul class="article-authors" aria-label="Authors">
+            
+              <li>
+                
+                  <a href="/">Alex Zhang</a>
+                
+              </li>
+            
+              <li>
+                
+                  <a href="https://omarkhattab.com" rel="external nofollow noopener" target="_blank">Omar Khattab</a>
+                
+              </li>
+            
+          </ul>
+        
+      </header>
+
+      <div class="article-columns">
+        <aside class="article-meta" aria-label="About this post">
+          <dl>
+            <div>
+              <dt>Published</dt>
+              <dd>
+                <time datetime="2025-10-15T00:00:00+00:00">Oct 15, 2025</time>
+              </dd>
+            </div>
+            
+              <div>
+                <dt>
+                  Authors
+                </dt>
+                <dd>
+                  <ul>
+                    
+                      <li>
+                        
+                          <a href="/">Alex Zhang</a>
+                        
+                      </li>
+                    
+                      <li>
+                        
+                          <a href="https://omarkhattab.com" rel="external nofollow noopener" target="_blank">Omar Khattab</a>
+                        
+                      </li>
+                    
+                  </ul>
+                </dd>
+              </div>
+            
+            
+              <div>
+                <dt>
+                  Affiliation
+                </dt>
+                <dd>
+                  <ul>
+                    
+                      <li>MIT CSAIL</li>
+                    
+                  </ul>
+                </dd>
+              </div>
+            
+            
+              <div>
+                <dt>Links</dt>
+                <dd>
+                  <ul>
+                    
+                      <li>
+                        <a href="https://arxiv.org/abs/2512.24601" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i>
+                              <span>arXiv</span></a>
+                      </li>
+                    
+                      <li>
+                        <a href="https://neurips.cc/virtual/2026/loc/atlanta/poster/154541" target="_blank" rel="noopener"><i class="fa-solid fa-chalkboard" aria-hidden="true"></i>
+                              <span>NeurIPS '26</span></a>
+                      </li>
+                    
+                      <li>
+                        <a href="https://github.com/alexzhang13/rlm" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>
+                              <span>GitHub</span></a>
+                      </li>
+                    
+                      <li>
+                        <a href="https://x.com/a1zhang/status/1978469116542337259" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                              <span>X</span></a>
+                      </li>
+                    
+                  </ul>
+                </dd>
+              </div>
+            
+          </dl>
+        </aside>
+
+        
+          <nav class="article-toc" aria-label="Table of contents">
+            <ol>
+              
+                <li>
+                  <a href="#tldr">
+                    <span class="article-toc-number" aria-hidden="true">01</span>
+                    <span>tl;dr</span>
+                  </a>
+                  
+                </li>
+              
+                <li>
+                  <a href="#prelude-why-is-long-context-research-so-unsatisfactory">
+                    <span class="article-toc-number" aria-hidden="true">02</span>
+                    <span>Prelude: Why is “long-context” research so unsatisfactory?</span>
+                  </a>
+                  
+                </li>
+              
+                <li>
+                  <a href="#recursive-language-models-rlms">
+                    <span class="article-toc-number" aria-hidden="true">03</span>
+                    <span>Recursive Language Models (RLMs)</span>
+                  </a>
+                  
+                </li>
+              
+                <li>
+                  <a href="#some-early-and-very-exciting-results">
+                    <span class="article-toc-number" aria-hidden="true">04</span>
+                    <span>Some early (and very exciting) results!</span>
+                  </a>
+                  
+                    <div class="article-toc-children">
+                      <ol>
+                        
+                          <li>
+                            <a href="#exciting-result-1--dealing-with-context-rot">Exciting Result #1 — Dealing with Context Rot</a>
+                          </li>
+                        
+                          <li>
+                            <a href="#exciting-result-2--ridiculously-large-contexts">Exciting Result #2 — Ridiculously Large Contexts</a>
+                          </li>
+                        
+                          <li>
+                            <a href="#what-is-the-rlm-doing-some-interesting-cases">What is the RLM doing? Some Interesting Cases…</a>
+                          </li>
+                        
+                          <li>
+                            <a href="#limitations">Limitations</a>
+                          </li>
+                        
+                          <li>
+                            <a href="#related-works">Related Works</a>
+                          </li>
+                        
+                      </ol>
+                    </div>
+                  
+                </li>
+              
+                <li>
+                  <a href="#what-were-thinking-now--for-the-future">
+                    <span class="article-toc-number" aria-hidden="true">05</span>
+                    <span>What We’re Thinking Now &amp; for the Future</span>
+                  </a>
+                  
+                </li>
+              
+                <li>
+                  <a href="#acknowledgements">
+                    <span class="article-toc-number" aria-hidden="true">06</span>
+                    <span>Acknowledgements</span>
+                  </a>
+                  
+                </li>
+              
+                <li>
+                  <a href="#citation">
+                    <span class="article-toc-number" aria-hidden="true">07</span>
+                    <span>Citation</span>
+                  </a>
+                  
+                </li>
+              
+            </ol>
+          </nav>
+        
+
+        <article class="article-body">
+          <p><em>The full paper has been accepted to NeurIPS 2026. Read here: <a href="https://www.alphaxiv.org/abs/2512.24601" rel="external nofollow noopener" target="_blank">https://www.alphaxiv.org/abs/2512.24601</a>.</em></p>
 
 <p>You can find the official codebase for Recursive Language Models (RLMs) here: <a href="https://github.com/alexzhang13/rlm" rel="external nofollow noopener" target="_blank">https://github.com/alexzhang13/rlm</a></p>
 
@@ -490,7 +585,7 @@
 
 <p>We propose <span style="color:#d32f2f; font-weight:bold"><strong>Recursive Language Models</strong></span>, or <span style="color:#d32f2f; font-weight:bold"><strong>RLM</strong></span>s, a general inference strategy where language models can decompose and recursively interact with their input context as a variable. We design a specific instantiation of this where GPT-5 or GPT-5-mini is queried in a Python REPL environment that stores the user’s prompt in a variable.</p>
 
-<p>We demonstrate that an <strong>RLM using GPT-5-mini outperforms GPT-5</strong> on a split of the most difficult long-context benchmark we got our hands on (OOLONG <d-cite key="bertsch2026oolong"></d-cite>) by more than <strong>double</strong> the number of correct answers, and is <strong>cheaper</strong> per query on average! We also construct a new long-context Deep Research task from BrowseComp-Plus <d-cite key="chen2025browsecompplusfairtransparentevaluation"></d-cite>. On it, we observe that RLMs outperform other methods like ReAct + test-time indexing and retrieval over the prompt. Surprisingly, we find that RLMs also do not degrade in performance when given 10M+ tokens at inference time.</p>
+<p>We demonstrate that an <strong>RLM using GPT-5-mini outperforms GPT-5</strong> on a split of the most difficult long-context benchmark we got our hands on (OOLONG <span class="article-cite">[<a href="#bertsch2026oolong">1</a>]</span>) by more than <strong>double</strong> the number of correct answers, and is <strong>cheaper</strong> per query on average! We also construct a new long-context Deep Research task from BrowseComp-Plus <span class="article-cite">[<a href="#chen2025browsecompplusfairtransparentevaluation">2</a>]</span>. On it, we observe that RLMs outperform other methods like ReAct + test-time indexing and retrieval over the prompt. Surprisingly, we find that RLMs also do not degrade in performance when given 10M+ tokens at inference time.</p>
 
 <p>We are excited to share these very early results, as well as argue that RLMs will be a powerful paradigm very soon. We think that RLMs trained explicitly to recursively reason are likely to represent the next milestone in <strong>general-purpose inference-time scaling</strong> after CoT-style reasoning models and ReAct-style agent models.</p>
 
@@ -499,10 +594,8 @@
 <p>We also now have a minimal implementation for people to build on top of: <a href="https://github.com/alexzhang13/rlm-minimal" rel="external nofollow noopener" target="_blank">https://github.com/alexzhang13/rlm-minimal</a></p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/teaser.png" style="width:70%; margin-bottom: 10px" alt="Teaser Figure">
-</center>
-    <figcaption style="width:70%; margin:auto"><strong>Figure 1.</strong> An example of a recursive language model (RLM) call, which acts as a mapping from text → text, but is more flexible than a standard language model call and can scale to near-infinite context lengths. An RLM allows a language model to interact with an environment (in this instance, a REPL environment) that stores the (potentially huge) context, where it can recursively sub-query “itself”, other LM calls, or other RLM calls, to efficiently parse this context and provide a final response.</figcaption>
+  <img src="/assets/img/rlm/teaser.png" alt="Teaser Figure">
+  <figcaption><strong>Figure 1.</strong> An example of a recursive language model (RLM) call, which acts as a mapping from text → text, but is more flexible than a standard language model call and can scale to near-infinite context lengths. An RLM allows a language model to interact with an environment (in this instance, a REPL environment) that stores the (potentially huge) context, where it can recursively sub-query “itself”, other LM calls, or other RLM calls, to efficiently parse this context and provide a final response.</figcaption>
 </figure>
 
 <h2 id="prelude-why-is-long-context-research-so-unsatisfactory">Prelude: Why is “long-context” research so unsatisfactory?</h2>
@@ -510,10 +603,8 @@
 <p>There is this well-known but difficult to characterize phenomenon in language models (LMs) known as “context rot”. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="external nofollow noopener" target="_blank">Anthropic defines context rot</a> as “[when] the number of tokens in the context window increases, the model’s ability to accurately recall information from that context decreases”, but many researchers in the community know this definition doesn’t <em>fully</em> hit the mark. For example, if we look at popular needle-in-the-haystack benchmarks like <a href="https://arxiv.org/abs/2404.06654" rel="external nofollow noopener" target="_blank">RULER</a>, most frontier models actually do extremely well (90%+ on 1-year old models).</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/pumpkin.png" style="width:70%; margin-bottom: 10px" alt="Pun kin">
-</center>
-    <figcaption style="width:70%; margin:auto"><em>I asked my LM to finish carving the pumpkin joke it started yesterday. It said, “Pumpkin? What pumpkin?” — the context completely rotted.</em></figcaption>
+  <img src="/assets/img/rlm/pumpkin.png" alt="Pun kin">
+  <figcaption><em>I asked my LM to finish carving the pumpkin joke it started yesterday. It said, “Pumpkin? What pumpkin?” — the context completely rotted.</em></figcaption>
 </figure>
 
 <p>But <a href="https://x.com/kwindla/status/1962230672082497866" rel="external nofollow noopener" target="_blank">people have noticed</a> that context rot is this weird thing that happens when your Claude Code history gets bloated, or you chat with ChatGPT for a long time — it’s almost like, as the conversation goes on, the model gets…dumber? It’s sort of this well-known but hard to describe failure mode that we don’t talk about in our papers because we can’t benchmark it. The natural solution is something along the lines of, “well maybe if I split the context into two model calls, then combine them in a third model call, I’d avoid this degradation issue”. We take this intuition as the basis for a recursive language model.</p>
@@ -523,10 +614,8 @@
 <p>A recursive language model is a thin wrapper around a LM that can spawn (recursive) LM calls for intermediate computation — from the perspective of the user or programmer, it is the same as a model call. In other words, you query a RLM as an “API” like you would a LM, i.e. <code class="language-plaintext highlighter-rouge">rlm.completion(messages)</code> is a direct replacement for <code class="language-plaintext highlighter-rouge">gpt5.completion(messages)</code>. We take a <strong>context-centric view</strong> rather than a <strong>problem-centric view</strong> of input decomposition. This framing retains the functional view that we want a system that can answer a particular <strong style="color:purple;">query</strong> over some associated <strong style="color:orange;">context</strong>:</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/api.png" style="width:70%; margin-bottom: 10px" alt="API">
-</center>
-    <figcaption style="width:70%; margin:auto"><strong>Figure 2.</strong> A recursive language model call replaces a language model call. It provides the user the illusion of near infinite context, while under the hood a language model manages, partitions, and recursively calls itself or another LM over the context accordingly to avoid context rot.</figcaption>
+  <img src="/assets/img/rlm/api.png" alt="API">
+  <figcaption><strong>Figure 2.</strong> A recursive language model call replaces a language model call. It provides the user the illusion of near infinite context, while under the hood a language model manages, partitions, and recursively calls itself or another LM over the context accordingly to avoid context rot.</figcaption>
 </figure>
 
 <p>Under the hood, a RLM provides only the <strong style="color:purple;">query</strong> to the LM (which we call the <strong style="color:green;">root LM</strong>, or LM with depth=0), and allows this LM to interact with an <strong style="color:#5bc0fb;">environment</strong>, which stores the (potentially huge) <strong style="color:orange;">context</strong>.</p>
@@ -534,10 +623,8 @@
 <p>We choose the <strong style="color:#5bc0fb;">environment</strong> to be a loop where the LM can write to and read the output of cells of a Python REPL Notebook (similar to a Jupyter Notebook environment) that is pre-loaded with the <strong style="color:orange;">context</strong> as a variable in memory. The <strong style="color:green;">root LM</strong> has the ability to call a recursive LM (or LM with depth=1) inside the REPL <strong style="color:#5bc0fb;">environment</strong> as if it were a function in code, allowing it to naturally peek at, partition, grep through, and launch recursive sub-queries over the <strong style="color:orange;">context</strong>. <strong>Figure 3</strong> shows an example of how the RLM with a REPL <strong style="color:#5bc0fb;">environment</strong> produces a final answer.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/repl.png" style="width:90%; margin-bottom: 10px" alt="API">
-</center>
-    <figcaption style="width:90%; margin:auto"><strong>Figure 3.</strong> Our instantiation of the RLM framework provides the root LM the ability to analyze the context in a Python notebook environment, and launch recursive LM calls (depth=1) over any string stored in a variable. The LM interacts by outputting code blocks, and it receives a (truncated) version of the output in its context. When it is done, it outputs a final answer with `FINAL(…)` tags or it can choose to use a string in the code execution environment with `FINAL_VAR(…)`.</figcaption>
+  <img src="/assets/img/rlm/repl.png" alt="API">
+  <figcaption><strong>Figure 3.</strong> Our instantiation of the RLM framework provides the root LM the ability to analyze the context in a Python notebook environment, and launch recursive LM calls (depth=1) over any string stored in a variable. The LM interacts by outputting code blocks, and it receives a (truncated) version of the output in its context. When it is done, it outputs a final answer with <code>FINAL(…)</code> tags or it can choose to use a string in the code execution environment with <code>FINAL_VAR(…)</code>.</figcaption>
 </figure>
 
 <p>When the <strong>root LM</strong> is confident it has an answer, it can either directly output the answer as <code class="language-plaintext highlighter-rouge">FINAL(answer)</code>, or it can build up an answer using the variables in its REPL environment, and return the string inside that answer as <code class="language-plaintext highlighter-rouge">FINAL_VAR(final_ans_var)</code>.</p>
@@ -554,15 +641,16 @@
 
 <p><strong>RLMs with REPL environments are powerful.</strong> We highlight that the choice of the <strong>environment</strong> is flexible and not fixed to a REPL or code environment, but we argue that it is a good choice. The two key design choices of recursive language models are 1) treating the prompt as a Python variable, which can be processed programmatically in arbitrary REPL flows. This allows the LLM to figure out what to peek at from the long context, at test time, and to scale any decisions it wants to take (e.g., come up with its own scheme for chunking and recursion adaptively) and 2) allowing that REPL environment to make calls back to the LLM (or a smaller LLM), facilitated by the decomposition and versatility from choice (1).</p>
 
-<p>We were excited by the design of CodeAct<d-cite key="wang2024executable"></d-cite>, and reasoned that adding recursive model calls to this system could result in significantly stronger capabilities — after all, LM function calls are incredibly powerful. However, we argue that RLMs fundamentally view LM usage and code execution differently than prior works: the <strong>context</strong> here is an object to be understood by the model, and code execution and recursive LM calls are a means of understanding this context efficiently. Lastly, in our experiments we only consider a recursive depth of 1 — i.e. the root LM can only call LMs, not other RLMs. It is a relatively easy change to allow the REPL environment to call RLMs instead of LMs, but we felt that for most modern “long context” benchmarks, a recursive depth of 1 was sufficient to handle most problems. However, for future work and investigation into RLMs, enabling larger recursive depth will naturally lead to stronger and more interesting systems.</p>
+<p>We were excited by the design of CodeAct <span class="article-cite">[<a href="#wang2024executable">3</a>]</span>, and reasoned that adding recursive model calls to this system could result in significantly stronger capabilities — after all, LM function calls are incredibly powerful. However, we argue that RLMs fundamentally view LM usage and code execution differently than prior works: the <strong>context</strong> here is an object to be understood by the model, and code execution and recursive LM calls are a means of understanding this context efficiently. Lastly, in our experiments we only consider a recursive depth of 1 — i.e. the root LM can only call LMs, not other RLMs. It is a relatively easy change to allow the REPL environment to call RLMs instead of LMs, but we felt that for most modern “long context” benchmarks, a recursive depth of 1 was sufficient to handle most problems. However, for future work and investigation into RLMs, enabling larger recursive depth will naturally lead to stronger and more interesting systems.</p>
 
 <details>
-<summary><strong>The formal definition (click to expand)</strong></summary>
-Consider a general setup of a language model $M$ receiving a query $q$ with some associated, potentially long context $C = {[c_1,c_2,…,c_m]}$. The standard approach is to treat $M(q,C)$ like a black box function call, which takes a query and context and returns some `str` output. We retain this frame of view, but define a thin scaffold on top of the model to provide a more <strong>expressive</strong> and <strong>interpretable</strong> function call $RLM_M(q,C)$ with the same input and output spaces.
+  <summary><strong>The formal definition (click to expand)</strong></summary>
 
-Formally, a recursive language model $RLM_{M}(q, C)$ over an environment $\mathcal{E}$ similarly receives a query $q$ and some associated, potentially long context $C = [c_1,c_2,…,c_m]$ and returns some `str` output. The primary difference is that we provide the model a tool call $RLM_M(\hat{q}, \hat{C})$, which spawns an isolated sub-RLM instance using a new query $\hat{q}$ and a transformed version of the context $\hat{C}$ with its own isolated environment $\hat{\mathcal{E}}$; eventually, the final output of this recursive callee is fed back into the environment of the original caller.
+  <p>Consider a general setup of a language model $M$ receiving a query $q$ with some associated, potentially long context $C = {[c_1,c_2,…,c_m]}$. The standard approach is to treat $M(q,C)$ like a black box function call, which takes a query and context and returns some <code class="language-plaintext highlighter-rouge">str</code> output. We retain this frame of view, but define a thin scaffold on top of the model to provide a more <strong>expressive</strong> and <strong>interpretable</strong> function call $RLM_M(q,C)$ with the same input and output spaces.</p>
 
-The environment $\mathcal{E}$ abstractly determines the control flow of how the language model $M$ is prompted, queried, and handled to provide a final output. In this paper, we specifically explore the use of a Python REPL environment that stores the input context $C$ as a variable in memory. This specific choice of environment enables the language model to <strong>peek at</strong>, <strong>partition</strong>, <strong>transform</strong>, and <strong>map</strong> over the input context and use recursive LMs to answer sub-queries about this context. Unlike prior agentic methods that rigidly define these workflow patterns, RLMs defer these decisions entirely to the language model. Finally, we note that particular choices of environments $\mathcal{E}$ are flexible and are a generalization of a base model call: the simplest possible environment $\mathcal{E}_0$ queries the model $M$ with input query and context $q, C$ and returns the model output as the final answer.
+  <p>Formally, a recursive language model $RLM_{M}(q, C)$ over an environment $\mathcal{E}$ similarly receives a query $q$ and some associated, potentially long context $C = [c_1,c_2,…,c_m]$ and returns some <code class="language-plaintext highlighter-rouge">str</code> output. The primary difference is that we provide the model a tool call $RLM_M(\hat{q}, \hat{C})$, which spawns an isolated sub-RLM instance using a new query $\hat{q}$ and a transformed version of the context $\hat{C}$ with its own isolated environment $\hat{\mathcal{E}}$; eventually, the final output of this recursive callee is fed back into the environment of the original caller.</p>
+
+  <p>The environment $\mathcal{E}$ abstractly determines the control flow of how the language model $M$ is prompted, queried, and handled to provide a final output. In this paper, we specifically explore the use of a Python REPL environment that stores the input context $C$ as a variable in memory. This specific choice of environment enables the language model to <strong>peek at</strong>, <strong>partition</strong>, <strong>transform</strong>, and <strong>map</strong> over the input context and use recursive LMs to answer sub-queries about this context. Unlike prior agentic methods that rigidly define these workflow patterns, RLMs defer these decisions entirely to the language model. Finally, we note that particular choices of environments $\mathcal{E}$ are flexible and are a generalization of a base model call: the simplest possible environment $\mathcal{E}_0$ queries the model $M$ with input query and context $q, C$ and returns the model output as the final answer.</p>
 
 </details>
 
@@ -574,11 +662,11 @@ The environment $\mathcal{E}$ abstractly determines the control flow of how the 
 
 <h3 id="exciting-result-1--dealing-with-context-rot"><strong>Exciting Result #1 — <span style="color:#e06666;">Dealing with Context Rot</span>.</strong></h3>
 
-<p>The <strong>OOLONG</strong> benchmark<d-cite key="bertsch2026oolong"></d-cite> is a challenging new benchmark that evaluates long-context reasoning tasks over fine-grained information in context. We were fortunate to have the authors (not affiliated with us) share the dataset upon request to run our experiments on a split of this benchmark.</p>
+<p>The <strong>OOLONG</strong> benchmark <span class="article-cite">[<a href="#bertsch2026oolong">1</a>]</span> is a challenging new benchmark that evaluates long-context reasoning tasks over fine-grained information in context. We were fortunate to have the authors (not affiliated with us) share the dataset upon request to run our experiments on a split of this benchmark.</p>
 
 <p><strong>Setup.</strong> The <code class="language-plaintext highlighter-rouge">trec_coarse</code> split consists of 6 different types of queries to answer distributional queries about a giant list of “question” entries. For example, one question looks like:</p>
 
-<div class="code-box" style="border: 1px solid #ccc; border-radius: 6px; background: #f8f8f8; padding: 15px 20px; margin: 18px 0; font-size: 97%; overflow-x: auto;">
+<div class="code-box">
 <code>For the following question, only consider the subset of instances that are associated with user IDs 67144, 53321, 38876, 59219, 18145, 64957, 32617, 55177, 91019, 53985, 84171, 82372, 12053, 33813, 82982, 25063, 41219, 90374, 83707, 59594. Among instances associated with these users, how many data points should be classified as label 'entity'? Give your final answer in the form 'Answer: number'.</code>
 </div>
 
@@ -609,19 +697,15 @@ The environment $\mathcal{E}$ abstractly determines the control flow of how the 
 <p><strong>Results.</strong> We focus explicitly on questions with contexts over 128k tokens (~100 queries), and we track both the performance on the benchmark, as well as the overall API cost of each query. In all of the following results (Figure <strong>4a,b</strong>), <strong>the entire input fits in the context window of GPT-5 / GPT-5-mini</strong> — i.e., incorrect predictions are never due to truncation or context window size limitations:</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/oolong-132k.png" style="width:90%; margin-bottom: 10px" alt="API">
-</center>
-    <figcaption style="width:90%; margin:auto"><strong>Figure 4a.</strong> We report the overall score for each method on the `trec_coarse` dataset of the OOLONG benchmark for queries that have a context length of 132k tokens. We compare performance to GPT-5. RLM(GPT-5-mini) outperforms GPT-5 by over <strong>34 points (~114% increase)</strong>, and is nearly as cheap per query (we found that the median query is cheaper due to some outlier, expensive queries).</figcaption>
+  <img src="/assets/img/rlm/oolong-132k.png" alt="API">
+  <figcaption><strong>Figure 4a.</strong> We report the overall score for each method on the <code>trec_coarse</code> dataset of the OOLONG benchmark for queries that have a context length of 132k tokens. We compare performance to GPT-5. RLM(GPT-5-mini) outperforms GPT-5 by over <strong>34 points (~114% increase)</strong>, and is nearly as cheap per query (we found that the median query is cheaper due to some outlier, expensive queries).</figcaption>
 </figure>
 
 <p>It turns out actually that <strong>RLM(GPT-5-<u>mini</u>)</strong> outperforms <strong>GPT-5</strong> and <strong>GPT-5-mini</strong> by <strong>&gt;33%</strong><span style="color:#388e3c;">↑</span> raw score (over double the performance) while maintaining roughly the same total model API cost as <strong>GPT-5</strong> per query! When ablating recursion, we find that RLM performance degrades by ~10%, likely due to many questions requiring the model to answer semantic questions about the data (e.g. label each question). We see in <strong>Figure 4b</strong> that these gains roughly transfer when we double the size of the context to ~263k tokens as well, although with some performance degradation!</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/oolong-256k.png" style="width:90%; margin-bottom: 10px" alt="API">
-</center>
-    <figcaption style="width:90%; margin:auto"><strong>Figure 4b.</strong> We report the overall score for each method on the trec_coarse dataset of the OOLONG benchmark for queries that have a context length of 263k tokens, nearly the limit for GPT-5/GPT-5-mini. We compare performance to GPT-5. RLM(GPT-5-mini) outperforms GPT-5 by over <strong>15 points (~49% increase)</strong>, and is cheaper per query on average.</figcaption>
+  <img src="/assets/img/rlm/oolong-256k.png" alt="API">
+  <figcaption><strong>Figure 4b.</strong> We report the overall score for each method on the trec_coarse dataset of the OOLONG benchmark for queries that have a context length of 263k tokens, nearly the limit for GPT-5/GPT-5-mini. We compare performance to GPT-5. RLM(GPT-5-mini) outperforms GPT-5 by over <strong>15 points (~49% increase)</strong>, and is cheaper per query on average.</figcaption>
 </figure>
 
 <p>Notably, the performance of <strong>GPT-5-mini</strong> drops while <strong>GPT-5</strong> does not, which indicates that context rot is more severe for GPT-5-mini. We additionally noticed that the performance drop for the RLM approaches occurs for <strong><em>counting</em></strong> problems, where it makes more errors when the context length increases — for <strong>GPT-5</strong>, it already got most of these questions incorrect in the 132k context case, which explains why its performance is roughly preserved. Finally, while the <strong>ReAct + GPT-5 + BM25</strong> baseline doesn’t make much sense in this setting, we provide it to show retrieval is difficult here while <strong>RLM</strong> is the more appropriate method.</p>
@@ -630,9 +714,9 @@ The environment $\mathcal{E}$ abstractly determines the control flow of how the 
 
 <h3 id="exciting-result-2--ridiculously-large-contexts"><strong>Exciting Result #2 — <span style="color:#388e3c;">Ridiculously Large Contexts</span></strong></h3>
 
-<p>My advisor Omar is a <a href="https://arxiv.org/abs/2004.12832" rel="external nofollow noopener" target="_blank">superstar in the world of information retrieval (IR)</a>, so naturally we also wanted to explore whether RLMs scale properly when given thousands (or more!) of documents. OOLONG<d-cite key="bertsch2026oolong"></d-cite> provides a giant block of text that is difficult to index and therefore difficult to compare to retrieval methods, so we looked into <a href="https://openai.com/index/introducing-deep-research/" rel="external nofollow noopener" target="_blank">DeepResearch</a>-like benchmarks that evaluate answering queries over documents.</p>
+<p>My advisor Omar is a <a href="https://arxiv.org/abs/2004.12832" rel="external nofollow noopener" target="_blank">superstar in the world of information retrieval (IR)</a>, so naturally we also wanted to explore whether RLMs scale properly when given thousands (or more!) of documents. OOLONG <span class="article-cite">[<a href="#bertsch2026oolong">1</a>]</span> provides a giant block of text that is difficult to index and therefore difficult to compare to retrieval methods, so we looked into <a href="https://openai.com/index/introducing-deep-research/" rel="external nofollow noopener" target="_blank">DeepResearch</a>-like benchmarks that evaluate answering queries over documents.</p>
 
-<p><strong>Retrieval over huge offline corpuses.</strong> We initially were interested in <a href="https://openai.com/index/browsecomp/" rel="external nofollow noopener" target="_blank">BrowseComp</a> <d-cite key="wei2025browsecompsimplechallengingbenchmark"></d-cite>, which evaluates agents on multi-hop, web-search queries, where agents have to find the relevant documents online. We later found the <a href="https://arxiv.org/abs/2508.06600" rel="external nofollow noopener" target="_blank">BrowseComp-Plus</a><d-cite key="chen2025browsecompplusfairtransparentevaluation"></d-cite> benchmark, which pre-downloads all possible relevant documents for all queries in the original benchmark, and just provides a list of ~100K documents (~5k words on average) where the answer to a query is scattered across this list. For benchmarking RLMs, this benchmark is perfect to see if we can just throw ridiculously large amount of context into a single <code class="language-plaintext highlighter-rouge">chat.completion(...)</code> RLM call instead of building an agent!</p>
+<p><strong>Retrieval over huge offline corpuses.</strong> We initially were interested in <a href="https://openai.com/index/browsecomp/" rel="external nofollow noopener" target="_blank">BrowseComp</a> <span class="article-cite">[<a href="#wei2025browsecompsimplechallengingbenchmark">4</a>]</span>, which evaluates agents on multi-hop, web-search queries, where agents have to find the relevant documents online. We later found the <a href="https://arxiv.org/abs/2508.06600" rel="external nofollow noopener" target="_blank">BrowseComp-Plus</a><span class="article-cite">[<a href="#chen2025browsecompplusfairtransparentevaluation">2</a>]</span> benchmark, which pre-downloads all possible relevant documents for all queries in the original benchmark, and just provides a list of ~100K documents (~5k words on average) where the answer to a query is scattered across this list. For benchmarking RLMs, this benchmark is perfect to see if we can just throw ridiculously large amount of context into a single <code class="language-plaintext highlighter-rouge">chat.completion(...)</code> RLM call instead of building an agent!</p>
 
 <p><strong>Setup.</strong> We explore how scaling the # documents in context affects the performance of various common approaches to dealing with text corpuses, as well as RLMs. Queries on the BrowseComp-Plus benchmark are multi-hop in the sense that they require associating information across several different documents to answer the query. What this implies is that even if you retrieve the document with the correct answer, you won’t know it’s correct until you figure out the other associations. For example, query <code class="language-plaintext highlighter-rouge">984</code> on the benchmark is the following:</p>
 
@@ -658,13 +742,11 @@ The environment $\mathcal{E}$ abstractly determines the control flow of how the 
 <p><strong>Results.</strong> We want to emphasize that these preliminary results are not over the entire BrowseComp-Plus dataset, and only a small subset. We report the performance over 20 randomly sampled queries on BrowseComp-Plus when given 10, 50, 100, and 1000 documents in context in <strong>Figure 5.</strong> We always include the gold / evidence document documents in the corpus, as well as the hard-mined negatives if available.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/browsecomp-plus.png" style="width:95%; margin-bottom: 10px" alt="API">
-</center>
-    <figcaption style="width:95%; margin:auto"><strong>Figure 5.</strong> We plot the performance and API cost per answer of various methods on 20 random queries in BrowseComp-Plus given increasing numbers of documents in context. Only the iterative methods (RLM, ReAct) maintain reasonable performance at 100+ documents.</figcaption>
+  <img src="/assets/img/rlm/browsecomp-plus.png" alt="API">
+  <figcaption><strong>Figure 5.</strong> We plot the performance and API cost per answer of various methods on 20 random queries in BrowseComp-Plus given increasing numbers of documents in context. Only the iterative methods (RLM, ReAct) maintain reasonable performance at 100+ documents.</figcaption>
 </figure>
 
-<p>There are a few things to observe here — notably, <code class="language-plaintext highlighter-rouge">RLM(GPT-5)</code> is the only model / agent able to achieve and maintain perfect performance at the 1000 document scale, with the ablation (no recursion) able to similarly achieve 90%. The base <code class="language-plaintext highlighter-rouge">GPT-5</code> model approaches, regardless of how they are conditioned, show clear signs of performance dropoff as the number of documents increase. Unlike OOLONG <d-cite key="bertsch2026oolong"></d-cite>, all approaches are able to solve the task when given a sufficiently small context window (10 documents), making this a problem of finding the right information rather than handling complicated queries. Furthermore, the cost per query of <code class="language-plaintext highlighter-rouge">RLM(GPT-5)</code> scales reasonably as a function of the context length!</p>
+<p>There are a few things to observe here — notably, <code class="language-plaintext highlighter-rouge">RLM(GPT-5)</code> is the only model / agent able to achieve and maintain perfect performance at the 1000 document scale, with the ablation (no recursion) able to similarly achieve 90%. The base <code class="language-plaintext highlighter-rouge">GPT-5</code> model approaches, regardless of how they are conditioned, show clear signs of performance dropoff as the number of documents increase. Unlike OOLONG <span class="article-cite">[<a href="#bertsch2026oolong">1</a>]</span>, all approaches are able to solve the task when given a sufficiently small context window (10 documents), making this a problem of finding the right information rather than handling complicated queries. Furthermore, the cost per query of <code class="language-plaintext highlighter-rouge">RLM(GPT-5)</code> scales reasonably as a function of the context length!</p>
 
 <p>These experiments are particularly exciting because without any extra fine-tuning or model architecture changes, we can reasonably handle huge corpuses (10M+ tokens) of context on realistic benchmarks without the use of a retriever. It should be noted that the baselines here index BM-25 <strong>per query</strong>, which is a more powerful condition than indexing the full 100K document corpus and applying BM-25. Regardless, RLMs are able to outperform the iterative <code class="language-plaintext highlighter-rouge">ReAct + GPT-5 + BM25</code> loop on a retrieval style task with a reasonable cost!</p>
 
@@ -675,9 +757,7 @@ The environment $\mathcal{E}$ abstractly determines the control flow of how the 
 <p>A strong benefit of the RLM framework is the ability to roughly interpret what it is doing and how it comes to its final answer. We vibe-coded a simple visualizer to peer into the trajectory of an RLM, giving us several interesting examples to share about what the RLM is doing!</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/1.png" style="width:95%; margin-bottom: 10px" alt="API">
-</center>
+  <img src="/assets/img/rlm/1.png" alt="API">
 </figure>
 
 <p><strong>Strategies that have emerged that the RLM will attempt.</strong> At the level of the RLM layer, we can completely interpret how the LM chooses to interact with the context. Note that in every case, the root LM starts only with the query and an indication that the context exists in a variable in a REPL environment that it can interact with.</p>
@@ -685,92 +765,81 @@ The environment $\mathcal{E}$ abstractly determines the control flow of how the 
 <p><strong>Peeking</strong>. At the start of the RLM loop, the root LM does not see the context at all — it only knows its size. Similar to how a programmer will peek at a few entries when analyzing a dataset, the LM can peek at its context to observe any structure. In the example below on OOLONG, the outer LM grabs the first 2000 characters of the context.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/2.png" style="width:95%; margin-bottom: 10px" alt="API">
-</center>
+  <img src="/assets/img/rlm/2.png" alt="API">
 </figure>
 
 <p><strong>Grepping.</strong> To reduce the search space of its context, rather than using semantic retrieval tools, the RLM with REPL can look for keywords or regex patterns to narrow down lines of interest. In the example below, the RLM looks for lines with questions and IDs.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/3.png" style="width:95%; margin-bottom: 10px" alt="API">
-</center>
+  <img src="/assets/img/rlm/3.png" alt="API">
 </figure>
 
 <p><strong>Partition + Map.</strong> There are many cases where the model cannot directly grep or retrieve information due to some semantic equivalence of what it is looking for. A common pattern the RLM will perform is to chunk up the context into smaller sizes, and run several recursive LM calls to extract an answer or perform this semantic mapping. In the example below on OOLONG, the root LM asks the recursive LMs to label each question and use these labels to answer the original query.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/4.png" style="width:95%; margin-bottom: 10px" alt="API">
-</center>
+  <img src="/assets/img/rlm/4.png" alt="API">
 </figure>
 
 <p><strong>Summarization.</strong> RLMs are a natural generalization of summarization-based strategies commonly used for managing the context window of LMs. RLMs commonly summarize information over subsets of the context for the outer LM to make decisions.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/5.png" style="width:95%; margin-bottom: 10px" alt="API">
-</center>
+  <img src="/assets/img/rlm/5.png" alt="API">
 </figure>
 
-<p><strong>Long-input, long-output</strong>. A particularly interesting and expensive case where LMs fail is in tasks that require long output generations. For example, you might give ChatGPT your list of papers and ask it to generate the BibTeX for all of them. Similar to huge multiplication problems, some people may argue that a model should not be expected to solve these programmatic tasks flawlessly — in these instances, RLMs with REPL environments should one-shot these tasks! An example is the <a href="https://abanteai.github.io/LoCoDiff-bench/" rel="external nofollow noopener" target="_blank"><strong>LoCoDiff</strong></a> <d-cite key="LoCoDiffBench2025"></d-cite> benchmark, where language models are tasked with tracking a long <code class="language-plaintext highlighter-rouge">git diff</code> history from start to finish, and outputting the result of this history given the initial file. For histories longer than 75k tokens, GPT-5 can’t even solve 10% of the histories! An example of what the model is given (as provided on the project website) is as follows:</p>
+<p><strong>Long-input, long-output</strong>. A particularly interesting and expensive case where LMs fail is in tasks that require long output generations. For example, you might give ChatGPT your list of papers and ask it to generate the BibTeX for all of them. Similar to huge multiplication problems, some people may argue that a model should not be expected to solve these programmatic tasks flawlessly — in these instances, RLMs with REPL environments should one-shot these tasks! An example is the <a href="https://abanteai.github.io/LoCoDiff-bench/" rel="external nofollow noopener" target="_blank"><strong>LoCoDiff</strong></a> <span class="article-cite">[<a href="#LoCoDiffBench2025">5</a>]</span> benchmark, where language models are tasked with tracking a long <code class="language-plaintext highlighter-rouge">git diff</code> history from start to finish, and outputting the result of this history given the initial file. For histories longer than 75k tokens, GPT-5 can’t even solve 10% of the histories! An example of what the model is given (as provided on the project website) is as follows:</p>
 
-<d-code block="" language="python" style="font-size:0.7em">
-&gt; git log -p \
-    --cc \
+<div class="language-diff highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gi">&gt; git log -p \
+</span>    --cc \
     --reverse \
     --topo-order \
     -- shopping_list.txt
  
  
-commit 008db723cd371b87c8b1e3df08cec4b4672e581b
+<span class="p">commit 008db723cd371b87c8b1e3df08cec4b4672e581b
 Author: Example User 
 Date:   Wed May 7 21:12:52 2025 +0000
- 
+</span> 
     Initial shopping list
  
-diff --git a/shopping_list.txt b/shopping_list.txt
-new file mode 100644
-index 0000000..868d98c
---- /dev/null
-+++ b/shopping_list.txt
-@@ -0,0 +1,6 @@
-+# shopping_list.txt
+<span class="gh">diff --git a/shopping_list.txt b/shopping_list.txt
+</span><span class="p">new file mode 100644
+</span><span class="gh">index 0000000..868d98c
+</span><span class="gd">--- /dev/null
+</span><span class="gi">+++ b/shopping_list.txt
+</span><span class="p">@@ -0,0 +1,6 @@</span>
+<span class="gi">+# shopping_list.txt
 +apples
 +milk
 +bread
 +eggs
 +coffee
- 
-commit b6d826ab1b332fe4ca1dc8f67a00f220a8469e48
+</span> 
+<span class="p">commit b6d826ab1b332fe4ca1dc8f67a00f220a8469e48
 Author: Example User 
 Date:   Wed May 7 21:12:52 2025 +0000
- 
+</span> 
     Change apples to oranges and add cheese
  
-diff --git a/shopping_list.txt b/shopping_list.txt
+<span class="gh">diff --git a/shopping_list.txt b/shopping_list.txt
 index 868d98c..7c335bb 100644
---- a/shopping_list.txt
-+++ b/shopping_list.txt
-@@ -1,6 +1,7 @@
+</span><span class="gd">--- a/shopping_list.txt
+</span><span class="gi">+++ b/shopping_list.txt
+</span><span class="p">@@ -1,6 +1,7 @@</span>
  # shopping_list.txt
--apples
-+oranges
- milk
+<span class="gd">-apples
+</span><span class="gi">+oranges
+</span> milk
  bread
  eggs
  coffee
-+cheese
-...
-</d-code>
+<span class="gi">+cheese
+</span>...
+</code></pre></div></div>
 
 <p>We tried <strong>RLM(GPT-5)</strong> to probe what would happen, and found in some instances that it chooses to one-shot the task by programmatically processing the sequence of diffs! There are many benchmark-able abilities of LMs to perform programmatic tasks (e.g. huge multiplication, diff tracking, etc.), but RLMs offer a framework for avoiding the need for such abilities altogether.</p>
 
 <figure>
-<center>
-    <img src="/assets/img/rlm/6.png" style="width:95%; margin-bottom: 10px" alt="API">
-</center>
+  <img src="/assets/img/rlm/6.png" alt="API">
 </figure>
 
 <p><strong>More patterns…?</strong> We anticipate that a lot more patterns will emerge over time when 1) models get better and 2) models are trained / fine-tuned to work this way. An underexplored area of this work is how <em>efficient</em> a language model can get with how it chooses to interact with the REPL environment, and we believe all of these objectives (e.g. speed, efficiency, performance, etc.) can be optimized as scalar rewards.</p>
@@ -780,13 +849,13 @@ index 868d98c..7c335bb 100644
 <p>We did not optimize our implementation of RLMs for speed, meaning each recursive LM call is both blocking and does not take advantage of any kind of prefix caching! Depending on the partition strategy employed by the RLM’s root LM, the <strong>lack of asynchrony</strong> can cause each query to range from a few seconds to several minutes. Furthermore, while we can control the length / “thinking time” of an RLM by increasing the maximum number of iterations, we do not currently have strong guarantees about controlling either the total API cost or the total runtime of each call. For those in the systems community (<em>cough cough</em>, especially the <a href="https://www.youtube.com/@GPUMODE" rel="external nofollow noopener" target="_blank">GPU MODE</a> community), this is amazing news! There’s so much low hanging fruit to optimize here, and getting RLMs to work at scale requires re-thinking our design of inference engines.</p>
 
 <h3 id="related-works">Related Works</h3>
-<p><strong>Scaffolds for long input context management.</strong> RLMs defer the choice of context management to the LM / REPL environment, but most prior works do not. MemGPT<d-cite key="packer2024memgptllmsoperatingsystems"></d-cite> similarly defers the choice to the model, but builds on a single context that an LM will eventually call to return a response. MemWalker <d-cite key="chen2023walkingmemorymazecontext"></d-cite> imposes a tree-like structure to order how a LM summarizes context. LADDER <d-cite key="simonds2025ladderselfimprovingllmsrecursive"></d-cite> breaks down context from the perspective of problem decomposition, which does not generalize to huge contexts.</p>
+<p><strong>Scaffolds for long input context management.</strong> RLMs defer the choice of context management to the LM / REPL environment, but most prior works do not. MemGPT <span class="article-cite">[<a href="#packer2024memgptllmsoperatingsystems">6</a>]</span> similarly defers the choice to the model, but builds on a single context that an LM will eventually call to return a response. MemWalker <span class="article-cite">[<a href="#chen2023walkingmemorymazecontext">7</a>]</span> imposes a tree-like structure to order how a LM summarizes context. LADDER <span class="article-cite">[<a href="#simonds2025ladderselfimprovingllmsrecursive">8</a>]</span> breaks down context from the perspective of problem decomposition, which does not generalize to huge contexts.</p>
 
-<p><strong>Other (pretty different) recursive proposals.</strong> There’s plenty of work that invokes forking threads or doing recursion in the context of deep learning, but none have the structure required for general-purpose decomposition. THREAD <d-cite key="schroeder-etal-2025-thread"></d-cite> modifies the output generation process of a model call to spawn child threads that write to the output. Tiny Recursive Model (TRM) <d-cite key="jolicoeurmartineau2025morerecursivereasoningtiny"></d-cite> is a cool idea for iteratively improving the answer of a (not necessarily language) model in its latents. <a href="https://andykonwinski.com/2023/03/20/recursive-llm.html" rel="external nofollow noopener" target="_blank">Recursive LLM Prompts</a> was an early experiment on treating the prompt as a state that evolves when you query a model. <a href="https://rsa-llm.github.io/" rel="external nofollow noopener" target="_blank">Recursive Self-Aggregation (RSA)</a> is a recent work that combines test-time inference sampling methods over a set of candidate responses.</p>
+<p><strong>Other (pretty different) recursive proposals.</strong> There’s plenty of work that invokes forking threads or doing recursion in the context of deep learning, but none have the structure required for general-purpose decomposition. THREAD <span class="article-cite">[<a href="#schroeder-etal-2025-thread">9</a>]</span> modifies the output generation process of a model call to spawn child threads that write to the output. Tiny Recursive Model (TRM) <span class="article-cite">[<a href="#jolicoeurmartineau2025morerecursivereasoningtiny">10</a>]</span> is a cool idea for iteratively improving the answer of a (not necessarily language) model in its latents. <a href="https://andykonwinski.com/2023/03/20/recursive-llm.html" rel="external nofollow noopener" target="_blank">Recursive LLM Prompts</a> was an early experiment on treating the prompt as a state that evolves when you query a model. <a href="https://rsa-llm.github.io/" rel="external nofollow noopener" target="_blank">Recursive Self-Aggregation (RSA)</a> is a recent work that combines test-time inference sampling methods over a set of candidate responses.</p>
 
 <h2 id="what-were-thinking-now--for-the-future">What We’re Thinking Now &amp; for the Future.</h2>
 
-<p>Long-context capabilities in language models used to be a model architecture problem (think ALiBi, YaRN, etc.). Then the community claimed it was a systems problem because “attention is quadratic”, but it turned out actually that our MoE layers were the bottleneck. It now has become somewhat of a combination of the two, mixed with the fact that longer and longer contexts do not fall well within the training distributions of our LMs.</p>
+<p>Long-context capabilities in language models used to be a model architecture problem (think <a href="https://arxiv.org/abs/2108.12409" rel="external nofollow noopener" target="_blank">ALiBi</a>, <a href="https://arxiv.org/abs/2309.00071" rel="external nofollow noopener" target="_blank">YaRN</a>, etc.). Then the community claimed it was a systems problem because “attention is quadratic”, but it turned out actually that our MoE layers were the bottleneck. It now has become somewhat of a combination of the two, mixed with the fact that longer and longer contexts do not fall well within the training distributions of our LMs.</p>
 
 <p><strong>Do we have to solve context rot?</strong> There are several reasonable explanations for “context rot”; to me, the most plausible is that longer sequences are out of distribution for model training distributions due to lack of natural occurrence and higher entropy of long sequences. The goal of RLMs has been to propose a framework for issuing LM calls without ever needing to directly solve this problem — while the idea was initially just a framework, we were very surprised with the strong results on modern LMs, and are optimistic that they will continue to scale well.</p>
 
@@ -798,7 +867,7 @@ index 868d98c..7c335bb 100644
 
 <p>As a lasting word, RLMs are a fundamentally different bet than modern agents. Agents are designed based on human / expert intuition on how to break down a problem to be digestible for an LM. RLMs are designed based on the principle that fundamentally, LMs should decide how to break down a problem to be digestible for an LM. I personally have no idea what will work in the end, but I’m excited to see where this idea goes!</p>
 
-<p style="text-align: left; margin-left: 40px;">--az</p>
+<p style="padding-left: 40px;">--az</p>
 
 <h2 id="acknowledgements">Acknowledgements</h2>
 
@@ -821,52 +890,46 @@ index 868d98c..7c335bb 100644
 }
 </pre></div>
 
-      </d-article>
-
-      <d-appendix>
-        <d-footnote-list></d-footnote-list>
-        <d-citation-list distill-prerendered>
-          <h3 id="references">References</h3>
-<ol class="references" id="references-list">
+          
+            <section class="article-references">
+              <h2 id="references">References</h2>
+              <ol class="references" id="references-list">
 <li>
-<span id="bertsch2026oolong">Bertsch, A., Pratapa, A., Mitamura, T., Neubig, G., &amp; Gormley, M. R. (2026). Oolong: Evaluating Long Context Reasoning and Aggregation Capabilities. <i>Third Conference on Language Modeling</i>. https://openreview.net/forum?id=HmhG2Hl8G8</span>
+<span id="bertsch2026oolong">Bertsch, A., Pratapa, A., Mitamura, T., Neubig, G., &amp; Gormley, M. R. (2026). Oolong: Evaluating Long Context Reasoning and Aggregation Capabilities. <i>Third Conference on Language Modeling</i>. <a href="https://openreview.net/forum?id=HmhG2Hl8G8" rel="external nofollow noopener" target="_blank">https://openreview.net/forum?id=HmhG2Hl8G8</a></span>
 </li>
 <li>
-<span id="chen2025browsecompplusfairtransparentevaluation">Chen, Z., Ma, X., Zhuang, S., Nie, P., Zou, K., Liu, A., Green, J., Patel, K., Meng, R., Su, M., Sharifymoghaddam, S., Li, Y., Hong, H., Shi, X., Liu, X., Thakur, N., Zhang, C., Gao, L., Chen, W., &amp; Lin, J. (2025). <i>BrowseComp-Plus: A More Fair and Transparent Evaluation Benchmark of Deep-Research Agent</i>. https://arxiv.org/abs/2508.06600</span>
+<span id="chen2025browsecompplusfairtransparentevaluation">Chen, Z., Ma, X., Zhuang, S., Nie, P., Zou, K., Liu, A., Green, J., Patel, K., Meng, R., Su, M., Sharifymoghaddam, S., Li, Y., Hong, H., Shi, X., Liu, X., Thakur, N., Zhang, C., Gao, L., Chen, W., &amp; Lin, J. (2025). <i>BrowseComp-Plus: A More Fair and Transparent Evaluation Benchmark of Deep-Research Agent</i>. <a href="https://arxiv.org/abs/2508.06600" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2508.06600</a></span>
 </li>
 <li>
-<span id="wang2024executable">Wang, X., Chen, Y., Yuan, L., Zhang, Y., Li, Y., Peng, H., &amp; Ji, H. (2024). Executable Code Actions Elicit Better LLM Agents. <i>Forty-First International Conference on Machine Learning</i>. https://openreview.net/forum?id=jJ9BoXAfFa</span>
+<span id="wang2024executable">Wang, X., Chen, Y., Yuan, L., Zhang, Y., Li, Y., Peng, H., &amp; Ji, H. (2024). Executable Code Actions Elicit Better LLM Agents. <i>Forty-First International Conference on Machine Learning</i>. <a href="https://openreview.net/forum?id=jJ9BoXAfFa" rel="external nofollow noopener" target="_blank">https://openreview.net/forum?id=jJ9BoXAfFa</a></span>
 </li>
 <li>
-<span id="wei2025browsecompsimplechallengingbenchmark">Wei, J., Sun, Z., Papay, S., McKinney, S., Han, J., Fulford, I., Chung, H. W., Passos, A. T., Fedus, W., &amp; Glaese, A. (2025). <i>BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents</i>. https://arxiv.org/abs/2504.12516</span>
+<span id="wei2025browsecompsimplechallengingbenchmark">Wei, J., Sun, Z., Papay, S., McKinney, S., Han, J., Fulford, I., Chung, H. W., Passos, A. T., Fedus, W., &amp; Glaese, A. (2025). <i>BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents</i>. <a href="https://arxiv.org/abs/2504.12516" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2504.12516</a></span>
 </li>
 <li>
-<span id="LoCoDiffBench2025">MentatAI, &amp; AbanteAI. (2025). <i>LoCoDiff Benchmark</i>. https://abanteai.github.io/LoCoDiff-bench/</span>
+<span id="LoCoDiffBench2025">MentatAI, &amp; AbanteAI. (2025). <i>LoCoDiff Benchmark</i>. <a href="https://abanteai.github.io/LoCoDiff-bench/" rel="external nofollow noopener" target="_blank">https://abanteai.github.io/LoCoDiff-bench/</a></span>
 </li>
 <li>
-<span id="packer2024memgptllmsoperatingsystems">Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S. G., Stoica, I., &amp; Gonzalez, J. E. (2024). <i>MemGPT: Towards LLMs as Operating Systems</i>. https://arxiv.org/abs/2310.08560</span>
+<span id="packer2024memgptllmsoperatingsystems">Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S. G., Stoica, I., &amp; Gonzalez, J. E. (2024). <i>MemGPT: Towards LLMs as Operating Systems</i>. <a href="https://arxiv.org/abs/2310.08560" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2310.08560</a></span>
 </li>
 <li>
-<span id="chen2023walkingmemorymazecontext">Chen, H., Pasunuru, R., Weston, J., &amp; Celikyilmaz, A. (2023). <i>Walking Down the Memory Maze: Beyond Context Limit through Interactive Reading</i>. https://arxiv.org/abs/2310.05029</span>
+<span id="chen2023walkingmemorymazecontext">Chen, H., Pasunuru, R., Weston, J., &amp; Celikyilmaz, A. (2023). <i>Walking Down the Memory Maze: Beyond Context Limit through Interactive Reading</i>. <a href="https://arxiv.org/abs/2310.05029" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2310.05029</a></span>
 </li>
 <li>
-<span id="simonds2025ladderselfimprovingllmsrecursive">Simonds, T., &amp; Yoshiyama, A. (2025). <i>LADDER: Self-Improving LLMs Through Recursive Problem Decomposition</i>. https://arxiv.org/abs/2503.00735</span>
+<span id="simonds2025ladderselfimprovingllmsrecursive">Simonds, T., &amp; Yoshiyama, A. (2025). <i>LADDER: Self-Improving LLMs Through Recursive Problem Decomposition</i>. <a href="https://arxiv.org/abs/2503.00735" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2503.00735</a></span>
 </li>
 <li>
-<span id="schroeder-etal-2025-thread">Schroeder, P., Morgan, N. W., Luo, H., &amp; Glass, J. R. (2025). THREAD: Thinking Deeper with Recursive Spawning. In L. Chiruzzo, A. Ritter, &amp; L. Wang (Eds.), <i>Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)</i> (pp. 8418–8442). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.naacl-long.427</span>
+<span id="schroeder-etal-2025-thread">Schroeder, P., Morgan, N. W., Luo, H., &amp; Glass, J. R. (2025). THREAD: Thinking Deeper with Recursive Spawning. In L. Chiruzzo, A. Ritter, &amp; L. Wang (Eds.), <i>Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)</i> (pp. 8418–8442). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2025.naacl-long.427" rel="external nofollow noopener" target="_blank">https://doi.org/10.18653/v1/2025.naacl-long.427</a></span>
 </li>
 <li>
-<span id="jolicoeurmartineau2025morerecursivereasoningtiny">Jolicoeur-Martineau, A. (2025). <i>Less is More: Recursive Reasoning with Tiny Networks</i>. https://arxiv.org/abs/2510.04871</span>
+<span id="jolicoeurmartineau2025morerecursivereasoningtiny">Jolicoeur-Martineau, A. (2025). <i>Less is More: Recursive Reasoning with Tiny Networks</i>. <a href="https://arxiv.org/abs/2510.04871" rel="external nofollow noopener" target="_blank">https://arxiv.org/abs/2510.04871</a></span>
 </li>
 </ol>
-        </d-citation-list>
-      </d-appendix>
-
-      <d-bibliography src="/assets/bibliography/rlms.bib"></d-bibliography>
-
-      
-      
-    </div>
+            </section>
+          
+        </article>
+      </div>
+    </main>
 
     <!-- Footer -->
     
@@ -884,10 +947,35 @@ index 868d98c..7c335bb 100644
   </footer>
 
 
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
     <!-- Bootsrap & MDB scripts -->
 <script src="/assets/js/bootstrap.bundle.min.js"></script>
 <!-- <script src="/assets/js/mdb.min.js"></script> -->
 <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+
+    
+  
+    <!-- MathJax -->
+    <script type="text/javascript">
+      window.MathJax = {
+        tex: {
+          tags: 'ams',
+          
+          
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true,
+          
+        },
+      };
+    </script>
+    <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
+  
+
 
     
   <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -991,8 +1079,253 @@ index 868d98c..7c335bb 100644
 
 
     
+  <script type="module" src="/assets/js/search/ninja-keys.min.js?601a2d3465e2a52bec38b600518d5f70"></script>
+  <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+  <script>
+    let searchTheme = determineComputedTheme();
+    const ninjaKeys = document.querySelector('ninja-keys');
+
+    if (searchTheme === 'dark') {
+      ninjaKeys.classList.add('dark');
+    } else {
+      ninjaKeys.classList.remove('dark');
+    }
+
+    const openSearchModal = () => {
+      // collapse navbarNav if expanded on mobile
+      const $navbarNav = $('#navbarNav');
+      if ($navbarNav.hasClass('show')) {
+        $navbarNav.collapse('hide');
+      }
+      ninjaKeys.open();
+    };
+  </script>
+  <script>
+    // get the ninja-keys element
+    const ninja = document.querySelector('ninja-keys');
+
+    // add the home and posts menu items
+    ninja.data = [{
+        id: "nav-about",
+        title: "about",
+        section: "Navigation",
+        handler: () => {
+          window.location.href = "/";
+        },
+      },{id: "nav-blog",
+              title: "blog",
+              description: "high-quality and concise technical posts",
+              section: "Navigation",
+              handler: () => {
+                window.location.href = "/blog/";
+              },
+            },{id: "nav-publications-and-pre-prints",
+              title: "publications and pre-prints",
+              description: "publications by categories in reversed chronological order. *,^ denotes equal author contribution.",
+              section: "Navigation",
+              handler: () => {
+                window.location.href = "/publications/";
+              },
+            },{id: "nav-misc",
+              title: "misc",
+              description: "Some other related projects and things I&#39;ve worked on in the past. Everything here is either a personal project or involvement unrelated to my research.",
+              section: "Navigation",
+              handler: () => {
+                window.location.href = "/misc/";
+              },
+            },{id: "nav-academics",
+              title: "academics",
+              description: "awards &amp; coursework I&#39;ve taken / TA&#39;d for",
+              section: "Navigation",
+              handler: () => {
+                window.location.href = "/academics/";
+              },
+            },{id: "post-can-alternate-bets-on-ai-progress-uncover-the-fundamental-structure-of-tasks",
+          
+            // TODO: fix the svg icon position for external posts
+            title: 'Can alternate bets on AI progress uncover the fundamental structure of “tasks?” <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          
+          description: "Whether we can describe how human-solvable tasks are structured, and how this informs bets on bridging symbolic algorithms and learned AI.",
+          section: "Posts",
+          handler: () => {
+            
+              window.open("https://csailmit.substack.com/p/can-alternate-bets-on-ai-progress", "_blank");
+            
+          },
+        },{id: "post-sparks-of-weight-space-programming-llms-can-natively-read-amp-write-neural-network-weights",
+          
+            // TODO: fix the svg icon position for external posts
+            title: 'Sparks of Weight-Space Programming: LLMs can natively read &amp; write neural network weights <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          
+          description: "Frontier LLMs can natively read and write neural network weights, past what we would expect from humans or conventional optimizers.",
+          section: "Posts",
+          handler: () => {
+            
+              window.open("https://rikiyat.github.io/blog/weight-space-programming/", "_blank");
+            
+          },
+        },{id: "post-language-model-quot-shape-quot",
+          
+            title: "Language Model &quot;Shape&quot;",
+          
+          description: "Some short musings on the shape of language models, e.g. what it means to design a language model around a harness, and not the other way around.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/shape/";
+            
+          },
+        },{id: "post-speculative-programmatic-tool-calling",
+          
+            title: "Speculative Programmatic Tool Calling",
+          
+          description: "Speculative programmatic tool calling is a class of techniques for overlapping tool call computation with the code being generated by a harness.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/spec-ptc/";
+            
+          },
+        },{id: "post-language-model-harnesses-are-compositional-generalizers",
+          
+            title: "Language model harnesses are compositional generalizers",
+          
+          description: "Harnesses can lead to compositional generalization: we observe a property in training RLMs, in which similarly structured tasks are viewed as isomorphic and all individual LM calls in the harness become in-distribution.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/harness/";
+            
+          },
+        },{id: "post-a-mini-exercise-on-the-mismanaged-geniuses-hypothesis-rlms-on-longcot",
+          
+            title: "A Mini Exercise on the Mismanaged Geniuses Hypothesis (RLMs on LongCoT)",
+          
+          description: "We study an example of the Mismanaged Geniuses Hypothesis at play on the LongCoT benchmark",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/longcot-rlm/";
+            
+          },
+        },{id: "post-the-mismanaged-geniuses-hypothesis",
+          
+            title: "The Mismanaged Geniuses Hypothesis",
+          
+          description: "We propose the mismanaged geniuses hypothesis, which posits that existing frontier language models are severely underutilized due to sub-optimal use of individual language model calls.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/mgh/";
+            
+          },
+        },{id: "post-language-models-will-be-scaffolds",
+          
+            title: "Language Models will be Scaffolds",
+          
+          description: "The language models we interact with in the near future will be what we call scaffolds today.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2026/scaffold/";
+            
+          },
+        },{id: "post-towards-automated-gpu-kernel-generation",
+          
+            // TODO: fix the svg icon position for external posts
+            title: 'Towards Automated GPU Kernel Generation <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          
+          description: "A one-year retrospective on KernelBench and progress toward automated GPU kernel generation.",
+          section: "Posts",
+          handler: () => {
+            
+              window.open("https://simonguo.tech/blog/2025-10-automated-gpu-kernels.html", "_blank");
+            
+          },
+        },{id: "post-recursive-language-models",
+          
+            title: "Recursive Language Models",
+          
+          description: "We propose Recursive Language Models (RLMs), an inference strategy where language models can decompose and recursively interact with input context of unbounded length through REPL environments.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2025/rlm/";
+            
+          },
+        },{id: "post-an-introspective-on-gpu-mode-s-trimul-competition",
+          
+            // TODO: fix the svg icon position for external posts
+            title: 'An Introspective on GPU MODE’s TriMul Competition <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          
+          description: "A short look at GPU MODE’s Triangle Multiplicative Update competition, why the kernel is hard, and what the winning submissions did.",
+          section: "Posts",
+          handler: () => {
+            
+              window.open("https://www.gpumode.com/news/triangle-multiplication-success", "_blank");
+            
+          },
+        },{id: "post-a-meticulous-guide-to-advances-in-deep-learning-efficiency-over-the-years",
+          
+            title: "A Meticulous Guide to Advances in Deep Learning Efficiency over the Years",
+          
+          description: "A very long and thorough guide how deep learning algorithms, hardware, libraries, compilers, and more have become more efficient.",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2024/efficient-dl/";
+            
+          },
+        },{id: "post-the-annotated-kolmogorov-arnold-network-kan",
+          
+            title: "The Annotated Kolmogorov-Arnold Network (KAN)",
+          
+          description: "An annotated guide to the Kolmogorov-Arnold Network",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2024/annotated-kan/";
+            
+          },
+        },{id: "post-highlights-of-neurips-2023-from-reading-all-3584-abstracts",
+          
+            title: "Highlights of NeurIPS 2023 from Reading All 3584 Abstracts",
+          
+          description: "Just me reading through every paper abstract...",
+          section: "Posts",
+          handler: () => {
+            
+              window.location.href = "/blog/2024/neurips2023/";
+            
+          },
+        },{id: "news-went-on-stage-with-lisa-su-ceo-of-amd-who-recognized-our-amd-gpu-programming-competition-and-announced-the-winners-picture-https-x-com-a1zhang-status-1933558754831999318",
+          title: 'Went on stage with Lisa Su, CEO of AMD, who recognized our AMD GPU programming competition and announced the winners! [[picture]](https://x.com/a1zhang/status/1933558754831999318).',
+          description: "",
+          section: "News",},{id: "news-started-as-a-researcher-at-vantai-https-www-vant-ai-under-the-wonderful-luca-naef-https-x-com-naefluca",
+          title: 'Started as a researcher at [VantAI](https://www.vant.ai/) under the wonderful [Luca Naef](https://x.com/naefluca)!',
+          description: "",
+          section: "News",},{id: "news-starting-a-research-internship-at-snapchat-focused-on-large-scale-recommendation-systems",
+          title: 'Starting a research internship at Snapchat focused on large-scale recommendation systems!',
+          description: "",
+          section: "News",},{id: "news-organized-and-went-on-ai-tigertrek-with-my-close-and-brilliant-friends-evan-dogariu-https-edogariu-github-io-michael-tang-https-michaeltang-xyz-and-jiatong-yu-https-www-cs-princeton-edu-jiatongy-we-visited-and-had-q-amp-a-39-s-at-openai-google-anthropic-redwood-research-stanford-hai-nuro-and-more",
+          title: 'Organized and went on AI TigerTrek with my close (and brilliant!) friends [Evan Dogariu](https://edogariu.github.io/), [Michael Tang](https://michaeltang.xyz/), and [Jiatong Yu](https://www.cs.princeton.edu/~jiatongy/)! We visited and had Q&amp;A&#39;s at OpenAI, Google, Anthropic, Redwood Research, Stanford HAI, Nuro, and more!',
+          description: "",
+          section: "News",},{id: "news-finished-my-internship-in-seattle-at-apple-infi-working-on-lms-in-siri",
+          title: 'Finished my internship in Seattle at Apple INFI working on LMs in Siri!',
+          description: "",
+          section: "News",},];
+  </script>
+
+
+    
+    
 
     <script src="/assets/js/sptc-code.js?b3974167040b3bad1d1b798631936045"></script>
 
+    
+      <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+    
+    <script defer src="/assets/js/article.js?ab1faf740fcd802eda85a5b25df3690a"></script>
+    <script src="/assets/js/shortcut-key.js"></script>
   </body>
 </html>
